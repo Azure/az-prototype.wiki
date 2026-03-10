@@ -1,6 +1,6 @@
 # az prototype
 
-An Azure CLI extension that enables users to rapidly build Azure proof-of-concept deployments using AI-driven agent teams. It implements a condensed version of the [Innovation Factory](https://github.com/Azure/az-prototype) methodology — 4 stages, 11 agents, production-quality output.
+An Azure CLI extension that enables users to rapidly build Azure proof-of-concept deployments using AI-driven agent teams. It implements a condensed version of the [Innovation Factory](https://github.com/microsoft/Innovation-Factory) POC methodology that Microsoft sales uses internally — 4 stages, 11 agents, production-quality output.
 
 **Why use it?**
 
