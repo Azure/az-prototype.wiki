@@ -32,15 +32,6 @@ Running `az prototype init --name my-project` creates the following directory tr
 ```
 my-project/
   concept/
-    apps/
-    infra/
-      terraform/
-      bicep/
-    db/
-      sql/
-      cosmos/
-      databricks/
-      fabric/
     docs/
   .prototype/
     agents/          # Custom and override agent definitions
@@ -51,7 +42,7 @@ my-project/
   .gitignore               # Pre-configured for Terraform, Bicep, Python, .NET, Node.js, etc.
 ```
 
-The `concept/` tree is where generated code lands during the [Build](Stage-Build) stage: IaC modules go under `infra/`, application code under `apps/`, database schemas under `db/`, and architecture documentation under `docs/`.
+The `concept/` tree is where generated code lands during the [Build](Stage-Build) stage: IaC modules go under `infra/`, application code under `apps/`, database schemas under `db/`, and architecture documentation under `docs/`. These subdirectories (`infra/`, `apps/`, `db/`) are **not** created by init — they are created on demand by the build stage only when needed.
 
 The `.prototype/` tree holds extension state and customizations. The `agents/` subdirectory is where custom or overridden agent definitions are placed (see [Agent System](Agent-System)). The `state/` subdirectory stores persistent state for each stage.
 
