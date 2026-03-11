@@ -312,23 +312,31 @@ az prototype analyze error --input ./error-screenshot.png
 Generate a cost analysis report for the prototype's Azure resources.
 
 ```
-az prototype analyze costs [--output-format {table,json,markdown}]
+az prototype analyze costs [--table]
+                           [--report]
                            [--refresh]
 ```
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--output-format` | Enum: `table`, `json`, `markdown` | `markdown` | Output format for the cost report. |
+| `--table` | Flag | `false` | Display only the cost summary table (no file save). |
+| `--report` | Flag | `false` | Display the full detailed cost report. |
 | `--refresh` | Flag | `false` | Force fresh analysis, bypassing cached results. |
 
 **Examples:**
 
 ```bash
-# Generate a cost report in markdown
+# Show cost summary table and save full report (default)
 az prototype analyze costs
 
-# Generate a fresh cost report as a table
-az prototype analyze costs --output-format table --refresh
+# Show only the summary table (no file save)
+az prototype analyze costs --table
+
+# Show full detailed report
+az prototype analyze costs --report
+
+# Get machine-readable JSON output
+az prototype analyze costs --json
 ```
 
 ---
@@ -434,7 +442,7 @@ Generate a product backlog from the design output. Supports interactive refineme
 az prototype generate backlog [--provider {github,devops}]
                               [--org <org>]
                               [--project <project>]
-                              [--output-format {table,json,markdown}]
+                              [--table]
                               [--quick]
                               [--refresh]
                               [--status]
@@ -446,7 +454,7 @@ az prototype generate backlog [--provider {github,devops}]
 | `--provider` | Enum: `github`, `devops` | `None` | Backlog provider: `github` for GitHub Issues, `devops` for Azure DevOps work items. |
 | `--org` | String | `None` | Organization or owner name (GitHub org/user or Azure DevOps org). |
 | `--project` | String | `None` | Project name (Azure DevOps project or GitHub repo). |
-| `--output-format` | Enum: `table`, `json`, `markdown` | `markdown` | Output format for the backlog. |
+| `--table` | Flag | `false` | Display backlog as a table instead of markdown. |
 | `--quick` | Flag | `false` | Skip interactive session -- generate, confirm, and push. |
 | `--refresh` | Flag | `false` | Force fresh AI generation, bypassing cached items. |
 | `--status`, `-s` | Flag | `false` | Show current backlog state without starting a session. |

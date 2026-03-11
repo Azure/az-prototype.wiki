@@ -17,7 +17,7 @@ az prototype generate backlog [options]
 | `--provider` | `github` or `devops` | None | Backlog provider. `github` creates GitHub Issues; `devops` creates Azure DevOps work items. |
 | `--org` | string | None | Organization or owner name (GitHub org/user or Azure DevOps org). |
 | `--project` | string | None | Project name (Azure DevOps project or GitHub repo). |
-| `--output-format` | `table`, `json`, or `markdown` | `markdown` | Output format for the backlog display. |
+| `--table` | flag | `false` | Display backlog as a table instead of markdown. |
 | `--quick` | flag | `false` | Skip the interactive session -- generate, confirm, and push in one pass. |
 | `--refresh` | flag | `false` | Force fresh AI generation, bypassing cached items. |
 | `--status` / `-s` | flag | `false` | Show current backlog state without starting a session. |
@@ -145,5 +145,5 @@ az prototype generate backlog --status
 Force regeneration and output as JSON:
 
 ```bash
-az prototype generate backlog --refresh --output-format json
+az prototype generate backlog --refresh --json
 ```

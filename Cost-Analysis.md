@@ -12,7 +12,8 @@ az prototype analyze costs [options]
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--output-format` | `table`, `json`, or `markdown` | `markdown` | Output format for the cost report. |
+| `--table` | flag | `false` | Display only the cost summary table (no file save). |
+| `--report` | flag | `false` | Display the full detailed cost report. |
 | `--refresh` | flag | `false` | Force fresh analysis, bypassing cached results. |
 | `--json` / `-j` | flag | `false` | Output machine-readable JSON instead of formatted display. |
 
@@ -28,19 +29,23 @@ The cost-analyst agent produces estimates across three tiers to help teams under
 
 Each tier includes per-service cost breakdowns and a total estimated monthly cost. The agent considers the specific Azure services, regions, and configurations from the architecture design.
 
-## Output Formats
+## Display Modes
 
-### Table
+### Default (no flags)
 
-A tabular view with columns for service name, SKU, and estimated monthly cost per tier. Best for quick scanning in the terminal.
+Displays the cost summary table (service names, SKUs, and estimated monthly costs per tier) and saves the full report to `concept/docs/COST_ESTIMATE.md`.
 
-### JSON
+### `--table`
 
-Machine-readable output suitable for piping into other tools or scripts. Includes structured data for each service and tier.
+Displays only the cost summary table in the terminal. Does not save a file. Useful for quick cost checks without side effects.
 
-### Markdown
+### `--report`
 
-Formatted markdown with sections for each tier, per-service breakdowns, and summary totals. The default format; suitable for inclusion in documentation or reports.
+Displays the full detailed cost report including executive summary, per-service breakdowns, tier definitions, optimization tips, and disclaimers.
+
+### `--json`
+
+Machine-readable output via the global `--json` flag. Returns a structured JSON dict with a `content` field containing the full report text. No console output. Suitable for piping into other tools or scripts.
 
 ## Caching
 
@@ -59,16 +64,22 @@ The agent operates on the design output; the design stage must be completed befo
 
 ## Examples
 
-Generate a cost report in the default markdown format:
+Show cost summary table and save full report (default):
 
 ```bash
 az prototype analyze costs
 ```
 
-Output as a table for quick review:
+Show only the cost summary table (no file save):
 
 ```bash
-az prototype analyze costs --output-format table
+az prototype analyze costs --table
+```
+
+Show the full detailed report:
+
+```bash
+az prototype analyze costs --report
 ```
 
 Force a fresh analysis after design changes:
@@ -80,5 +91,5 @@ az prototype analyze costs --refresh
 Get machine-readable JSON output:
 
 ```bash
-az prototype analyze costs --output-format json
+az prototype analyze costs --json
 ```
