@@ -48,7 +48,8 @@ The `generate speckit` command produces a bundled specification package in the [
 | `constitution.md` | Non-negotiable project principles (Azure-first, IaC, security, cost) |
 | `spec.md` | Feature specification with user scenarios, requirements, and scope |
 | `plan.md` | Implementation plan with deployment stages, technical context, and cost estimate |
-| `tasks.md` | Task breakdown organized by deployment phase |
+| `tasks.md` | Task breakdown mapped 1:1 to build/deploy stages with status markers (`[x]`/`[!]`/`[ ]`) |
+| `production.md` | POC-to-production guidance: SKU upgrades, networking, CI/CD, monitoring, DR, costs |
 | `manifest.json` | Bundle metadata (project name, generation date, file list) |
 
 The spec kit is intended as a handoff artifact -- a self-contained package that communicates the prototype design to stakeholders or teams who will continue development.
@@ -63,10 +64,12 @@ When the design stage has been completed, the `doc-agent` has access to:
 
 - Discovery conversation results (requirements, scope decisions)
 - Architecture design (services, configurations, dependencies)
-- Build state (generated code, deployment plan)
+- Build state (generated code, deployment stages with services, SKUs, and status)
+- Deploy state (per-stage deploy status: deployed, failed, pending, rolled back)
 - Cost analysis results (if available)
+- Stage completion flags (init, design, build, deploy)
 
-The agent fills documentation templates with project-specific content, producing tailored documentation that reflects the actual prototype design.
+For spec-kit generation, each template receives a tailored prompt that tells the doc-agent exactly which context sections to use, ensuring tasks map 1:1 to build stages with correct status markers and production readiness guidance uses actual POC SKUs.
 
 ### Static Fallback (No Design Context)
 
