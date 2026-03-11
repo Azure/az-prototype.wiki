@@ -25,7 +25,7 @@ az prototype generate speckit [--path PATH]
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--path` | string | None | Output directory for the spec-kit bundle. Defaults to the project directory. |
+| `--path` | string | `concept/.specify/` | Output directory for the spec-kit bundle. |
 | `--json` / `-j` | flag | `false` | Output machine-readable JSON instead of formatted display. |
 
 ## Documentation Output
@@ -41,13 +41,15 @@ The exact documents generated depend on the project's design and build state. Th
 
 ## Spec Kit Bundle
 
-The `generate speckit` command produces a bundled specification package containing:
+The `generate speckit` command produces a bundled specification package in the [spec-kit](https://github.com/github/spec-kit) format. The output directory (default `concept/.specify/`) contains:
 
-- Architecture diagrams and descriptions
-- Requirements and scope documentation
-- Cost estimates (if available from [cost analysis](Cost-Analysis.md))
-- Deployment plan summary
-- Service inventory with configurations
+| File | Purpose |
+|------|---------|
+| `constitution.md` | Non-negotiable project principles (Azure-first, IaC, security, cost) |
+| `spec.md` | Feature specification with user scenarios, requirements, and scope |
+| `plan.md` | Implementation plan with deployment stages, technical context, and cost estimate |
+| `tasks.md` | Task breakdown organized by deployment phase |
+| `manifest.json` | Bundle metadata (project name, generation date, file list) |
 
 The spec kit is intended as a handoff artifact -- a self-contained package that communicates the prototype design to stakeholders or teams who will continue development.
 
