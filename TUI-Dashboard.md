@@ -48,7 +48,7 @@ On launch, the orchestrator detects the current project state by examining state
 | `discovery.yaml` or `design.json` exists | `design` |
 | None of the above | `init` |
 
-All stages up to and including the detected stage are marked as completed in the task tree. The orchestrator then displays project metadata (name, location, IaC tool, AI provider, model) and enters the command loop.
+All stages up to and including the detected stage are marked as completed in the task tree. If the target stage (via `--stage`) is the next logical step, it is marked as **in-progress** rather than completed. If the target stage would skip one or more prerequisite stages (e.g., `--stage deploy` when only init has completed), the orchestrator prints a warning and falls back to the next valid stage. The orchestrator then displays project metadata (name, location, IaC tool, AI provider, model) and enters the command loop.
 
 From the command loop, users can switch between stages by typing the stage name:
 
