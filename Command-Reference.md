@@ -485,7 +485,7 @@ az prototype generate docs [--path <output-dir>]
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--path` | String | `None` | Output directory for generated documents. |
+| `--path` | String | `concept/docs/` | Output directory for generated documents. |
 
 **Examples:**
 

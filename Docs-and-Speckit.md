@@ -14,7 +14,7 @@ az prototype generate docs [--path PATH]
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--path` | string | None | Output directory for generated documents. Defaults to the project directory. |
+| `--path` | string | `concept/docs/` | Output directory for generated documents. |
 | `--json` / `-j` | flag | `false` | Output machine-readable JSON instead of formatted display. |
 
 ### Generate Spec Kit
