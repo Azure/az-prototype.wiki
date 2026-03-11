@@ -30,15 +30,21 @@ The `BacklogSession` executes in five sequential phases:
 
 ### Phase 1: Load Context
 
-Loads design context (scope, architecture, services), build state (deployment plan, generated stages), and any existing backlog state from `.prototype/state/backlog.yaml`. If a previous session produced cached items and `--refresh` is not set, those items are reused.
+Loads design context (scope, architecture, services), build state (deployment plan, generated stages), deploy status, cost analysis, and any existing backlog state from `.prototype/state/backlog.yaml`. The enriched context is identical to what `generate speckit` uses — build stages with SKUs, deploy status per stage, cost analysis, and stage completion. If a previous session produced cached items and `--refresh` is not set, those items are reused.
 
 ### Phase 2: Generate
 
-When no cached items exist (or `--refresh` is specified), the project-manager agent performs structured decomposition of the design and build artifacts. The agent produces:
+When no cached items exist (or `--refresh` is specified), the project-manager agent performs structured decomposition of the enriched project context. The generation prompt includes four instruction sections:
 
-- **Epics** for major functional areas
-- **User stories** with acceptance criteria
-- **Tasks** as implementation checklists within each story
+1. **Completed Work** — analyzes Build Stages and Deploy Status tables. For stages where build status=generated or deploy status=deployed, creates items with `status: "done"` and done tasks, grouped under a "Completed POC Work" epic.
+
+2. **Production Readiness** — creates a dedicated "Production Readiness" epic (separate from "Deferred / Future Work") with items for SKU upgrades, network hardening, CI/CD, monitoring, DR, and security. Knowledge-base production items are injected here.
+
+3. **Scope Boundaries** — scope-aware generation (unchanged from before).
+
+4. **Provider-aware JSON schema** — the output format varies by provider:
+   - **Azure DevOps**: hierarchical JSON with `children[]` (User Stories under Features) and dict tasks
+   - **GitHub**: flat items with dict tasks so completed work renders as `[x]`
 
 Generation is scope-aware:
 
@@ -48,7 +54,7 @@ Generation is scope-aware:
 | `out_of_scope` | Excluded from generation entirely |
 | `deferred` | Grouped into a separate "Deferred" epic |
 
-Production backlog items extracted from knowledge service files are injected into the generation prompt as deferred epic material.
+Production backlog items extracted from knowledge service files are injected into the Production Readiness epic.
 
 ### Phase 3: Review and Refine
 
@@ -75,8 +81,8 @@ The session also recognizes natural language: typing `done`, `finish`, `accept`,
 
 On `/push` (or automatically in `--quick --push` mode), items are created in the target provider:
 
-- **GitHub**: Issues created via `gh issue create` with markdown bodies containing description, acceptance criteria, and task checklists using GitHub-flavored task list syntax (`- [ ]`).
-- **Azure DevOps**: Features and User Stories created via `az boards work-item create` with structured fields.
+- **GitHub**: Issues created via `gh issue create` with markdown bodies containing description, acceptance criteria, and task checklists using GitHub-flavored task list syntax (`- [ ]` for pending, `- [x]` for completed).
+- **Azure DevOps**: Features, User Stories, and Tasks created via `az boards work-item create` with parent linking. The hierarchy is Feature → User Story → Task, matching the Azure DevOps work item types.
 
 Before pushing, the session verifies authentication:
 - GitHub: checks `gh auth status`
@@ -98,11 +104,12 @@ Requires the [GitHub CLI](https://cli.github.com/) (`gh`) to be installed and au
 
 ### Azure DevOps
 
-Requires the Azure DevOps CLI extension (`az devops`). Items are created as:
+Requires the Azure DevOps CLI extension (`az devops`). Items are created as a three-level hierarchy:
 
 - **Features** for epics or parent items, via `push_devops_feature()`
-- **User Stories** for individual stories, via `push_devops_story()`
-- Work items are linked to the specified organization and project
+- **User Stories** for individual stories (children of Features), via `push_devops_story()`
+- **Tasks** for actionable sub-tasks (children of User Stories), via `push_devops_task()`
+- Work items are linked to the specified organization and project using parent relations
 
 ## Scope-Aware Generation
 
@@ -110,7 +117,16 @@ The backlog system respects scope decisions made during the design stage discove
 
 - **In-scope items**: Full decomposition into epics, stories, and tasks. These represent the core deliverables of the prototype.
 - **Out-of-scope items**: Completely excluded from backlog generation. These were explicitly ruled out during discovery.
-- **Deferred items**: Collected into a separate epic. These are items acknowledged as valuable but intentionally postponed. Production backlog items from knowledge files also feed into deferred material.
+- **Deferred items**: Collected into a separate "Deferred / Future Work" epic. These are items acknowledged as valuable but intentionally postponed.
+
+## Task Format
+
+Tasks support two formats for backward compatibility:
+
+- **String tasks** (legacy): `"Deploy stage 1"` → rendered as `- [ ] Deploy stage 1`
+- **Dict tasks** (new): `{"title": "Deploy stage 1", "done": true}` → rendered as `- [x] Deploy stage 1`
+
+The dict format enables marking completed work with checked boxes in GitHub issues and checkbox markers in Azure DevOps descriptions.
 
 ## Error Handling
 
