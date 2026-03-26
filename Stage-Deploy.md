@@ -25,7 +25,7 @@ az prototype deploy [--stage <int>]
                     [--rollback-info]
                     [--generate-scripts]
                     [--script-type {webapp,container_app,function}]
-                    [--script-resource-group <name>]
+                    [--script-rg <name>]
                     [--script-registry <url>]
                     [--json]
 ```
@@ -48,7 +48,7 @@ az prototype deploy [--stage <int>]
 | `--rollback-info` | flag | off | Show rollback instructions based on deployment history. |
 | `--generate-scripts` | flag | off | Generate `deploy.sh` scripts for application directories. Scripts read infrastructure outputs from `deployment_outputs.json` and deploy using the Azure CLI. |
 | `--script-type` | enum | `webapp` | Azure deployment target type for generated scripts. Values: `webapp`, `container_app`, `function`. |
-| `--script-resource-group` | string | none | Default resource group name injected into generated deploy scripts. |
+| `--script-rg` | string | none | Default resource group name injected into generated deploy scripts. |
 | `--script-registry` | string | none | Container registry URL for `container_app` script type. |
 | `--json` / `-j` | flag | off | Output machine-readable JSON instead of formatted display. |
 
@@ -205,7 +205,7 @@ The script type controls the deployment target:
 | `container_app` | `az containerapp up` (requires `--script-registry`) |
 | `function` | `az functionapp deployment` |
 
-`--script-resource-group` sets the target resource group in the generated script. `--script-registry` provides the container registry URL for container app deployments.
+`--script-rg` sets the target resource group in the generated script. `--script-registry` provides the container registry URL for container app deployments.
 
 Scripts are generated with `set -euo pipefail` and include a header noting they were auto-generated.
 
@@ -273,14 +273,14 @@ az prototype deploy \
 ### Generate deploy scripts for web apps
 
 ```bash
-az prototype deploy --generate-scripts --script-type webapp --script-resource-group myapp-rg
+az prototype deploy --generate-scripts --script-type webapp --script-rg myapp-rg
 ```
 
 ### Generate deploy scripts for container apps
 
 ```bash
 az prototype deploy --generate-scripts --script-type container_app \
-  --script-resource-group myapp-rg --script-registry myregistry.azurecr.io
+  --script-rg myapp-rg --script-registry myregistry.azurecr.io
 ```
 
 ## Related Pages

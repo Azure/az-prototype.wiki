@@ -205,7 +205,7 @@ az prototype deploy [--stage <number>]
                     [--rollback-info]
                     [--generate-scripts]
                     [--script-type {webapp,container_app,function}]
-                    [--script-resource-group <name>]
+                    [--script-rg <name>]
                     [--script-registry <url>]
 ```
 
@@ -225,7 +225,7 @@ az prototype deploy [--stage <number>]
 | `--rollback-info` | Flag | `false` | Show rollback instructions based on deployment history. |
 | `--generate-scripts` | Flag | `false` | Generate `deploy.sh` scripts for application directories. |
 | `--script-type` | Enum: `webapp`, `container_app`, `function` | `webapp` | Azure deployment target type for `--generate-scripts`. |
-| `--script-resource-group` | String | `None` | Default resource group name for `--generate-scripts`. |
+| `--script-rg` | String | `None` | Default resource group name for `--generate-scripts`. |
 | `--script-registry` | String | `None` | Container registry URL for `--generate-scripts` (container_app type). |
 
 **Examples:**

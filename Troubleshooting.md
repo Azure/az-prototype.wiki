@@ -4,7 +4,7 @@
 
 ### AI Provider Connection Failures
 
-**Copilot provider**: The default provider (`copilot`) connects to `api.enterprise.githubcopilot.com`. Failures typically indicate that GitHub Copilot is not enabled for the user's organization or that the authentication token has expired. The default model is `claude-sonnet-4` with a 300-second timeout. Dynamic model discovery via the `/models` endpoint supports Claude, GPT, and Gemini families.
+**Copilot provider**: The default provider (`copilot`) connects to `api.enterprise.githubcopilot.com`. Failures typically indicate that GitHub Copilot is not enabled for the user's organization or that the authentication token has expired. The default model is `claude-sonnet-4` with a 480-second timeout. Dynamic model discovery via the `/models` endpoint supports Claude, GPT, and Gemini families. For large prompts, increase the timeout via `set COPILOT_TIMEOUT=600`.
 
 **GitHub Models provider**: Requires a valid GitHub personal access token configured in `prototype.secrets.yaml` under `ai.github_models.api_key`. Verify the token has appropriate scopes and has not expired.
 
@@ -218,6 +218,31 @@ Then deploy with just the flag:
 az prototype deploy --service-principal
 ```
 
+## Debug Logging
+
+For detailed diagnostic information, enable debug logging:
+
+```bash
+# Windows
+set DEBUG_PROTOTYPE=true
+az prototype design --context "..."
+
+# Linux/macOS
+DEBUG_PROTOTYPE=true az prototype design --context "..."
+```
+
+This creates a timestamped log file `debug_YYYYMMDDHHMMSS.log` in the project directory. The log captures:
+
+- **Session context**: Python version, OS, AI provider, model, timeout, project path
+- **Every AI call**: system message sizes, user content (first 2000 chars), model, temperature, max_tokens
+- **Every AI response**: elapsed time, response content (first 2000 chars), token counts
+- **Every state mutation**: topic status changes, discovery state saves
+- **Every decision branch**: reentry vs fresh path, context hash matches, artifact deltas
+- **Every slash command**: command name, current topic, exchange count
+- **Every error**: full Python traceback
+
+See [Debug Logging](Debug-Logging) for the full format reference.
+
 ## Getting Help
 
 File issues at the repository: [Azure/azext-prototype](https://github.com/Azure/azext-prototype/issues)
@@ -228,6 +253,7 @@ Include the following in bug reports:
 - The stage and command that failed
 - Error messages or log output
 - Azure CLI version (`az version`)
+- Debug log file (if available) — see Debug Logging above
 
 ## Related
 

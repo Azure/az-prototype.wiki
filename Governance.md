@@ -122,12 +122,49 @@ references:
 
 ### How Policies Are Enforced
 
+Policies are enforced via the **governor agent** using embedding-based semantic retrieval. The governor replaces the previous approach of injecting all policies (~40KB) into every agent's system prompt.
+
+#### Governor Agent
+
+The `governor` is a built-in agent with two modes:
+
+1. **`brief(task_description)`** -- Retrieves the top-K most relevant policy rules using semantic similarity (sentence-transformers embeddings) and formats them as a concise ~1-2KB directive set. This brief is injected into the working agent's system prompt via `set_governor_brief()`, replacing the full policy dump. No AI call is needed -- retrieval and formatting are code-level operations.
+
+2. **`review(output_text)`** -- After code is generated, the governor reviews it against the full policy set using parallel chunked AI evaluation (ThreadPoolExecutor with max_workers=2). Each batch of 3-4 policies is evaluated against the output in parallel, and violations are accumulated.
+
+#### Embedding Infrastructure
+
+**Pre-computed neural embeddings** are generated at build time using `sentence-transformers` (`all-MiniLM-L6-v2`) and shipped inside the wheel as `policy_vectors.json`. At runtime, only pure-Python cosine similarity is needed -- no `torch` or `sentence-transformers` required on the user's machine. This ensures compatibility with Azure CLI's 32-bit Windows Python.
+
+The build pipeline runs `scripts/compute_embeddings.py` before wheel construction (in `build.sh`, `build.bat`, and all CI/CD workflows).
+
+**Fallback chain** at runtime:
+1. **Pre-computed vectors** (instant, no deps) -- loaded from the shipped `policy_vectors.json`
+2. **Project cache** -- `.prototype/governance/policy_embeddings.json` (for custom policies)
+3. **Live computation** -- TF-IDF (always available) or neural (if `sentence-transformers` installed)
+
+**For non-Windows users** who want neural embeddings for custom policies:
+
+```bash
+pip install sentence-transformers
+```
+
+When installed, custom policies added to `.prototype/policies/` are embedded with the neural model. On Windows (or when not installed), TF-IDF is used for custom policies.
+
+#### Stage Integration
+
+- **Design stage**: Governor produces a brief for the architect agent's context. The biz-analyst discovery conversation does not need governance -- it's about understanding requirements.
+- **Build stage**: Pre-brief before each IaC/app generation, post-review of generated code.
+- **Deploy stage**: Pre-deploy review of the deployment plan.
+
+#### PolicyEngine
+
 The `PolicyEngine` class loads all `*.policy.yaml` files from two locations:
 
 1. Built-in policies shipped with the extension (`governance/policies/`)
 2. Project-local policies in `.prototype/policies/` (overrides and additions)
 
-When an agent prepares its system messages, the engine resolves relevant policies based on the agent name and the services in scope. The resolved policies are formatted as structured text and injected into the AI's system prompt. Rules marked `required` are prefixed with "MUST"; `recommended` rules are prefixed with "SHOULD".
+The engine provides `list_policies()` for the governor's index building, and `resolve()` / `format_for_prompt()` for backward compatibility.
 
 Policies can be validated for schema compliance:
 

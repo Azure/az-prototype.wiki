@@ -12,6 +12,16 @@ Before installing `az prototype`, ensure the following tools are available:
 | Terraform | 1.14.0+ | IaC generation and deployment (if `--iac-tool terraform`) | [Terraform Install](https://developer.hashicorp.com/terraform/install) |
 | Bicep | (bundled with Azure CLI) | IaC generation and deployment (if `--iac-tool bicep`) | Included with Azure CLI |
 
+The [governor agent](Governance) uses pre-computed neural embeddings for built-in policy retrieval. These are generated at build time and shipped with the wheel -- no extra install needed, works on all platforms including Windows 32-bit.
+
+For **custom policies** (added to `.prototype/policies/`), TF-IDF is used by default. Non-Windows users who want neural-quality embeddings for custom policies can optionally install:
+
+```bash
+pip install sentence-transformers
+```
+
+Note: `sentence-transformers` requires `torch`, which has no 32-bit Windows wheels. This optional install is only for macOS/Linux or 64-bit Windows Python environments.
+
 You also need access to at least one AI provider. See the [AI Provider Setup](#ai-provider-setup) section below.
 
 ## Install from Wheel
@@ -19,7 +29,7 @@ You also need access to at least one AI provider. See the [AI Provider Setup](#a
 Download the latest `.whl` file from the [Releases](https://github.com/Azure/az-prototype/releases) page, then install it as an Azure CLI extension:
 
 ```bash
-az extension add --source azext_prototype-0.2.1b5-py3-none-any.whl
+az extension add --source azext_prototype-0.2.1b6-py3-none-any.whl
 ```
 
 If you have a previous version installed, remove it first (see [Upgrade](#upgrade)).

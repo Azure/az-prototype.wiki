@@ -35,3 +35,4 @@
 
 **Help**
 - [Troubleshooting](Troubleshooting)
+- [Debug Logging](Debug-Logging)
