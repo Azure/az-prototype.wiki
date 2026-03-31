@@ -33,6 +33,9 @@
 - [Knowledge System](Knowledge-System)
 - [Escalation](Escalation)
 
+**Quality**
+- [Benchmarks](Benchmarks)
+
 **Help**
 - [Troubleshooting](Troubleshooting)
 - [Debug Logging](Debug-Logging)

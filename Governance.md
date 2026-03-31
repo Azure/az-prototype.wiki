@@ -184,7 +184,7 @@ Anti-patterns are post-generation detectors. After an agent generates code, the 
 
 ### Domains
 
-There are 9 domain YAML files containing 33 checks total:
+There are 10 domain YAML files containing 39 checks total:
 
 | Domain | File | Focus |
 |--------|------|-------|
@@ -196,7 +196,8 @@ There are 9 domain YAML files containing 33 checks total:
 | Encryption | `encryption.yaml` | Missing TLS, unencrypted data at rest |
 | Monitoring | `monitoring.yaml` | Missing diagnostics, no alerting |
 | Cost | `cost.yaml` | Over-provisioned SKUs, missing autoscale |
-| Completeness | `completeness.yaml` | Missing outputs, incomplete modules |
+| Completeness | `completeness.yaml` | Missing outputs, incomplete modules, hardcoded upstream names |
+| Terraform Structure | `terraform_structure.yaml` | Unused azurerm/random providers, azapi v1.x versions, non-deterministic uuid(), jsondecode on v2.x, azurerm resource usage |
 
 ### Detection Mechanism
 

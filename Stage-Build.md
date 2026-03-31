@@ -127,6 +127,19 @@ QA review  -->  identify affected stages  -->  regenerate with fix instructions
 - The architect agent is used first to map QA findings to stages; regex fallback is used if the agent call fails.
 - A maximum of 2 remediation attempts per stage prevents infinite loops.
 - After the final QA pass, any remaining issues are reported to the user in the review loop.
+- Governance severity escalates with each attempt: "MUST fix" to "CRITICAL" to "FINAL ATTEMPT."
+
+## Generation Directives
+
+The build pipeline injects several CRITICAL directives into every code generation prompt:
+
+- **Directive hierarchy** -- NEVER/MUST directives in policies always override architecture context and POC notes during generation. Users can override post-generation via PolicyResolver.
+- **Tag placement** -- Tags on `azapi_resource` must be a top-level attribute, never inside the `body` block. Tags inside body are rejected.
+- **Scope boundary** -- Only resources listed in "Services in This Stage" or required by policy companions may be generated. Unrequested subnets, firewall rules, and speculative resources are rejected.
+- **Provider restrictions** -- Only `hashicorp/azapi` is allowed. `azurerm` and `random` providers are rejected. All resources must use `azapi_resource` with ARM types.
+- **Subnet drift prevention** -- VNet subnets must be created as separate child resources, not inline in the VNet body. Inline subnets cause Terraform state drift.
+- **deploy.sh requirements** -- Scripts must include `--dry-run`, `--destroy`, `--help` argument parsing, pre-flight validation, post-deployment verification, and error handling. Scripts under 100 lines are rejected.
+- **RBAC principal separation** -- Administrative roles target the deploying user; data-plane roles target the application managed identity.
 
 ## Output Structure
 

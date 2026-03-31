@@ -47,7 +47,7 @@ The Copilot provider supports dynamic model discovery via the `/models` endpoint
 
 - Endpoint: `https://api.enterprise.githubcopilot.com`
 - Authentication: Raw OAuth token (`gho_`, `ghu_`, `ghp_` prefixes) sent as Bearer token
-- Timeout: 300 seconds (configurable via `COPILOT_TIMEOUT` environment variable)
+- Timeout: 600 seconds (configurable via `COPILOT_TIMEOUT` environment variable)
 - No SDK dependency -- uses direct HTTP calls via `requests`
 
 ## GitHub Models
