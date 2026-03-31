@@ -184,7 +184,7 @@ Anti-patterns are post-generation detectors. After an agent generates code, the 
 
 ### Domains
 
-There are 10 domain YAML files containing 39 checks total:
+There are 10 domain YAML files containing 40 checks total:
 
 | Domain | File | Focus |
 |--------|------|-------|

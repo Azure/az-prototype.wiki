@@ -34,7 +34,7 @@ Each stage is re-entrant. Re-run `design` after deployment to refine architectur
 
 - **11 AI agents** — cloud-architect, biz-analyst, project-manager, terraform-agent, bicep-agent, app-developer, qa-engineer, cost-analyst, doc-agent, security-reviewer, monitoring-agent
 - **5 workload templates** — web-app, serverless-api, microservices, ai-app, data-pipeline
-- **Governance engine** — 58 policy rules, 39 anti-pattern checks, 38 design standards enforced during generation
+- **Governance engine** — 58 policy rules, 40 anti-pattern checks, 38 design standards enforced during generation
 - **Benchmark suite** — 14 quality benchmarks (B-INST through B-ANTI) for measuring AI-generated code quality, with HTML dashboard, PDF reporting, and trend tracking
 - **TUI dashboard** — Rich interactive terminal UI for design, build, and deploy sessions
 - **Cost analysis** — S/M/L tier estimation via the cost-analyst agent
