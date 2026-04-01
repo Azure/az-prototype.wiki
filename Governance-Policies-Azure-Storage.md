@@ -9,26 +9,16 @@
 **File**: `storage-account.policy.yaml`
 **Services**: storage
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| ST-001 | required | Create Storage Account with shared key disabled, public blob access disabled, TLS 1.2, HTTPS-only, and public network access disabled |
-| ST-002 | recommended | Enable blob versioning and soft delete for data protection |
-| ST-003 | recommended | Enable diagnostic settings to Log Analytics workspace |
-| ST-004 | recommended | Configure lifecycle management policies for cost optimization |
-| ST-005 | recommended | Configure zone-redundant or geo-zone-redundant storage replication |
-| ST-006 | recommended | Enable point-in-time restore for block blob data protection |
-| ST-007 | recommended | Apply an Azure Resource Manager lock on the storage account |
-| ST-008 | recommended | Enable immutability policies for compliance-critical blob data |
-
-**ST-001 Prohibitions:**
-- NEVER set allowSharedKeyAccess to true — all access must use Entra RBAC
-- NEVER set allowBlobPublicAccess to true for internal data
-- NEVER set minimumTlsVersion below TLS1_2
-- NEVER set supportsHttpsTrafficOnly to false
-- NEVER set publicNetworkAccess to Enabled
-- NEVER use account keys or shared access signatures (SAS) for application access — use managed identity with RBAC
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| ST-001 | **[required]** Create Storage Account with shared key disabled, public blob access disabled, TLS 1.2, HTTPS-only, and public network access disabled<br /><br />NEVER: NEVER set allowSharedKeyAccess to true — all access must use Entra RBAC<br />NEVER: NEVER set allowBlobPublicAccess to true for internal data<br />NEVER: NEVER set minimumTlsVersion below TLS1_2<br />NEVER: NEVER set supportsHttpsTrafficOnly to false<br />NEVER: NEVER set publicNetworkAccess to Enabled<br />NEVER: NEVER use account keys or shared access signatures (SAS) for application access — use managed identity with RBAC | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| ST-002 | **[recommended]** Enable blob versioning and soft delete for data protection | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| ST-003 | **[recommended]** Enable diagnostic settings to Log Analytics workspace | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| ST-004 | **[recommended]** Configure lifecycle management policies for cost optimization | `cloud-architect`, `terraform-agent`, `bicep-agent`, `cost-analyst` |
+| ST-005 | **[recommended]** Configure zone-redundant or geo-zone-redundant storage replication | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| ST-006 | **[recommended]** Enable point-in-time restore for block blob data protection | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| ST-007 | **[recommended]** Apply an Azure Resource Manager lock on the storage account | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| ST-008 | **[recommended]** Enable immutability policies for compliance-critical blob data | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
 
 ### Anti-Patterns
 
@@ -39,7 +29,7 @@
 - **Don't**: Do not use SAS tokens for long-lived access
   **Instead**: Use managed identity RBAC for application access; use user delegation SAS only for short-lived anonymous access
 
-### References
+<details><summary>References</summary>
 
 - [Storage security recommendations](https://learn.microsoft.com/azure/storage/blobs/security-recommendations)
 - [Storage account overview](https://learn.microsoft.com/azure/storage/common/storage-account-overview)
@@ -47,5 +37,7 @@
 - [WAF: Azure Blob Storage service guide](https://learn.microsoft.com/azure/well-architected/service-guides/azure-blob-storage)
 - [Blob data protection overview](https://learn.microsoft.com/azure/storage/blobs/data-protection-overview)
 - [Immutable storage for blobs](https://learn.microsoft.com/azure/storage/blobs/immutable-storage-overview)
+
+</details>
 
 ---

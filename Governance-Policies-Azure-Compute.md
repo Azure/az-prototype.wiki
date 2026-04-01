@@ -9,29 +9,19 @@
 **File**: `aks.policy.yaml`
 **Services**: aks
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| AKS-001 | required | Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity |
-| AKS-002 | required | Enable OMS agent addon for container monitoring |
-| AKS-003 | required | Use VNet integration with azure CNI for network policy support |
-| AKS-004 | recommended | Use Free tier for POC, Standard tier for production |
-| AKS-005 | recommended | Enable cluster autoscaler on node pools |
-| AKS-006 | required | Enable Microsoft Defender for Containers on the cluster |
-| AKS-007 | required | Enable Azure Policy addon for AKS to enforce pod security and compliance |
-| AKS-008 | recommended | Disable local accounts and enforce Microsoft Entra ID-only authentication |
-| AKS-009 | recommended | Use availability zones for AKS node pools |
-| AKS-010 | recommended | Use NAT gateway for clusters with many concurrent outbound connections |
-| AKS-011 | recommended | Use the AKS uptime SLA (Standard tier) for production-grade clusters |
-
-**AKS-001 Prohibitions:**
-- NEVER set enableRBAC to false — Kubernetes RBAC must always be enabled
-- NEVER set enablePrivateCluster to false — API server must not be publicly accessible
-- NEVER use service principal (servicePrincipalProfile) — use managed identity
-- NEVER use kubenet network plugin — use azure CNI for VNet integration
-- NEVER disable workload identity — it replaces pod identity and AAD pod identity (both deprecated)
-- NEVER use local accounts — set disableLocalAccounts to true in production
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| AKS-001 | **[required]** Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity<br /><br />NEVER: NEVER set enableRBAC to false — Kubernetes RBAC must always be enabled<br />NEVER: NEVER set enablePrivateCluster to false — API server must not be publicly accessible<br />NEVER: NEVER use service principal (servicePrincipalProfile) — use managed identity<br />NEVER: NEVER use kubenet network plugin — use azure CNI for VNet integration<br />NEVER: NEVER disable workload identity — it replaces pod identity and AAD pod identity (both deprecated)<br />NEVER: NEVER use local accounts — set disableLocalAccounts to true in production | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AKS-002 | **[required]** Enable OMS agent addon for container monitoring | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| AKS-003 | **[required]** Use VNet integration with azure CNI for network policy support | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AKS-004 | **[recommended]** Use Free tier for POC, Standard tier for production | `cloud-architect`, `cost-analyst` |
+| AKS-005 | **[recommended]** Enable cluster autoscaler on node pools | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
+| AKS-006 | **[required]** Enable Microsoft Defender for Containers on the cluster | `cloud-architect`, `security-reviewer` |
+| AKS-007 | **[required]** Enable Azure Policy addon for AKS to enforce pod security and compliance | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
+| AKS-008 | **[recommended]** Disable local accounts and enforce Microsoft Entra ID-only authentication | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
+| AKS-009 | **[recommended]** Use availability zones for AKS node pools | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| AKS-010 | **[recommended]** Use NAT gateway for clusters with many concurrent outbound connections | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| AKS-011 | **[recommended]** Use the AKS uptime SLA (Standard tier) for production-grade clusters | `cloud-architect`, `cost-analyst` |
 
 ### Anti-Patterns
 
@@ -44,7 +34,7 @@
 - **Don't**: Do not use pod identity (deprecated)
   **Instead**: Use workload identity with OIDC issuer
 
-### References
+<details><summary>References</summary>
 
 - [AKS best practices](https://learn.microsoft.com/azure/aks/best-practices)
 - [AKS private clusters](https://learn.microsoft.com/azure/aks/private-clusters)
@@ -54,6 +44,8 @@
 - [Microsoft Defender for Containers](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction)
 - [Azure Policy for AKS](https://learn.microsoft.com/azure/aks/use-azure-policy)
 
+</details>
+
 ---
 
 ## Batch
@@ -61,21 +53,12 @@
 **File**: `batch.policy.yaml`
 **Services**: batch
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| BATCH-001 | required | Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode |
-| BATCH-002 | required | Deploy Batch pools with VNet injection and no public IP for compute nodes |
-| BATCH-003 | recommended | Configure auto-scale formulas for cost optimization |
-| BATCH-004 | recommended | Use container task execution for reproducible and isolated job processing |
-
-**BATCH-001 Prohibitions:**
-- Never use shared key authentication — set allowedAuthenticationModes to AAD only
-- Never hardcode storage account keys in auto-storage config — use BatchAccountManagedIdentity
-- Never set publicNetworkAccess to Enabled without network profile restrictions
-- Never use BatchService pool allocation mode when VNet control is required
-- Never embed secrets in task command lines — use Key Vault references
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| BATCH-001 | **[required]** Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode<br /><br />NEVER: Never use shared key authentication — set allowedAuthenticationModes to AAD only<br />NEVER: Never hardcode storage account keys in auto-storage config — use BatchAccountManagedIdentity<br />NEVER: Never set publicNetworkAccess to Enabled without network profile restrictions<br />NEVER: Never use BatchService pool allocation mode when VNet control is required<br />NEVER: Never embed secrets in task command lines — use Key Vault references | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| BATCH-002 | **[required]** Deploy Batch pools with VNet injection and no public IP for compute nodes | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| BATCH-003 | **[recommended]** Configure auto-scale formulas for cost optimization | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
+| BATCH-004 | **[recommended]** Use container task execution for reproducible and isolated job processing | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
 
 ### Anti-Patterns
 
@@ -84,10 +67,12 @@
 - **Don't**: Do not deploy pools with public IP addresses
   **Instead**: Use VNet injection with publicIPAddressConfiguration set to NoPublicIPAddresses
 
-### References
+<details><summary>References</summary>
 
 - [Azure Batch security best practices](https://learn.microsoft.com/azure/batch/security-best-practices)
 - [Batch account with private endpoints](https://learn.microsoft.com/azure/batch/private-connectivity)
+
+</details>
 
 ---
 
@@ -96,21 +81,12 @@
 **File**: `container-instances.policy.yaml`
 **Services**: container-instances
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| ACI-001 | required | Deploy Azure Container Instances with managed identity, VNet injection, and no public IP |
-| ACI-002 | required | Use secure environment variables or Key Vault references for secrets |
-| ACI-003 | recommended | Set resource limits and requests on all containers |
-| ACI-004 | recommended | Pull images from a private registry using managed identity |
-
-**ACI-001 Prohibitions:**
-- Never hardcode registry passwords in imageRegistryCredentials — use managed identity
-- Never set ipAddress.type to Public for production workloads
-- Never pass secrets as plain-text environment variables — use secure environment variables or Key Vault
-- Never omit resource limits — always set both requests and limits for cpu and memory
-- Never use latest tag for container images — always pin to a specific version or digest
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| ACI-001 | **[required]** Deploy Azure Container Instances with managed identity, VNet injection, and no public IP<br /><br />NEVER: Never hardcode registry passwords in imageRegistryCredentials — use managed identity<br />NEVER: Never set ipAddress.type to Public for production workloads<br />NEVER: Never pass secrets as plain-text environment variables — use secure environment variables or Key Vault<br />NEVER: Never omit resource limits — always set both requests and limits for cpu and memory<br />NEVER: Never use latest tag for container images — always pin to a specific version or digest | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| ACI-002 | **[required]** Use secure environment variables or Key Vault references for secrets | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| ACI-003 | **[recommended]** Set resource limits and requests on all containers | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| ACI-004 | **[recommended]** Pull images from a private registry using managed identity | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
 
 ### Anti-Patterns
 
@@ -119,10 +95,12 @@
 - **Don't**: Do not use registry passwords for image pull
   **Instead**: Use managed identity with AcrPull role assignment on the container registry
 
-### References
+<details><summary>References</summary>
 
 - [Azure Container Instances documentation](https://learn.microsoft.com/azure/container-instances/container-instances-overview)
 - [ACI VNet deployment](https://learn.microsoft.com/azure/container-instances/container-instances-vnet)
+
+</details>
 
 ---
 
@@ -131,30 +109,12 @@
 **File**: `disk-encryption-set.policy.yaml`
 **Services**: disk-encryption-set
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| DES-001 | required | Create Disk Encryption Set with customer-managed key from Key Vault |
-| DES-002 | required | Grant the Disk Encryption Set identity access to the Key Vault |
-| DES-003 | required | Enable automatic key rotation to latest key version |
-| DES-004 | recommended | Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption |
-
-**DES-001 Prohibitions:**
-- Do not use EncryptionAtRestWithPlatformKey when CMK is required by policy
-- Do not disable rotationToLatestKeyVersionEnabled — manual rotation causes outages on key expiry
-- Do not use a Key Vault without purge protection — key deletion would make disks inaccessible
-
-**DES-002 Prohibitions:**
-- Do not use access policies for Key Vault when using RBAC authorization model
-- Do not grant Key Vault Administrator to the DES — use least-privilege Crypto Service Encryption User
-
-**DES-003 Prohibitions:**
-- Do not pin keyUrl to a specific key version when auto-rotation is enabled
-- Do not disable auto-rotation without an explicit key rotation procedure
-
-**DES-004 Prohibitions:**
-- Do not use double encryption on ultra-performance workloads without measuring impact
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| DES-001 | **[required]** Create Disk Encryption Set with customer-managed key from Key Vault<br /><br />NEVER: Do not use EncryptionAtRestWithPlatformKey when CMK is required by policy<br />NEVER: Do not disable rotationToLatestKeyVersionEnabled — manual rotation causes outages on key expiry<br />NEVER: Do not use a Key Vault without purge protection — key deletion would make disks inaccessible | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| DES-002 | **[required]** Grant the Disk Encryption Set identity access to the Key Vault<br /><br />NEVER: Do not use access policies for Key Vault when using RBAC authorization model<br />NEVER: Do not grant Key Vault Administrator to the DES — use least-privilege Crypto Service Encryption User | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| DES-003 | **[required]** Enable automatic key rotation to latest key version<br /><br />NEVER: Do not pin keyUrl to a specific key version when auto-rotation is enabled<br />NEVER: Do not disable auto-rotation without an explicit key rotation procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| DES-004 | **[recommended]** Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption<br /><br />NEVER: Do not use double encryption on ultra-performance workloads without measuring impact | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
 
 ### Anti-Patterns
 
@@ -163,10 +123,12 @@
 - **Don't**: Do not store encryption keys in the same Key Vault as application secrets
   **Instead**: Use a dedicated Key Vault for disk encryption keys with restricted access
 
-### References
+<details><summary>References</summary>
 
 - [Disk Encryption Sets documentation](https://learn.microsoft.com/azure/virtual-machines/disk-encryption)
 - [Customer-managed keys for managed disks](https://learn.microsoft.com/azure/virtual-machines/disk-encryption-overview)
+
+</details>
 
 ---
 
@@ -175,35 +137,13 @@
 **File**: `virtual-machines.policy.yaml`
 **Services**: virtual-machines
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| VM-001 | required | Deploy VMs with managed identity, SSH key auth (Linux), and no public IP |
-| VM-002 | required | Enable Trusted Launch with Secure Boot and vTPM |
-| VM-003 | required | Enable encryption at host and use Disk Encryption Sets for CMK |
-| VM-004 | recommended | Install Azure Monitor Agent and configure data collection rules |
-| VM-005 | recommended | Enable automatic OS patching with AutomaticByPlatform mode |
-
-**VM-001 Prohibitions:**
-- Do not use password authentication for Linux VMs — use SSH keys
-- Do not hardcode adminPassword in templates — use Key Vault references
-- Do not assign public IPs to VMs — use Bastion for management access
-- Do not deploy VMs without managed identity
-- Do not use unmanaged disks — always use managed disks
-
-**VM-002 Prohibitions:**
-- Do not disable Secure Boot or vTPM unless specific workload requires it
-- Do not use Gen1 images with Trusted Launch — requires Gen2 images
-
-**VM-003 Prohibitions:**
-- Do not rely solely on platform-managed encryption when compliance requires CMK
-
-**VM-004 Prohibitions:**
-- Do not use the legacy Microsoft Monitoring Agent (MMA) — it is deprecated
-
-**VM-005 Prohibitions:**
-- Do not use Manual patch mode without an explicit patching procedure
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| VM-001 | **[required]** Deploy VMs with managed identity, SSH key auth (Linux), and no public IP<br /><br />NEVER: Do not use password authentication for Linux VMs — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not assign public IPs to VMs — use Bastion for management access<br />NEVER: Do not deploy VMs without managed identity<br />NEVER: Do not use unmanaged disks — always use managed disks | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| VM-002 | **[required]** Enable Trusted Launch with Secure Boot and vTPM<br /><br />NEVER: Do not disable Secure Boot or vTPM unless specific workload requires it<br />NEVER: Do not use Gen1 images with Trusted Launch — requires Gen2 images | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| VM-003 | **[required]** Enable encryption at host and use Disk Encryption Sets for CMK<br /><br />NEVER: Do not rely solely on platform-managed encryption when compliance requires CMK | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| VM-004 | **[recommended]** Install Azure Monitor Agent and configure data collection rules<br /><br />NEVER: Do not use the legacy Microsoft Monitoring Agent (MMA) — it is deprecated | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| VM-005 | **[recommended]** Enable automatic OS patching with AutomaticByPlatform mode<br /><br />NEVER: Do not use Manual patch mode without an explicit patching procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
 
 ### Anti-Patterns
 
@@ -214,11 +154,13 @@
 - **Don't**: Do not deploy VMs without encryption at host
   **Instead**: Enable encryptionAtHost: true in the security profile
 
-### References
+<details><summary>References</summary>
 
 - [Virtual machines documentation](https://learn.microsoft.com/azure/virtual-machines/overview)
 - [Trusted Launch for VMs](https://learn.microsoft.com/azure/virtual-machines/trusted-launch)
 - [Azure Monitor Agent](https://learn.microsoft.com/azure/azure-monitor/agents/azure-monitor-agent-overview)
+
+</details>
 
 ---
 
@@ -227,31 +169,12 @@
 **File**: `vmss.policy.yaml`
 **Services**: vmss
 
-### Rules
-
-| ID | Severity | Description |
-|-----|----------|-------------|
-| VMSS-001 | required | Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution |
-| VMSS-002 | required | Enable encryption at host for VMSS instances |
-| VMSS-003 | required | Configure autoscale rules based on relevant metrics |
-| VMSS-004 | recommended | Enable automatic OS upgrades and automatic instance repairs |
-
-**VMSS-001 Prohibitions:**
-- Do not use Uniform orchestration mode for new deployments — Flexible is recommended
-- Do not use password authentication for Linux — use SSH keys
-- Do not hardcode adminPassword in templates — use Key Vault references
-- Do not deploy VMSS without NSG on network interfaces
-- Do not assign public IPs to VMSS instances — use internal LB and Bastion
-
-**VMSS-002 Prohibitions:**
-- Do not disable encryption at host — temp disks and caches would be unencrypted
-
-**VMSS-003 Prohibitions:**
-- Do not set minimum capacity to 0 in production — leaves no instances for traffic
-- Do not use only scale-out rules without scale-in — costs will grow unbounded
-
-**VMSS-004 Prohibitions:**
-- Do not enable automatic repairs without a health probe — repairs need health signal
+| Policy ID | Description | Agents |
+| --------- | ----------- | ------ |
+| VMSS-001 | **[required]** Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution<br /><br />NEVER: Do not use Uniform orchestration mode for new deployments — Flexible is recommended<br />NEVER: Do not use password authentication for Linux — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not deploy VMSS without NSG on network interfaces<br />NEVER: Do not assign public IPs to VMSS instances — use internal LB and Bastion | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| VMSS-002 | **[required]** Enable encryption at host for VMSS instances<br /><br />NEVER: Do not disable encryption at host — temp disks and caches would be unencrypted | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| VMSS-003 | **[required]** Configure autoscale rules based on relevant metrics<br /><br />NEVER: Do not set minimum capacity to 0 in production — leaves no instances for traffic<br />NEVER: Do not use only scale-out rules without scale-in — costs will grow unbounded | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| VMSS-004 | **[recommended]** Enable automatic OS upgrades and automatic instance repairs<br /><br />NEVER: Do not enable automatic repairs without a health probe — repairs need health signal | `terraform-agent`, `bicep-agent`, `cloud-architect` |
 
 ### Anti-Patterns
 
@@ -260,9 +183,11 @@
 - **Don't**: Do not use password authentication for Linux VMSS instances
   **Instead**: Use SSH key authentication with disablePasswordAuthentication: true
 
-### References
+<details><summary>References</summary>
 
 - [VMSS documentation](https://learn.microsoft.com/azure/virtual-machine-scale-sets/overview)
 - [Flexible orchestration mode](https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes)
+
+</details>
 
 ---
