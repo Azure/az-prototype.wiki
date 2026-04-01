@@ -23,7 +23,18 @@
 **Agent System**
 - [Agents](Agent-System)
 - [Governance](Governance)
-  - [Anti-Patterns](Governance-Anti-Patterns)
+  - Anti-Patterns
+    - [Authentication](Governance-Anti-Patterns-Authentication)
+    - [Bicep Structure](Governance-Anti-Patterns-Bicep-Structure)
+    - [Completeness](Governance-Anti-Patterns-Completeness)
+    - [Containers](Governance-Anti-Patterns-Containers)
+    - [Cost](Governance-Anti-Patterns-Cost)
+    - [Encryption](Governance-Anti-Patterns-Encryption)
+    - [Monitoring](Governance-Anti-Patterns-Monitoring)
+    - [Networking](Governance-Anti-Patterns-Networking)
+    - [Security](Governance-Anti-Patterns-Security)
+    - [Storage](Governance-Anti-Patterns-Storage)
+    - [Terraform Structure](Governance-Anti-Patterns-Terraform-Structure)
   - Standards
     - Application
       - [Dotnet](Governance-Standards-Application-Dotnet)
