@@ -6,7 +6,9 @@ Design standards are injected into agent system messages to guide code quality. 
 
 ---
 
-## Dotnet
+## Application
+
+#### Dotnet
 | ID | Principle | Rationale |
 |-----|-----------|-----------|
 | CS-001 | Use Azure SDK with DefaultAzureCredential | Always use DefaultAzureCredential from Azure.Identity for authenticating to Azure services.  This wo |
@@ -17,7 +19,7 @@ Design standards are injected into agent system messages to guide code quality. 
 
 ---
 
-## Python
+#### Python
 | ID | Principle | Rationale |
 |-----|-----------|-----------|
 | PY-001 | Use Azure SDK with DefaultAzureCredential | Always use DefaultAzureCredential from azure-identity for authenticating to Azure services.  This wo |
@@ -28,7 +30,9 @@ Design standards are injected into agent system messages to guide code quality. 
 
 ---
 
-## Modules
+## IaC
+
+#### Bicep
 | ID | Principle | Rationale |
 |-----|-----------|-----------|
 | BCP-001 | Standard File Layout | Bicep templates must follow a consistent ordering: targetScope (if needed), parameters, variables, r |
@@ -42,29 +46,7 @@ Design standards are injected into agent system messages to guide code quality. 
 
 ---
 
-## Coding
-| ID | Principle | Rationale |
-|-----|-----------|-----------|
-| CODE-001 | Meaningful Names | Use descriptive, intention-revealing names for variables, functions, resources, and modules.  Avoid  |
-| CODE-002 | Small Functions | Functions should be short and focused.  If a function exceeds roughly 30 lines, it likely does too m |
-| CODE-003 | Error Handling at Boundaries | Handle errors at system boundaries (user input, external APIs, file I/O).  Internal code should trus |
-| CODE-004 | Consistent Module Structure | Terraform modules should follow a consistent file layout: main.tf, variables.tf, outputs.tf, locals. |
-| CODE-005 | Parameterize, Don't Hard-Code | All environment-specific values (names, regions, SKUs, IP ranges) must be parameterized via variable |
-
----
-
-## Design
-| ID | Principle | Rationale |
-|-----|-----------|-----------|
-| DES-001 | Single Responsibility | Every function, method, class, and module must have exactly one responsibility.  If a function does  |
-| DES-002 | DRY (Don't Repeat Yourself) | Extract repeated logic into shared functions, modules, or variables. Duplication is acceptable only  |
-| DES-003 | Open/Closed Principle | Modules and classes should be open for extension but closed for modification.  Use variables, parame |
-| DES-004 | Least Privilege | Grant only the minimum permissions required.  Every role assignment, network rule, and access grant  |
-| DES-005 | Explicit Over Implicit | Be explicit about configuration, dependencies, and behavior. Avoid relying on defaults that may chan |
-
----
-
-## Modules
+#### Terraform
 | ID | Principle | Rationale |
 |-----|-----------|-----------|
 | TF-001 | Standard File Layout | Every Terraform module must use the standard file layout: main.tf (resources only), variables.tf (in |
@@ -77,5 +59,29 @@ Design standards are injected into agent system messages to guide code quality. 
 | TF-008 | Complete Stage Outputs | Every stage's outputs.tf MUST export all resource names, IDs, and endpoints that ANY downstream stag |
 | TF-009 | Complete and Robust deploy.sh | Every stage MUST include a deploy.sh that is syntactically complete and runnable. It must use set -e |
 | TF-010 | Companion Resources for Disabled Auth | When disabling local/key-based authentication on any service (local_authentication_disabled = true,  |
+
+---
+
+## Principles
+
+#### Coding
+| ID | Principle | Rationale |
+|-----|-----------|-----------|
+| CODE-001 | Meaningful Names | Use descriptive, intention-revealing names for variables, functions, resources, and modules.  Avoid  |
+| CODE-002 | Small Functions | Functions should be short and focused.  If a function exceeds roughly 30 lines, it likely does too m |
+| CODE-003 | Error Handling at Boundaries | Handle errors at system boundaries (user input, external APIs, file I/O).  Internal code should trus |
+| CODE-004 | Consistent Module Structure | Terraform modules should follow a consistent file layout: main.tf, variables.tf, outputs.tf, locals. |
+| CODE-005 | Parameterize, Don't Hard-Code | All environment-specific values (names, regions, SKUs, IP ranges) must be parameterized via variable |
+
+---
+
+#### Design
+| ID | Principle | Rationale |
+|-----|-----------|-----------|
+| DES-001 | Single Responsibility | Every function, method, class, and module must have exactly one responsibility.  If a function does  |
+| DES-002 | DRY (Don't Repeat Yourself) | Extract repeated logic into shared functions, modules, or variables. Duplication is acceptable only  |
+| DES-003 | Open/Closed Principle | Modules and classes should be open for extension but closed for modification.  Use variables, parame |
+| DES-004 | Least Privilege | Grant only the minimum permissions required.  Every role assignment, network rule, and access grant  |
+| DES-005 | Explicit Over Implicit | Be explicit about configuration, dependencies, and behavior. Avoid relying on defaults that may chan |
 
 ---
