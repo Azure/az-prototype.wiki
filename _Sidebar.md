@@ -23,6 +23,25 @@
 **Agent System**
 - [Agents](Agent-System)
 - [Governance](Governance)
+  - [Anti-Patterns](Governance-Anti-Patterns)
+  - [Standards](Governance-Standards)
+  - Azure Policies
+    - [AI](Governance-Policies-Azure-Ai)
+    - [Compute](Governance-Policies-Azure-Compute)
+    - [Data](Governance-Policies-Azure-Data)
+    - [Identity](Governance-Policies-Azure-Identity)
+    - [Management](Governance-Policies-Azure-Management)
+    - [Messaging](Governance-Policies-Azure-Messaging)
+    - [Monitoring](Governance-Policies-Azure-Monitoring)
+    - [Networking](Governance-Policies-Azure-Networking)
+    - [Security](Governance-Policies-Azure-Security)
+    - [Storage](Governance-Policies-Azure-Storage)
+    - [Web & Apps](Governance-Policies-Azure-Web)
+  - Cross-Cutting
+    - [Cost](Governance-Policies-Cost)
+    - [Integration](Governance-Policies-Integration)
+    - [Performance](Governance-Policies-Performance)
+    - [Reliability](Governance-Policies-Reliability)
 
 **Features**
 - [Backlog Generation](Backlog-Generation)
