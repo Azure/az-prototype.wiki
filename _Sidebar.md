@@ -24,7 +24,16 @@
 - [Agents](Agent-System)
 - [Governance](Governance)
   - [Anti-Patterns](Governance-Anti-Patterns)
-  - [Standards](Governance-Standards)
+  - Standards
+    - Application
+      - [Dotnet](Governance-Standards-Application-Dotnet)
+      - [Python](Governance-Standards-Application-Python)
+    - IaC
+      - [Bicep](Governance-Standards-Iac-Bicep)
+      - [Terraform](Governance-Standards-Iac-Terraform)
+    - Principles
+      - [Coding](Governance-Standards-Principles-Coding)
+      - [Design](Governance-Standards-Principles-Design)
   - Azure Policies
     - [AI](Governance-Policies-Azure-Ai)
     - [Compute](Governance-Policies-Azure-Compute)
