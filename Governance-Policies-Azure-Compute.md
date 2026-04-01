@@ -11,17 +11,17 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| AKS-001 | **[required]** Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity<br /><br />NEVER: NEVER set enableRBAC to false — Kubernetes RBAC must always be enabled<br />NEVER: NEVER set enablePrivateCluster to false — API server must not be publicly accessible<br />NEVER: NEVER use service principal (servicePrincipalProfile) — use managed identity<br />NEVER: NEVER use kubenet network plugin — use azure CNI for VNet integration<br />NEVER: NEVER disable workload identity — it replaces pod identity and AAD pod identity (both deprecated)<br />NEVER: NEVER use local accounts — set disableLocalAccounts to true in production | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AKS-002 | **[required]** Enable OMS agent addon for container monitoring | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
-| AKS-003 | **[required]** Use VNet integration with azure CNI for network policy support | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AKS-004 | **[recommended]** Use Free tier for POC, Standard tier for production | `cloud-architect`, `cost-analyst` |
-| AKS-005 | **[recommended]** Enable cluster autoscaler on node pools | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
-| AKS-006 | **[required]** Enable Microsoft Defender for Containers on the cluster | `cloud-architect`, `security-reviewer` |
-| AKS-007 | **[required]** Enable Azure Policy addon for AKS to enforce pod security and compliance | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
-| AKS-008 | **[recommended]** Disable local accounts and enforce Microsoft Entra ID-only authentication | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
-| AKS-009 | **[recommended]** Use availability zones for AKS node pools | `cloud-architect`, `terraform-agent`, `bicep-agent` |
-| AKS-010 | **[recommended]** Use NAT gateway for clusters with many concurrent outbound connections | `cloud-architect`, `terraform-agent`, `bicep-agent` |
-| AKS-011 | **[recommended]** Use the AKS uptime SLA (Standard tier) for production-grade clusters | `cloud-architect`, `cost-analyst` |
+| AZ-AKS-001 | **[required]** Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity<br /><br />NEVER: NEVER set enableRBAC to false — Kubernetes RBAC must always be enabled<br />NEVER: NEVER set enablePrivateCluster to false — API server must not be publicly accessible<br />NEVER: NEVER use service principal (servicePrincipalProfile) — use managed identity<br />NEVER: NEVER use kubenet network plugin — use azure CNI for VNet integration<br />NEVER: NEVER disable workload identity — it replaces pod identity and AAD pod identity (both deprecated)<br />NEVER: NEVER use local accounts — set disableLocalAccounts to true in production | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AKS-002 | **[required]** Enable OMS agent addon for container monitoring | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| AZ-AKS-003 | **[required]** Use VNet integration with azure CNI for network policy support | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AKS-004 | **[recommended]** Use Free tier for POC, Standard tier for production | `cloud-architect`, `cost-analyst` |
+| AZ-AKS-005 | **[recommended]** Enable cluster autoscaler on node pools | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
+| AZ-AKS-006 | **[required]** Enable Microsoft Defender for Containers on the cluster | `cloud-architect`, `security-reviewer` |
+| AZ-AKS-007 | **[required]** Enable Azure Policy addon for AKS to enforce pod security and compliance | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
+| AZ-AKS-008 | **[recommended]** Disable local accounts and enforce Microsoft Entra ID-only authentication | `cloud-architect`, `terraform-agent`, `bicep-agent`, `security-reviewer` |
+| AZ-AKS-009 | **[recommended]** Use availability zones for AKS node pools | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| AZ-AKS-010 | **[recommended]** Use NAT gateway for clusters with many concurrent outbound connections | `cloud-architect`, `terraform-agent`, `bicep-agent` |
+| AZ-AKS-011 | **[recommended]** Use the AKS uptime SLA (Standard tier) for production-grade clusters | `cloud-architect`, `cost-analyst` |
 
 ### Anti-Patterns
 
@@ -55,10 +55,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| BATCH-001 | **[required]** Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode<br /><br />NEVER: Never use shared key authentication — set allowedAuthenticationModes to AAD only<br />NEVER: Never hardcode storage account keys in auto-storage config — use BatchAccountManagedIdentity<br />NEVER: Never set publicNetworkAccess to Enabled without network profile restrictions<br />NEVER: Never use BatchService pool allocation mode when VNet control is required<br />NEVER: Never embed secrets in task command lines — use Key Vault references | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| BATCH-002 | **[required]** Deploy Batch pools with VNet injection and no public IP for compute nodes | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| BATCH-003 | **[recommended]** Configure auto-scale formulas for cost optimization | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
-| BATCH-004 | **[recommended]** Use container task execution for reproducible and isolated job processing | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-BATCH-001 | **[required]** Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode<br /><br />NEVER: Never use shared key authentication — set allowedAuthenticationModes to AAD only<br />NEVER: Never hardcode storage account keys in auto-storage config — use BatchAccountManagedIdentity<br />NEVER: Never set publicNetworkAccess to Enabled without network profile restrictions<br />NEVER: Never use BatchService pool allocation mode when VNet control is required<br />NEVER: Never embed secrets in task command lines — use Key Vault references | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-BATCH-002 | **[required]** Deploy Batch pools with VNet injection and no public IP for compute nodes | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-BATCH-003 | **[recommended]** Configure auto-scale formulas for cost optimization | `terraform-agent`, `bicep-agent`, `cloud-architect`, `cost-analyst` |
+| AZ-BATCH-004 | **[recommended]** Use container task execution for reproducible and isolated job processing | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
 
 ### Anti-Patterns
 
@@ -83,10 +83,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| ACI-001 | **[required]** Deploy Azure Container Instances with managed identity, VNet injection, and no public IP<br /><br />NEVER: Never hardcode registry passwords in imageRegistryCredentials — use managed identity<br />NEVER: Never set ipAddress.type to Public for production workloads<br />NEVER: Never pass secrets as plain-text environment variables — use secure environment variables or Key Vault<br />NEVER: Never omit resource limits — always set both requests and limits for cpu and memory<br />NEVER: Never use latest tag for container images — always pin to a specific version or digest | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| ACI-002 | **[required]** Use secure environment variables or Key Vault references for secrets | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
-| ACI-003 | **[recommended]** Set resource limits and requests on all containers | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| ACI-004 | **[recommended]** Pull images from a private registry using managed identity | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-ACI-001 | **[required]** Deploy Azure Container Instances with managed identity, VNet injection, and no public IP<br /><br />NEVER: Never hardcode registry passwords in imageRegistryCredentials — use managed identity<br />NEVER: Never set ipAddress.type to Public for production workloads<br />NEVER: Never pass secrets as plain-text environment variables — use secure environment variables or Key Vault<br />NEVER: Never omit resource limits — always set both requests and limits for cpu and memory<br />NEVER: Never use latest tag for container images — always pin to a specific version or digest | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-ACI-002 | **[required]** Use secure environment variables or Key Vault references for secrets | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-ACI-003 | **[recommended]** Set resource limits and requests on all containers | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-ACI-004 | **[recommended]** Pull images from a private registry using managed identity | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
 
 ### Anti-Patterns
 
@@ -111,10 +111,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| DES-001 | **[required]** Create Disk Encryption Set with customer-managed key from Key Vault<br /><br />NEVER: Do not use EncryptionAtRestWithPlatformKey when CMK is required by policy<br />NEVER: Do not disable rotationToLatestKeyVersionEnabled — manual rotation causes outages on key expiry<br />NEVER: Do not use a Key Vault without purge protection — key deletion would make disks inaccessible | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| DES-002 | **[required]** Grant the Disk Encryption Set identity access to the Key Vault<br /><br />NEVER: Do not use access policies for Key Vault when using RBAC authorization model<br />NEVER: Do not grant Key Vault Administrator to the DES — use least-privilege Crypto Service Encryption User | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| DES-003 | **[required]** Enable automatic key rotation to latest key version<br /><br />NEVER: Do not pin keyUrl to a specific key version when auto-rotation is enabled<br />NEVER: Do not disable auto-rotation without an explicit key rotation procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| DES-004 | **[recommended]** Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption<br /><br />NEVER: Do not use double encryption on ultra-performance workloads without measuring impact | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-DES-001 | **[required]** Create Disk Encryption Set with customer-managed key from Key Vault<br /><br />NEVER: Do not use EncryptionAtRestWithPlatformKey when CMK is required by policy<br />NEVER: Do not disable rotationToLatestKeyVersionEnabled — manual rotation causes outages on key expiry<br />NEVER: Do not use a Key Vault without purge protection — key deletion would make disks inaccessible | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-DES-002 | **[required]** Grant the Disk Encryption Set identity access to the Key Vault<br /><br />NEVER: Do not use access policies for Key Vault when using RBAC authorization model<br />NEVER: Do not grant Key Vault Administrator to the DES — use least-privilege Crypto Service Encryption User | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-DES-003 | **[required]** Enable automatic key rotation to latest key version<br /><br />NEVER: Do not pin keyUrl to a specific key version when auto-rotation is enabled<br />NEVER: Do not disable auto-rotation without an explicit key rotation procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-DES-004 | **[recommended]** Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption<br /><br />NEVER: Do not use double encryption on ultra-performance workloads without measuring impact | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
 
 ### Anti-Patterns
 
@@ -139,11 +139,11 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| VM-001 | **[required]** Deploy VMs with managed identity, SSH key auth (Linux), and no public IP<br /><br />NEVER: Do not use password authentication for Linux VMs — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not assign public IPs to VMs — use Bastion for management access<br />NEVER: Do not deploy VMs without managed identity<br />NEVER: Do not use unmanaged disks — always use managed disks | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| VM-002 | **[required]** Enable Trusted Launch with Secure Boot and vTPM<br /><br />NEVER: Do not disable Secure Boot or vTPM unless specific workload requires it<br />NEVER: Do not use Gen1 images with Trusted Launch — requires Gen2 images | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| VM-003 | **[required]** Enable encryption at host and use Disk Encryption Sets for CMK<br /><br />NEVER: Do not rely solely on platform-managed encryption when compliance requires CMK | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| VM-004 | **[recommended]** Install Azure Monitor Agent and configure data collection rules<br /><br />NEVER: Do not use the legacy Microsoft Monitoring Agent (MMA) — it is deprecated | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
-| VM-005 | **[recommended]** Enable automatic OS patching with AutomaticByPlatform mode<br /><br />NEVER: Do not use Manual patch mode without an explicit patching procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-VM-001 | **[required]** Deploy VMs with managed identity, SSH key auth (Linux), and no public IP<br /><br />NEVER: Do not use password authentication for Linux VMs — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not assign public IPs to VMs — use Bastion for management access<br />NEVER: Do not deploy VMs without managed identity<br />NEVER: Do not use unmanaged disks — always use managed disks | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-VM-002 | **[required]** Enable Trusted Launch with Secure Boot and vTPM<br /><br />NEVER: Do not disable Secure Boot or vTPM unless specific workload requires it<br />NEVER: Do not use Gen1 images with Trusted Launch — requires Gen2 images | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-VM-003 | **[required]** Enable encryption at host and use Disk Encryption Sets for CMK<br /><br />NEVER: Do not rely solely on platform-managed encryption when compliance requires CMK | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-VM-004 | **[recommended]** Install Azure Monitor Agent and configure data collection rules<br /><br />NEVER: Do not use the legacy Microsoft Monitoring Agent (MMA) — it is deprecated | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| AZ-VM-005 | **[recommended]** Enable automatic OS patching with AutomaticByPlatform mode<br /><br />NEVER: Do not use Manual patch mode without an explicit patching procedure | `terraform-agent`, `bicep-agent`, `cloud-architect` |
 
 ### Anti-Patterns
 
@@ -171,10 +171,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| VMSS-001 | **[required]** Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution<br /><br />NEVER: Do not use Uniform orchestration mode for new deployments — Flexible is recommended<br />NEVER: Do not use password authentication for Linux — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not deploy VMSS without NSG on network interfaces<br />NEVER: Do not assign public IPs to VMSS instances — use internal LB and Bastion | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| VMSS-002 | **[required]** Enable encryption at host for VMSS instances<br /><br />NEVER: Do not disable encryption at host — temp disks and caches would be unencrypted | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| VMSS-003 | **[required]** Configure autoscale rules based on relevant metrics<br /><br />NEVER: Do not set minimum capacity to 0 in production — leaves no instances for traffic<br />NEVER: Do not use only scale-out rules without scale-in — costs will grow unbounded | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| VMSS-004 | **[recommended]** Enable automatic OS upgrades and automatic instance repairs<br /><br />NEVER: Do not enable automatic repairs without a health probe — repairs need health signal | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-VMSS-001 | **[required]** Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution<br /><br />NEVER: Do not use Uniform orchestration mode for new deployments — Flexible is recommended<br />NEVER: Do not use password authentication for Linux — use SSH keys<br />NEVER: Do not hardcode adminPassword in templates — use Key Vault references<br />NEVER: Do not deploy VMSS without NSG on network interfaces<br />NEVER: Do not assign public IPs to VMSS instances — use internal LB and Bastion | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-VMSS-002 | **[required]** Enable encryption at host for VMSS instances<br /><br />NEVER: Do not disable encryption at host — temp disks and caches would be unencrypted | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-VMSS-003 | **[required]** Configure autoscale rules based on relevant metrics<br /><br />NEVER: Do not set minimum capacity to 0 in production — leaves no instances for traffic<br />NEVER: Do not use only scale-out rules without scale-in — costs will grow unbounded | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-VMSS-004 | **[recommended]** Enable automatic OS upgrades and automatic instance repairs<br /><br />NEVER: Do not enable automatic repairs without a health probe — repairs need health signal | `terraform-agent`, `bicep-agent`, `cloud-architect` |
 
 ### Anti-Patterns
 

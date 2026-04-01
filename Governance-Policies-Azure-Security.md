@@ -11,10 +11,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| DEF-001 | **[required]** Enable Microsoft Defender for Cloud on all resource types used in the deployment<br /><br />NEVER: Never set pricingTier to Free for production subscriptions<br />NEVER: Never disable Defender for ARM — it monitors control plane operations<br />NEVER: Never skip Defender for Key Vault when Key Vault is deployed<br />NEVER: Never disable Defender for Storage when storage accounts exist | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| DEF-002 | **[required]** Enable auto-provisioning of security agents and vulnerability assessment | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| DEF-003 | **[required]** Configure security contact for alert notifications<br /><br />NEVER: Never disable alert notifications for Owner and ServiceAdmin roles<br />NEVER: Never set minimalSeverity to High — Medium ensures broader coverage | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| DEF-004 | **[recommended]** Enable continuous export of Defender alerts to Log Analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer`, `monitoring-agent` |
+| AZ-DEF-001 | **[required]** Enable Microsoft Defender for Cloud on all resource types used in the deployment<br /><br />NEVER: Never set pricingTier to Free for production subscriptions<br />NEVER: Never disable Defender for ARM — it monitors control plane operations<br />NEVER: Never skip Defender for Key Vault when Key Vault is deployed<br />NEVER: Never disable Defender for Storage when storage accounts exist | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-DEF-002 | **[required]** Enable auto-provisioning of security agents and vulnerability assessment | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-DEF-003 | **[required]** Configure security contact for alert notifications<br /><br />NEVER: Never disable alert notifications for Owner and ServiceAdmin roles<br />NEVER: Never set minimalSeverity to High — Medium ensures broader coverage | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-DEF-004 | **[recommended]** Enable continuous export of Defender alerts to Log Analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer`, `monitoring-agent` |
 
 ### Anti-Patterns
 
@@ -39,8 +39,8 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| KV-001 | **[required]** Create Key Vault with RBAC authorization, soft-delete, purge protection, and public access disabled<br /><br />NEVER: NEVER set enableRbacAuthorization to false — do not use access policies<br />NEVER: NEVER set enableSoftDelete to false<br />NEVER: NEVER set enablePurgeProtection to false<br />NEVER: NEVER set publicNetworkAccess to Enabled<br />NEVER: NEVER use service principal secrets to access Key Vault — use managed identity | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| KV-002 | **[required]** Assign Key Vault RBAC roles to application identities | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-KV-001 | **[required]** Create Key Vault with RBAC authorization, soft-delete, purge protection, and public access disabled<br /><br />NEVER: NEVER set enableRbacAuthorization to false — do not use access policies<br />NEVER: NEVER set enableSoftDelete to false<br />NEVER: NEVER set enablePurgeProtection to false<br />NEVER: NEVER set publicNetworkAccess to Enabled<br />NEVER: NEVER use service principal secrets to access Key Vault — use managed identity | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-KV-002 | **[required]** Assign Key Vault RBAC roles to application identities | `terraform-agent`, `bicep-agent`, `cloud-architect` |
 
 ### Anti-Patterns
 
@@ -68,11 +68,11 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| HSM-001 | **[required]** Deploy Managed HSM with multiple administrators, RBAC authorization, and no public access<br /><br />NEVER: Never deploy with fewer than 3 initial admin object IDs — prevents lockout<br />NEVER: Never disable soft delete or purge protection<br />NEVER: Never set softDeleteRetentionInDays below 90<br />NEVER: Never set networkAcls bypass to AzureServices unless explicitly required<br />NEVER: Never set publicNetworkAccess to Enabled<br />NEVER: Never combine Crypto Officer and Crypto User roles on the same identity<br />NEVER: Never skip security domain download after initial activation | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| HSM-002 | **[required]** Enable soft delete with 90-day retention and purge protection | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| HSM-003 | **[required]** Download and securely store the security domain immediately after HSM activation | `cloud-architect`, `security-reviewer` |
-| HSM-004 | **[required]** Separate Crypto Officer and Crypto User roles — enforce dual control | `cloud-architect`, `security-reviewer` |
-| HSM-005 | **[recommended]** Enable diagnostic logging for all key operations to Log Analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer`, `monitoring-agent` |
+| AZ-HSM-001 | **[required]** Deploy Managed HSM with multiple administrators, RBAC authorization, and no public access<br /><br />NEVER: Never deploy with fewer than 3 initial admin object IDs — prevents lockout<br />NEVER: Never disable soft delete or purge protection<br />NEVER: Never set softDeleteRetentionInDays below 90<br />NEVER: Never set networkAcls bypass to AzureServices unless explicitly required<br />NEVER: Never set publicNetworkAccess to Enabled<br />NEVER: Never combine Crypto Officer and Crypto User roles on the same identity<br />NEVER: Never skip security domain download after initial activation | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-HSM-002 | **[required]** Enable soft delete with 90-day retention and purge protection | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-HSM-003 | **[required]** Download and securely store the security domain immediately after HSM activation | `cloud-architect`, `security-reviewer` |
+| AZ-HSM-004 | **[required]** Separate Crypto Officer and Crypto User roles — enforce dual control | `cloud-architect`, `security-reviewer` |
+| AZ-HSM-005 | **[recommended]** Enable diagnostic logging for all key operations to Log Analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer`, `monitoring-agent` |
 
 ### Anti-Patterns
 
@@ -99,11 +99,11 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| SNTL-001 | **[required]** Deploy Microsoft Sentinel on a dedicated Log Analytics workspace with onboarding state enabled<br /><br />NEVER: Never deploy Sentinel on a shared operational Log Analytics workspace — use a dedicated security workspace<br />NEVER: Never set retention below 90 days for Sentinel workspaces<br />NEVER: Never disable the Fusion alert rule — it is the primary ML-based threat detection mechanism<br />NEVER: Never hardcode tenant IDs in data connector configurations<br />NEVER: Never grant Microsoft Sentinel Contributor to analysts — use Responder for incident management | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| SNTL-002 | **[required]** Enable core data connectors for Azure Activity, Entra ID, and Defender for Cloud | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| SNTL-003 | **[required]** Enable the Fusion alert rule for ML-based multi-stage attack detection | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| SNTL-004 | **[recommended]** Configure automation rules for common incident response playbooks | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
-| SNTL-005 | **[recommended]** Set up workspace-level RBAC with Microsoft Sentinel-specific roles | `cloud-architect`, `security-reviewer` |
+| AZ-SNTL-001 | **[required]** Deploy Microsoft Sentinel on a dedicated Log Analytics workspace with onboarding state enabled<br /><br />NEVER: Never deploy Sentinel on a shared operational Log Analytics workspace — use a dedicated security workspace<br />NEVER: Never set retention below 90 days for Sentinel workspaces<br />NEVER: Never disable the Fusion alert rule — it is the primary ML-based threat detection mechanism<br />NEVER: Never hardcode tenant IDs in data connector configurations<br />NEVER: Never grant Microsoft Sentinel Contributor to analysts — use Responder for incident management | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-SNTL-002 | **[required]** Enable core data connectors for Azure Activity, Entra ID, and Defender for Cloud | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-SNTL-003 | **[required]** Enable the Fusion alert rule for ML-based multi-stage attack detection | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-SNTL-004 | **[recommended]** Configure automation rules for common incident response playbooks | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-SNTL-005 | **[recommended]** Set up workspace-level RBAC with Microsoft Sentinel-specific roles | `cloud-architect`, `security-reviewer` |
 
 ### Anti-Patterns
 

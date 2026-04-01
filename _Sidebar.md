@@ -37,11 +37,13 @@
     - [Security](Governance-Policies-Azure-Security)
     - [Storage](Governance-Policies-Azure-Storage)
     - [Web & Apps](Governance-Policies-Azure-Web)
-  - Cross-Cutting
-    - [Cost](Governance-Policies-Cost)
-    - [Integration](Governance-Policies-Integration)
+  - Well-Architected
+    - [Cost Optimization](Governance-Policies-Cost)
     - [Performance](Governance-Policies-Performance)
     - [Reliability](Governance-Policies-Reliability)
+    - [Security](Governance-Policies-Waf-Security)
+  - Cross-Cutting
+    - [Integration](Governance-Policies-Integration)
 
 **Features**
 - [Backlog Generation](Backlog-Generation)

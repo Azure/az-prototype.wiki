@@ -34,14 +34,33 @@ Policies are YAML documents (`*.policy.yaml`) that describe governance rules, im
 | [Storage](Governance-Policies-Azure-Storage) | Storage Accounts | 8 | Shared key disabled, versioning, lifecycle |
 | [Web & Apps](Governance-Policies-Azure-Web) | Container Registry, App Service, Container Apps, Functions, APIM, Front Door, Static Web Apps | 62 | HTTPS, TLS 1.2, managed identity, VNet integration |
 
+### Well-Architected Framework Policies
+
+| Category | Prefix | Rules | Details |
+|----------|--------|-------|---------|
+| [Cost Optimization](Governance-Policies-Cost) | `WAF-COST-` | 20 | SKU selection, auto-scaling, reserved instances, lifecycle management |
+| [Performance](Governance-Policies-Performance) | `WAF-PERF-` | 25 | Caching, database optimization, network performance, observability |
+| [Reliability](Governance-Policies-Reliability) | `WAF-REL-` | 20 | High availability, fault tolerance, backup/recovery, deployment safety |
+| [Security](Governance-Policies-Waf-Security) | `WAF-SEC-` | 16 | Authentication, data protection, managed identity, network isolation |
+
 ### Cross-Cutting Policies
 
-| Category | Rules | Details |
-|----------|-------|---------|
-| [Cost Optimization](Governance-Policies-Cost) | 20 | SKU selection, auto-scaling, reserved instances, lifecycle management |
-| [Integration Patterns](Governance-Policies-Integration) | 26 | API design, event-driven, microservices, data pipelines |
-| [Performance](Governance-Policies-Performance) | 25 | Caching, database optimization, network performance, observability |
-| [Reliability](Governance-Policies-Reliability) | 20 | High availability, fault tolerance, backup/recovery, deployment safety |
+| Category | Prefix | Rules | Details |
+|----------|--------|-------|---------|
+| [Integration Patterns](Governance-Policies-Integration) | `CC-INT-` | 26 | API design, event-driven, microservices, data pipelines |
+
+### Policy ID Prefixes
+
+| Prefix | Scope | Example |
+|--------|-------|---------|
+| `AZ-` | Azure service-specific rules | `AZ-SQL-001`, `AZ-KV-001`, `AZ-VNET-001` |
+| `WAF-COST-` | Well-Architected: Cost Optimization | `WAF-COST-SKU-001` |
+| `WAF-PERF-` | Well-Architected: Performance | `WAF-PERF-CACHE-001` |
+| `WAF-REL-` | Well-Architected: Reliability | `WAF-REL-HA-001` |
+| `WAF-SEC-` | Well-Architected: Security | `WAF-SEC-MI-001` |
+| `CC-INT-` | Cross-Cutting: Integration | `CC-INT-ED-001` |
+| `ANTI-` | Anti-pattern detection | `ANTI-AUTH-001` |
+| `STAN-` | Design standards | `STAN-DES-001` |
 
 ### Policy Structure
 

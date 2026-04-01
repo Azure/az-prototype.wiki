@@ -11,9 +11,9 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| AIS-001 | **[required]** Deploy Azure AI Search with managed identity, disabled API key auth, and no public access<br /><br />NEVER: Never hardcode search admin keys or query keys in source code or IaC<br />NEVER: Never set disableLocalAuth to false — always use Microsoft Entra authentication<br />NEVER: Never set publicNetworkAccess to enabled without compensating network controls<br />NEVER: Never use admin keys for query operations — use query keys or RBAC | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AIS-002 | **[recommended]** Configure semantic ranking and vector search with appropriate dimensions | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
-| AIS-003 | **[recommended]** Enable customer-managed key encryption for indexes containing sensitive data | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-AIS-001 | **[required]** Deploy Azure AI Search with managed identity, disabled API key auth, and no public access<br /><br />NEVER: Never hardcode search admin keys or query keys in source code or IaC<br />NEVER: Never set disableLocalAuth to false — always use Microsoft Entra authentication<br />NEVER: Never set publicNetworkAccess to enabled without compensating network controls<br />NEVER: Never use admin keys for query operations — use query keys or RBAC | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AIS-002 | **[recommended]** Configure semantic ranking and vector search with appropriate dimensions | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-AIS-003 | **[recommended]** Enable customer-managed key encryption for indexes containing sensitive data | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
 
 ### Anti-Patterns
 
@@ -38,10 +38,10 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| AOI-001 | **[required]** Deploy Azure OpenAI with managed identity and disable API key authentication<br /><br />NEVER: Never hardcode API keys in source code or IaC templates<br />NEVER: Never set disableLocalAuth to false — always disable key-based authentication<br />NEVER: Never set publicNetworkAccess to Enabled without compensating network controls<br />NEVER: Never embed endpoint URLs with keys in application configuration<br />NEVER: Never use Cognitive Services Contributor role when Cognitive Services OpenAI User suffices | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AOI-002 | **[required]** Deploy model instances with explicit capacity and version pinning<br /><br />NEVER: Never omit model version — always pin to a specific version string<br />NEVER: Never use versionUpgradeOption 'OnceNewDefaultVersionAvailable' in production<br />NEVER: Never deploy without explicit capacity (sku.capacity) | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AOI-003 | **[recommended]** Implement content filtering policies on all deployments | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| AOI-004 | **[recommended]** Configure rate limiting and retry logic in consuming applications | `app-developer`, `cloud-architect` |
+| AZ-AOI-001 | **[required]** Deploy Azure OpenAI with managed identity and disable API key authentication<br /><br />NEVER: Never hardcode API keys in source code or IaC templates<br />NEVER: Never set disableLocalAuth to false — always disable key-based authentication<br />NEVER: Never set publicNetworkAccess to Enabled without compensating network controls<br />NEVER: Never embed endpoint URLs with keys in application configuration<br />NEVER: Never use Cognitive Services Contributor role when Cognitive Services OpenAI User suffices | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AOI-002 | **[required]** Deploy model instances with explicit capacity and version pinning<br /><br />NEVER: Never omit model version — always pin to a specific version string<br />NEVER: Never use versionUpgradeOption 'OnceNewDefaultVersionAvailable' in production<br />NEVER: Never deploy without explicit capacity (sku.capacity) | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AOI-003 | **[recommended]** Implement content filtering policies on all deployments | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-AOI-004 | **[recommended]** Configure rate limiting and retry logic in consuming applications | `app-developer`, `cloud-architect` |
 
 ### Anti-Patterns
 
@@ -68,9 +68,9 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| BOT-001 | **[required]** Deploy Azure Bot Service with managed identity and isolated network configuration<br /><br />NEVER: Never hardcode MSA app passwords or client secrets in IaC<br />NEVER: Never use msaAppType 'SingleTenant' with hardcoded credentials — use UserAssignedMSI<br />NEVER: Never set disableLocalAuth to false<br />NEVER: Never enable V1 Direct Line protocol — it lacks enhanced authentication<br />NEVER: Never leave trustedOrigins empty on Direct Line channels with isSecureSiteEnabled | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| BOT-002 | **[required]** Configure Direct Line channels with enhanced authentication and trusted origins | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
-| BOT-003 | **[recommended]** Enable Application Insights for bot telemetry and conversation analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
+| AZ-BOT-001 | **[required]** Deploy Azure Bot Service with managed identity and isolated network configuration<br /><br />NEVER: Never hardcode MSA app passwords or client secrets in IaC<br />NEVER: Never use msaAppType 'SingleTenant' with hardcoded credentials — use UserAssignedMSI<br />NEVER: Never set disableLocalAuth to false<br />NEVER: Never enable V1 Direct Line protocol — it lacks enhanced authentication<br />NEVER: Never leave trustedOrigins empty on Direct Line channels with isSecureSiteEnabled | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-BOT-002 | **[required]** Configure Direct Line channels with enhanced authentication and trusted origins | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-BOT-003 | **[recommended]** Enable Application Insights for bot telemetry and conversation analytics | `terraform-agent`, `bicep-agent`, `cloud-architect`, `monitoring-agent` |
 
 ### Anti-Patterns
 
@@ -95,9 +95,9 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| CS-001 | **[required]** Deploy Cognitive Services with managed identity, disabled local auth, and no public access<br /><br />NEVER: Never hardcode API keys in source code or IaC templates<br />NEVER: Never set disableLocalAuth to false — always disable key-based authentication<br />NEVER: Never set publicNetworkAccess to Enabled without compensating network controls<br />NEVER: Never use Cognitive Services Contributor when Cognitive Services User suffices<br />NEVER: Never omit customSubDomainName — it is required for Microsoft Entra authentication | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| CS-002 | **[required]** Set customSubDomainName on all Cognitive Services accounts | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| CS-003 | **[recommended]** Enable customer-managed key encryption for accounts processing sensitive data | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
+| AZ-CS-001 | **[required]** Deploy Cognitive Services with managed identity, disabled local auth, and no public access<br /><br />NEVER: Never hardcode API keys in source code or IaC templates<br />NEVER: Never set disableLocalAuth to false — always disable key-based authentication<br />NEVER: Never set publicNetworkAccess to Enabled without compensating network controls<br />NEVER: Never use Cognitive Services Contributor when Cognitive Services User suffices<br />NEVER: Never omit customSubDomainName — it is required for Microsoft Entra authentication | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-CS-002 | **[required]** Set customSubDomainName on all Cognitive Services accounts | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-CS-003 | **[recommended]** Enable customer-managed key encryption for accounts processing sensitive data | `terraform-agent`, `bicep-agent`, `cloud-architect`, `security-reviewer` |
 
 ### Anti-Patterns
 
@@ -122,9 +122,9 @@
 
 | Policy ID | Description | Agents |
 | --------- | ----------- | ------ |
-| ML-001 | **[required]** Deploy Azure Machine Learning workspace with managed identity, high business impact, and no public access<br /><br />NEVER: Never hardcode storage account keys or workspace secrets in IaC<br />NEVER: Never set publicNetworkAccess to Enabled without managed network isolation<br />NEVER: Never disable hbiWorkspace when processing sensitive/regulated data<br />NEVER: Never use v1LegacyMode — always use v2 APIs<br />NEVER: Never create compute instances without managed identity<br />NEVER: Never skip associated Key Vault, Storage Account, or Application Insights dependencies | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| ML-002 | **[required]** Deploy compute instances and clusters with managed identity and no public IP<br /><br />NEVER: Never set enableNodePublicIp to true<br />NEVER: Never create compute without managed identity<br />NEVER: Never skip idle shutdown configuration — set idleTimeBeforeShutdown to avoid cost waste | `terraform-agent`, `bicep-agent`, `cloud-architect` |
-| ML-003 | **[recommended]** Use managed online endpoints with managed identity for model serving | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
+| AZ-ML-001 | **[required]** Deploy Azure Machine Learning workspace with managed identity, high business impact, and no public access<br /><br />NEVER: Never hardcode storage account keys or workspace secrets in IaC<br />NEVER: Never set publicNetworkAccess to Enabled without managed network isolation<br />NEVER: Never disable hbiWorkspace when processing sensitive/regulated data<br />NEVER: Never use v1LegacyMode — always use v2 APIs<br />NEVER: Never create compute instances without managed identity<br />NEVER: Never skip associated Key Vault, Storage Account, or Application Insights dependencies | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-ML-002 | **[required]** Deploy compute instances and clusters with managed identity and no public IP<br /><br />NEVER: Never set enableNodePublicIp to true<br />NEVER: Never create compute without managed identity<br />NEVER: Never skip idle shutdown configuration — set idleTimeBeforeShutdown to avoid cost waste | `terraform-agent`, `bicep-agent`, `cloud-architect` |
+| AZ-ML-003 | **[recommended]** Use managed online endpoints with managed identity for model serving | `terraform-agent`, `bicep-agent`, `cloud-architect`, `app-developer` |
 
 ### Anti-Patterns
 
