@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `az prototype` extension uses a multi-agent system with 12 built-in agents that collaborate to design, build, and deploy Azure prototypes. Each agent has a defined role, a set of capabilities, keyword-based task matching, and a coordination contract that declares its inputs, outputs, and delegation targets.
+The `az prototype` extension uses a multi-agent system with 13 built-in agents that collaborate to design, build, and deploy Azure prototypes. Each agent has a defined role, a set of capabilities, keyword-based task matching, and a coordination contract that declares its inputs, outputs, and delegation targets.
 
 Agents are managed through a central registry that supports three layers: **custom**, **override**, and **builtin**. Users can extend the system with custom agents, override built-in behavior, or use the defaults out of the box.
 
@@ -24,6 +24,7 @@ All substantive work is delegated to agents. Stages (init, design, build, deploy
 | `security-reviewer` | Pre-deployment IaC security scanning | SECURITY_REVIEW | security, review, scan, audit, vulnerability, rbac, encryption, tls | No |
 | `monitoring-agent` | Observability configuration (App Insights, alerts, dashboards) | MONITORING | monitor, alert, observability, diagnostic, metrics, app insights, dashboard | No |
 | `governor` | Governance policy enforcement via embedding-based retrieval and review | GOVERNANCE | governance, policy, compliance, violation, enforce, review, audit | No |
+| `advisor` | Per-stage trade-off analysis, risk notes, production readiness | ADVISORY | advisory, trade-off, limitation, consideration, risk, scalability, production | No |
 
 ## Delegation Priority Chain
 
