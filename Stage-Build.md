@@ -45,7 +45,12 @@ The cloud-architect agent analyzes the design architecture and derives a fine-gr
 - `stage` -- numeric order
 - `name` -- human-readable stage name
 - `dir` -- output directory for generated code
-- `category` -- one of `infra`, `apps`, `data`, `integration`, `docs`
+- `category` -- determines which agent generates the code:
+  - `infra` -- Terraform/Bicep agent (Azure resource provisioning)
+  - `app` -- App Developer agent (source code, Dockerfiles, deploy scripts)
+  - `data` -- Terraform/Bicep agent (data service infrastructure)
+  - `integration` -- Terraform/Bicep agent (integration services)
+  - `docs` -- Documentation agent (architecture and deployment docs)
 - `services` -- Azure services involved
 - `computed_name` -- resource name computed by the naming strategy
 - `resource_type` -- Azure resource type
@@ -140,6 +145,20 @@ The build pipeline injects several CRITICAL directives into every code generatio
 - **Subnet drift prevention** -- VNet subnets must be created as separate child resources, not inline in the VNet body. Inline subnets cause Terraform state drift.
 - **deploy.sh requirements** -- Scripts must include `--dry-run`, `--destroy`, `--help` argument parsing, pre-flight validation, post-deployment verification, and error handling. Scripts under 100 lines are rejected.
 - **RBAC principal separation** -- Administrative roles target the deploying user; data-plane roles target the application managed identity.
+- **Upstream dependency enforcement** -- Stages may only reference other stages listed as explicit upstream dependencies. Unnecessary terraform_remote_state references are rejected.
+
+## Stage Dependencies
+
+Stages deploy in dependency order. Each group depends on the groups above it:
+
+1. **Managed Identity** -- no dependencies; provides principal_id for RBAC
+2. **Monitoring** (Log Analytics, App Insights) -- provides workspace_id for diagnostics
+3. **Networking** (VNet, subnets, NSGs, DNS, private endpoints) -- provides subnet_id, DNS zone IDs
+4. **Data services** (Key Vault, SQL, Cosmos, Storage, etc.) -- depends on identity, monitoring, networking
+5. **Compute infrastructure** (Container Apps Environment, App Service, AKS) -- depends on all above
+6. **Integration** (APIM, Event Grid, SignalR) -- depends on services they integrate with
+7. **Application code** (`category: app`) -- depends on ALL infrastructure; generates source code, Dockerfiles, deploy scripts
+8. **Documentation** (`category: docs`) -- depends on all stages; must be last
 
 ## Output Structure
 
