@@ -131,8 +131,29 @@ QA review  -->  identify affected stages  -->  regenerate with fix instructions
 
 - The architect agent is used first to map QA findings to stages; regex fallback is used if the agent call fails.
 - A maximum of 2 remediation attempts per stage prevents infinite loops.
-- After the final QA pass, any remaining issues are reported to the user in the review loop.
 - Governance severity escalates with each attempt: "MUST fix" to "CRITICAL" to "FINAL ATTEMPT."
+- If QA fails after max attempts, the build **stops**. The stage remains in "validating" status and the user is shown only the issue descriptions (not full file contents). The user fixes the files manually and re-runs the build, which re-validates without regenerating.
+
+## Stage Lifecycle
+
+Stages progress through sub-states during the build:
+
+```
+pending → generating → validating → generated
+              ↑              ↓
+              └── (user fixes files, re-runs build)
+```
+
+- **pending** -- not yet generated
+- **generating** -- AI agent is producing files. If interrupted (timeout, crash), re-entry deletes artifacts and regenerates from scratch.
+- **validating** -- files on disk, awaiting QA. If QA fails, build stops. User fixes files manually, re-runs build, QA re-validates existing files.
+- **generated** -- QA passed. Terminal success state. Only set after VERDICT: PASS.
+
+When a "validating" stage passes QA on re-run, all downstream "generated" stages are reset to "pending" to regenerate with updated upstream outputs.
+
+## Timeout Resilience
+
+API timeouts trigger exponential backoff retry (up to 5 attempts: 15s, 30s, 60s, 120s waits). Retry status is shown in the TUI. If all retries fail, the stage remains as "generating" and the build stops.
 
 ## Generation Directives
 
