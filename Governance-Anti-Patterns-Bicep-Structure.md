@@ -13,8 +13,8 @@ Bicep file structure, module conventions, and deployment script patterns
 | Check | Description | Agents |
 | ----- | ----------- | ------ |
 | ANTI-BCS-001 | Bicep resources defined inline in main.bicep instead of in modules. Use module references (module <name> './modules/<service>.bicep') for all resources.<br /><br />Triggers on: `resource `<br />Exempted by: `module `, `modules/`, `existing` | _all agents_ |
-| ANTI-BCS-002 | listKeys() or listSas() detected — use managed identity with RBAC role assignments instead of extracting keys or SAS tokens.<br /><br />Triggers on: `listKeys(`, `listAccountSas(`, `listServiceSas(`<br />Exempted by: `Microsoft.ManagedIdentity/userAssignedIdentities`, `managedIdentity`, `identity` | _all agents_ |
-| ANTI-BCS-003 | Hardcoded resource name detected — use variables with a consistent naming pattern (e.g., var resourceName = '${prefix}-${type}-${suffix}').<br /><br />Triggers on: `name: '`<br />Exempted by: `name: '${'`, `name: resourceName`, `name: storageAccountName`, `param `, `var ` | _all agents_ |
+| ANTI-BCS-002 | listKeys() or listSas() detected — use managed identity with RBAC role assignments instead of extracting keys or SAS tokens.<br /><br />Triggers on: `listKeys(`, `listAccountSas(`, `listServiceSas(`<br />Exempted by: `Microsoft.ManagedIdentity/userAssignedIdentities`, `managedIdentity`, `identity: {` | _all agents_ |
+| ANTI-BCS-003 | Hardcoded resource name detected — use variables with a consistent naming pattern (e.g., var resourceName = '${prefix}-${type}-${suffix}').<br /><br />Triggers on: `name: '`<br />Exempted by: `name: '${'`, `name: resourceName`, `name: storageAccountName`, `var resourceName =`, `var storageAccountName =` | _all agents_ |
 | ANTI-BCS-004 | Parameter missing @description decorator — all parameters must have @description decorators for documentation and discoverability.<br /><br />Triggers on: `param `<br />Exempted by: `@description(`, `@Description(` | _all agents_ |
 | ANTI-BCS-005 | Modules referenced but no outputs declared — main.bicep must output all resource IDs, endpoints, and principal IDs from module outputs.<br /><br />Triggers on: `module `<br />Exempted by: `output ` | _all agents_ |
 | ANTI-BCS-006 | deploy.sh missing error handling — script must start with set -euo pipefail for safe execution.<br /><br />Triggers on: `az deployment group create`<br />Exempted by: `set -euo pipefail`, `set -e` | _all agents_ |
@@ -55,7 +55,7 @@ listKeys() or listSas() detected — use managed identity with RBAC role assignm
 
 - `Microsoft.ManagedIdentity/userAssignedIdentities`
 - `managedIdentity`
-- `identity`
+- `identity: {`
 
 **Correct patterns**:
 
@@ -77,8 +77,8 @@ Hardcoded resource name detected — use variables with a consistent naming patt
 - `name: '${'`
 - `name: resourceName`
 - `name: storageAccountName`
-- `param `
-- `var `
+- `var resourceName =`
+- `var storageAccountName =`
 
 **Correct patterns**:
 

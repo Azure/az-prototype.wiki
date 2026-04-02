@@ -4,7 +4,7 @@ Anti-patterns are automatically detected in AI-generated output after each stage
 
 Structural gaps, incomplete scripts, and missing companion resources
 
-**8 checks**
+**9 checks**
 
 ---
 
@@ -18,6 +18,7 @@ Structural gaps, incomplete scripts, and missing companion resources
 | ANTI-COMP-006 | Backend config uses variable references — Terraform does not support variables in backend blocks. Use literal values or omit the backend to use local state.<br /><br />Triggers on: `var.tfstate_storage_account`, `var.backend_storage_account`, `var.state_storage_account` | _all agents_ |
 | ANTI-COMP-007 | Backend config has empty required fields — terraform init will fail. Either provide literal values or omit the backend block to use local state.<br /><br />Triggers on: `storage_account_name = ""`, `container_name = ""`, `key = ""`, `resource_group_name = ""`<br />Exempted by: `backend "local"` | _all agents_ |
 | ANTI-COMP-008 | Hardcoded upstream resource name detected — use terraform_remote_state outputs or variables to reference resources from other stages. NEVER hardcode resource names.<br /><br />Triggers on: `queueName = "zd-`, `queueName = "pi-`, `queueName = "pm-`, `queueName = "pc-`, `name = "zdacr`<br />Exempted by: `var.`, `local.`, `data.terraform_remote_state`, `data.azapi_resource` | _all agents_ |
+| ANTI-COMP-009 | Storage Blob Delegator role detected. This role only grants User Delegation Key access, NOT actual blob read/write. Use Storage Blob Data Contributor (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for blob data access.<br /><br />Triggers on: `storage blob delegator`<br />Exempted by: `storage blob data contributor`, `storage blob data reader` | _all agents_ |
 
 ### ANTI-COMP-001
 
@@ -185,5 +186,25 @@ Hardcoded upstream resource name detected — use terraform_remote_state outputs
 - `data.terraform_remote_state.stage.outputs.queue_name`
 - `var.resource_group_name`
 - `local.resource_group_name`
+
+---
+
+### ANTI-COMP-009
+
+Storage Blob Delegator role detected. This role only grants User Delegation Key access, NOT actual blob read/write. Use Storage Blob Data Contributor (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for blob data access.
+
+**Triggers on**:
+
+- `storage blob delegator`
+
+**Exempted by**:
+
+- `storage blob data contributor`
+- `storage blob data reader`
+
+**Correct patterns**:
+
+- `Storage Blob Data Contributor`
+- `# ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 
 ---

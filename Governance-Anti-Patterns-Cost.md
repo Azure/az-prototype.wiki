@@ -10,9 +10,9 @@ Oversized SKUs, missing autoscale, and cost-inefficient configurations
 
 | Check | Description | Agents |
 | ----- | ----------- | ------ |
-| ANTI-COST-001 | Premium SKU detected — consider Standard or Basic tier for POC workloads to reduce cost.<br /><br />Triggers on: `sku_name = "p1v3"`, `sku_name = "p2v3"`, `sku_name = "p3v3"`, `sku_name = "premium"`<br />Exempted by: `production`, `high availability`, `performance requirement` | _all agents_ |
-| ANTI-COST-002 | Minimum instances set to 1 — consider 0 for dev/test to avoid idle costs.<br /><br />Triggers on: `min_replicas = 1`, `minimum_instance_count = 1`<br />Exempted by: `production`, `always-on`, `high availability` | _all agents_ |
-| ANTI-COST-003 | Reserved capacity in POC — reserved instances lock in commitment; use pay-as-you-go for prototypes.<br /><br />Triggers on: `reserved_capacity`, `reserved_instance`<br />Exempted by: `production`, `cost analysis` | _all agents_ |
+| ANTI-COST-001 | Premium SKU detected — consider Standard or Basic tier for POC workloads to reduce cost.<br /><br />Triggers on: `sku_name = "p1v3"`, `sku_name = "p2v3"`, `sku_name = "p3v3"`, `sku_name = "premium"`<br />Exempted by: `sku_name = var.`, `premium is required for` | _all agents_ |
+| ANTI-COST-002 | Minimum instances set to 1 — consider 0 for dev/test to avoid idle costs.<br /><br />Triggers on: `min_replicas = 1`, `minimum_instance_count = 1`<br />Exempted by: `min_replicas = var.`, `# always-on required` | _all agents_ |
+| ANTI-COST-003 | Reserved capacity in POC — reserved instances lock in commitment; use pay-as-you-go for prototypes.<br /><br />Triggers on: `reserved_capacity`, `reserved_instance`<br />Exempted by: `# reserved capacity justified`, `reserved_capacity = var.` | _all agents_ |
 
 ### ANTI-COST-001
 
@@ -27,9 +27,8 @@ Premium SKU detected — consider Standard or Basic tier for POC workloads to re
 
 **Exempted by**:
 
-- `production`
-- `high availability`
-- `performance requirement`
+- `sku_name = var.`
+- `premium is required for`
 
 **Correct patterns**:
 
@@ -53,9 +52,8 @@ Minimum instances set to 1 — consider 0 for dev/test to avoid idle costs.
 
 **Exempted by**:
 
-- `production`
-- `always-on`
-- `high availability`
+- `min_replicas = var.`
+- `# always-on required`
 
 **Correct patterns**:
 
@@ -76,8 +74,8 @@ Reserved capacity in POC — reserved instances lock in commitment; use pay-as-y
 
 **Exempted by**:
 
-- `production`
-- `cost analysis`
+- `# reserved capacity justified`
+- `reserved_capacity = var.`
 
 **Correct patterns**:
 

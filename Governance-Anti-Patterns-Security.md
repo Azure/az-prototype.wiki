@@ -42,8 +42,7 @@ Possible credential/secret in output — use managed identity instead of connect
 - `application_insights_connection_string`
 - `appinsights_connectionstring`
 - `.properties.connectionstring`
-- `connection_string_for_`
-- `instrumentation`
+- `instrumentationkey`
 
 **Correct patterns**:
 
