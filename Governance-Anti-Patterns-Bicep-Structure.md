@@ -4,6 +4,8 @@ Anti-patterns are automatically detected in AI-generated output after each stage
 
 Bicep file structure, module conventions, and deployment script patterns
 
+**Applies to**: `bicep`
+
 **7 checks**
 
 ---

@@ -4,6 +4,8 @@ Anti-patterns are automatically detected in AI-generated output after each stage
 
 Provider hygiene, version consistency, tag placement, and azapi conventions
 
+**Applies to**: `terraform`
+
 **7 checks**
 
 ---
