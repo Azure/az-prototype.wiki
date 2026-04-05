@@ -47,7 +47,7 @@ Logging or metrics disabled in diagnostic settings — enable both for observabi
 InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNECTION_STRING) instead.
 
 **Rationale:** InstrumentationKey is deprecated by Microsoft. ConnectionString is the supported integration point and includes region routing.  
-**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
 
 ### Targets
 

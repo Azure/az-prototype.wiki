@@ -30,21 +30,13 @@ Governance policies for Api Patterns
 
 <hr />
 
-### Checks (12)
+### Checks (4)
 
 | Check | Severity | Description |
 | ----- | -------- | ----------- |
 | <span style="text-wrap:nowrap;">[CC-INT-API-001](#CC-INT-API-001)</span> | Required | Implement API versioning using URL path segments in APIM with version sets |
-| <span style="text-wrap:nowrap;">[CC-INT-API-001](#CC-INT-API-001)</span> | Required | Implement API versioning using URL path segments in APIM with version sets |
-| <span style="text-wrap:nowrap;">[CC-INT-API-001](#CC-INT-API-001)</span> | Required | Implement API versioning using URL path segments in APIM with version sets |
-| <span style="text-wrap:nowrap;">[CC-INT-API-002](#CC-INT-API-002)</span> | Required | Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints |
-| <span style="text-wrap:nowrap;">[CC-INT-API-002](#CC-INT-API-002)</span> | Required | Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints |
 | <span style="text-wrap:nowrap;">[CC-INT-API-002](#CC-INT-API-002)</span> | Required | Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints |
 | <span style="text-wrap:nowrap;">[CC-INT-API-003](#CC-INT-API-003)</span> | Required | Configure request and response validation policies in APIM to enforce API contracts |
-| <span style="text-wrap:nowrap;">[CC-INT-API-003](#CC-INT-API-003)</span> | Required | Configure request and response validation policies in APIM to enforce API contracts |
-| <span style="text-wrap:nowrap;">[CC-INT-API-003](#CC-INT-API-003)</span> | Required | Configure request and response validation policies in APIM to enforce API contracts |
-| <span style="text-wrap:nowrap;">[CC-INT-API-004](#CC-INT-API-004)</span> | Recommended | Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal |
-| <span style="text-wrap:nowrap;">[CC-INT-API-004](#CC-INT-API-004)</span> | Recommended | Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal |
 | <span style="text-wrap:nowrap;">[CC-INT-API-004](#CC-INT-API-004)</span> | Recommended | Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal |
 
 <hr />
@@ -59,45 +51,7 @@ Implement API versioning using URL path segments in APIM with version sets
 ### Targets
 
 - Microsoft.ApiManagement/service
-
-### Companion Resources
-
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apiVersionSets</span> | <span style="text-wrap:nowrap;">api-version-set</span> | API version set grouping related API versions under a single path |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apis/policies</span> | <span style="text-wrap:nowrap;">deprecation-policy</span> | Outbound policy adding Sunset and Deprecation headers to deprecated API versions |
-
-<hr />
-
-## CC-INT-API-001
-Implement API versioning using URL path segments in APIM with version sets
-
-**Severity:** Required  
-**Rationale:** API versioning prevents breaking changes for existing consumers; URL path versioning is the most discoverable approach  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.Web/sites
-
-### Companion Resources
-
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apiVersionSets</span> | <span style="text-wrap:nowrap;">api-version-set</span> | API version set grouping related API versions under a single path |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apis/policies</span> | <span style="text-wrap:nowrap;">deprecation-policy</span> | Outbound policy adding Sunset and Deprecation headers to deprecated API versions |
-
-<hr />
-
-## CC-INT-API-001
-Implement API versioning using URL path segments in APIM with version sets
-
-**Severity:** Required  
-**Rationale:** API versioning prevents breaking changes for existing consumers; URL path versioning is the most discoverable approach  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.App/containerApps
 
 ### Companion Resources
@@ -119,43 +73,7 @@ Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoi
 ### Targets
 
 - Microsoft.ApiManagement/service
-
-### Companion Resources
-
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/authorizationServers</span> | <span style="text-wrap:nowrap;">entra-id-oauth</span> | OAuth 2.0 authorization server for Entra ID integration in developer portal |
-
-<hr />
-
-## CC-INT-API-002
-Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints
-
-**Severity:** Required  
-**Rationale:** APIs without authentication allow unrestricted access; JWT validation at the gateway prevents unauthorized requests from reaching backends  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.Web/sites
-
-### Companion Resources
-
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/authorizationServers</span> | <span style="text-wrap:nowrap;">entra-id-oauth</span> | OAuth 2.0 authorization server for Entra ID integration in developer portal |
-
-<hr />
-
-## CC-INT-API-002
-Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints
-
-**Severity:** Required  
-**Rationale:** APIs without authentication allow unrestricted access; JWT validation at the gateway prevents unauthorized requests from reaching backends  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.App/containerApps
 
 ### Companion Resources
@@ -176,31 +94,7 @@ Configure request and response validation policies in APIM to enforce API contra
 ### Targets
 
 - Microsoft.ApiManagement/service
-
-<hr />
-
-## CC-INT-API-003
-Configure request and response validation policies in APIM to enforce API contracts
-
-**Severity:** Required  
-**Rationale:** Request validation prevents malformed input from reaching backends; response validation ensures API contract compliance  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.Web/sites
-
-<hr />
-
-## CC-INT-API-003
-Configure request and response validation policies in APIM to enforce API contracts
-
-**Severity:** Required  
-**Rationale:** Request validation prevents malformed input from reaching backends; response validation ensures API contract compliance  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.App/containerApps
 
 <hr />
@@ -215,31 +109,7 @@ Integrate OpenAPI specification with APIM for auto-generated documentation and d
 ### Targets
 
 - Microsoft.ApiManagement/service
-
-<hr />
-
-## CC-INT-API-004
-Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal
-
-**Severity:** Recommended  
-**Rationale:** OpenAPI specs provide machine-readable API contracts; APIM developer portal auto-generates interactive documentation  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.Web/sites
-
-<hr />
-
-## CC-INT-API-004
-Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal
-
-**Severity:** Recommended  
-**Rationale:** OpenAPI specs provide machine-readable API contracts; APIM developer portal auto-generates interactive documentation  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.App/containerApps
 
 <hr />

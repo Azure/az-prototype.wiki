@@ -57,7 +57,7 @@ Create SQL Server with AAD-only authentication via separate child resources
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 <hr />
 
@@ -96,7 +96,7 @@ Enable Advanced Threat Protection on the SQL Server
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 <hr />
 
@@ -109,7 +109,7 @@ Disable public network access and enforce TLS 1.2 minimum
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 ### Companion Resources
 
@@ -161,7 +161,7 @@ Enable SQL Database auditing on the logical server
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 <hr />
 
@@ -174,7 +174,7 @@ Enable SQL Vulnerability Assessment on the SQL Server
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 <hr />
 
@@ -200,6 +200,6 @@ Use failover groups for automatic geo-failover of critical databases
 
 ### Targets
 
-- Microsoft.Sql/servers/databases
+- Microsoft.Sql/servers
 
 <hr />

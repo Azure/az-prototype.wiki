@@ -47,7 +47,7 @@ Create Container Apps Environment with VNet integration and Log Analytics
 
 ### Targets
 
-- Microsoft.App/containerApps
+- Microsoft.App/managedEnvironments
 
 <hr />
 
@@ -99,6 +99,6 @@ Enable Container Apps system logs and console logs via environment logging
 
 ### Targets
 
-- Microsoft.App/containerApps
+- Microsoft.App/managedEnvironments
 
 <hr />

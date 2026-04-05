@@ -25,7 +25,7 @@ TLS version below 1.2 detected — set minimum TLS version to 1.2.
 
 | Services  | Triggers On | Correct Patterns |
 | --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.Cache/redis</li><li>Microsoft.Web/sites</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'min_tls_version = "1.0"'</li><li>'min_tls_version = "1.1"'</li><li>'minimum_tls_version = "1.0"'</li><li>'minimum_tls_version = "1.1"'</li><li>'tls1_0'</li><li>'tls1_1'</li></ul>|<ul><li>'min_tls_version = "1.2"'</li><li>'minimum_tls_version = "1.2"'</li><li>'minimalTlsVersion = "1.2"'</li><li>'minimumTlsVersion = "TLS1_2"'</li></ul>|
+| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.Cache/redis</li><li>Microsoft.Web/sites</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'min_tls_version = "1.0"'</li><li>'min_tls_version = "1.1"'</li><li>'minimum_tls_version = "1.0"'</li><li>'minimum_tls_version = "1.1"'</li><li>'tls1_0'</li><li>'tls1_1'</li></ul>|<ul><li>'min_tls_version = "1.2"'</li><li>'minimum_tls_version = "1.2"'</li><li>'minimalTlsVersion = "1.2"'</li><li>'minimumTlsVersion = "TLS1_2"'</li></ul>|
 
 <hr />
 

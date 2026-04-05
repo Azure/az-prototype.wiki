@@ -23,25 +23,13 @@ Governance policies for Data Protection
 
 <hr />
 
-### Checks (16)
+### Checks (4)
 
 | Check | Severity | Description |
 | ----- | -------- | ----------- |
 | <span style="text-wrap:nowrap;">[WAF-SEC-DP-001](#WAF-SEC-DP-001)</span> | Required | Enable encryption at rest for all data services (TDE, SSE, or service-managed keys) |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-001](#WAF-SEC-DP-001)</span> | Required | Enable encryption at rest for all data services (TDE, SSE, or service-managed keys) |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-001](#WAF-SEC-DP-001)</span> | Required | Enable encryption at rest for all data services (TDE, SSE, or service-managed keys) |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-001](#WAF-SEC-DP-001)</span> | Required | Enable encryption at rest for all data services (TDE, SSE, or service-managed keys) |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-002](#WAF-SEC-DP-002)</span> | Required | Enforce TLS 1.2+ for all data-in-transit connections |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-002](#WAF-SEC-DP-002)</span> | Required | Enforce TLS 1.2+ for all data-in-transit connections |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-002](#WAF-SEC-DP-002)</span> | Required | Enforce TLS 1.2+ for all data-in-transit connections |
 | <span style="text-wrap:nowrap;">[WAF-SEC-DP-002](#WAF-SEC-DP-002)</span> | Required | Enforce TLS 1.2+ for all data-in-transit connections |
 | <span style="text-wrap:nowrap;">[WAF-SEC-DP-003](#WAF-SEC-DP-003)</span> | Recommended | Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-003](#WAF-SEC-DP-003)</span> | Recommended | Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-003](#WAF-SEC-DP-003)</span> | Recommended | Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-003](#WAF-SEC-DP-003)</span> | Recommended | Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-004](#WAF-SEC-DP-004)</span> | Recommended | Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-004](#WAF-SEC-DP-004)</span> | Recommended | Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-004](#WAF-SEC-DP-004)</span> | Recommended | Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets |
 | <span style="text-wrap:nowrap;">[WAF-SEC-DP-004](#WAF-SEC-DP-004)</span> | Recommended | Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets |
 
 <hr />
@@ -56,45 +44,16 @@ Enable encryption at rest for all data services (TDE, SSE, or service-managed ke
 ### Targets
 
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-DP-001
-Enable encryption at rest for all data services (TDE, SSE, or service-managed keys)
-
-**Severity:** Required  
-**Rationale:** Encryption at rest is enabled by default on most Azure services; ensure it is not disabled  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
-
-<hr />
-
-## WAF-SEC-DP-001
-Enable encryption at rest for all data services (TDE, SSE, or service-managed keys)
-
-**Severity:** Required  
-**Rationale:** Encryption at rest is enabled by default on most Azure services; ensure it is not disabled  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
-- TODO:storage
-
-<hr />
-
-## WAF-SEC-DP-001
-Enable encryption at rest for all data services (TDE, SSE, or service-managed keys)
-
-**Severity:** Required  
-**Rationale:** Encryption at rest is enabled by default on most Azure services; ensure it is not disabled  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
+- Microsoft.Storage/storageAccounts
 - Microsoft.KeyVault/vaults
+- Microsoft.Cache/redis
+- Microsoft.DBforPostgreSQL/flexibleServers
+- Microsoft.DBforMySQL/flexibleServers
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.Search/searchServices
+- Microsoft.CognitiveServices/accounts
 
 <hr />
 
@@ -108,45 +67,19 @@ Enforce TLS 1.2+ for all data-in-transit connections
 ### Targets
 
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-DP-002
-Enforce TLS 1.2+ for all data-in-transit connections
-
-**Severity:** Required  
-**Rationale:** Older TLS versions have known vulnerabilities  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
-
-<hr />
-
-## WAF-SEC-DP-002
-Enforce TLS 1.2+ for all data-in-transit connections
-
-**Severity:** Required  
-**Rationale:** Older TLS versions have known vulnerabilities  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent`
-
-### Targets
-
-- TODO:storage
-
-<hr />
-
-## WAF-SEC-DP-002
-Enforce TLS 1.2+ for all data-in-transit connections
-
-**Severity:** Required  
-**Rationale:** Older TLS versions have known vulnerabilities  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent`
-
-### Targets
-
+- Microsoft.Storage/storageAccounts
 - Microsoft.KeyVault/vaults
+- Microsoft.App/containerApps
+- Microsoft.Web/sites
+- Microsoft.Cache/redis
+- Microsoft.DBforPostgreSQL/flexibleServers
+- Microsoft.DBforMySQL/flexibleServers
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.Search/searchServices
+- Microsoft.CognitiveServices/accounts
+- Microsoft.ContainerRegistry/registries
 
 <hr />
 
@@ -160,45 +93,17 @@ Store application secrets and connection configuration in Azure Key Vault, not i
 ### Targets
 
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-DP-003
-Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables
-
-**Severity:** Recommended  
-**Rationale:** Key Vault provides auditing, rotation support, and access control for secrets  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
-
-<hr />
-
-## WAF-SEC-DP-003
-Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables
-
-**Severity:** Recommended  
-**Rationale:** Key Vault provides auditing, rotation support, and access control for secrets  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
-- TODO:storage
-
-<hr />
-
-## WAF-SEC-DP-003
-Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables
-
-**Severity:** Recommended  
-**Rationale:** Key Vault provides auditing, rotation support, and access control for secrets  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
+- Microsoft.Storage/storageAccounts
 - Microsoft.KeyVault/vaults
+- Microsoft.App/containerApps
+- Microsoft.Web/sites
+- Microsoft.Cache/redis
+- Microsoft.DBforPostgreSQL/flexibleServers
+- Microsoft.DBforMySQL/flexibleServers
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.CognitiveServices/accounts
 
 <hr />
 
@@ -211,45 +116,15 @@ Use Azure Key Vault references in App Service and Container Apps configuration i
 
 ### Targets
 
+- Microsoft.App/containerApps
+- Microsoft.Web/sites
+- Microsoft.KeyVault/vaults
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-DP-004
-Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets
-
-**Severity:** Recommended  
-**Rationale:** Key Vault references are resolved at runtime, avoiding secret sprawl  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
-
-<hr />
-
-## WAF-SEC-DP-004
-Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets
-
-**Severity:** Recommended  
-**Rationale:** Key Vault references are resolved at runtime, avoiding secret sprawl  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
-- TODO:storage
-
-<hr />
-
-## WAF-SEC-DP-004
-Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets
-
-**Severity:** Recommended  
-**Rationale:** Key Vault references are resolved at runtime, avoiding secret sprawl  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
-
-### Targets
-
-- Microsoft.KeyVault/vaults
+- Microsoft.Storage/storageAccounts
+- Microsoft.Cache/redis
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.CognitiveServices/accounts
 
 <hr />

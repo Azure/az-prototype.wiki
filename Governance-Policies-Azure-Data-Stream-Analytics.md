@@ -43,15 +43,15 @@ Deploy Stream Analytics job with Standard SKU, managed identity, and secure netw
 
 ### Targets
 
-- Microsoft.StreamAnalytics/streamingjobs
+- Microsoft.StreamAnalytics/streamingJobs
 
 ### Companion Resources
 
 | Resource | Name | Purpose |
 | -------- | ---- | ------- |
 | <span style="text-wrap:nowrap;">Microsoft.Storage/storageAccounts</span> | <span style="text-wrap:nowrap;">st-asa-checkpoint</span> | Storage account for Stream Analytics job checkpointing and state storage |
-| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingjobs/inputs</span> | <span style="text-wrap:nowrap;">asa-input</span> | Input binding connecting the job to its event source (Event Hub, IoT Hub, etc.) |
-| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingjobs/outputs</span> | <span style="text-wrap:nowrap;">asa-output</span> | Output binding connecting the job to its destination (Cosmos DB, SQL, Blob, etc.) |
+| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingJobs/inputs</span> | <span style="text-wrap:nowrap;">asa-input</span> | Input binding connecting the job to its event source (Event Hub, IoT Hub, etc.) |
+| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingJobs/outputs</span> | <span style="text-wrap:nowrap;">asa-output</span> | Output binding connecting the job to its destination (Cosmos DB, SQL, Blob, etc.) |
 | <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/clusters</span> | <span style="text-wrap:nowrap;">asa-cluster</span> | Dedicated cluster for VNet isolation of Stream Analytics jobs |
 | <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-asa</span> | Diagnostic settings routing execution and authoring logs to Log Analytics |
 
@@ -66,7 +66,7 @@ Use managed identity for all input and output connections
 
 ### Targets
 
-- Microsoft.StreamAnalytics/streamingjobs
+- Microsoft.StreamAnalytics/streamingJobs
 
 ### Companion Resources
 
@@ -85,7 +85,7 @@ Deploy Stream Analytics in a dedicated cluster for VNet isolation
 
 ### Targets
 
-- Microsoft.StreamAnalytics/streamingjobs
+- Microsoft.StreamAnalytics/streamingJobs
 
 ### Companion Resources
 
@@ -104,7 +104,7 @@ Enable diagnostic settings for Stream Analytics job metrics and logs
 
 ### Targets
 
-- Microsoft.StreamAnalytics/streamingjobs
+- Microsoft.StreamAnalytics/streamingJobs
 
 ### Companion Resources
 

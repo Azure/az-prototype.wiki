@@ -21,7 +21,7 @@ Universal design principles that all generated code and infrastructure must foll
 Single Responsibility: Every function, method, class, and module must have exactly one responsibility.  If a function does more than one thing, split it.
 
 **Rationale:** Modular Bicep templates promote reuse and simplify testing of individual components.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, cloud-architect`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer, cloud-architect`
 
 ### Examples
 
@@ -35,7 +35,7 @@ Single Responsibility: Every function, method, class, and module must have exact
 DRY (Don't Repeat Yourself): Extract repeated logic into shared functions, modules, or variables. Duplication is acceptable only when the duplicated code serves genuinely different purposes that may evolve independently.
 
 **Rationale:** Parameterized configurations allow reuse across environments and prevent hardcoded values.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -49,7 +49,7 @@ DRY (Don't Repeat Yourself): Extract repeated logic into shared functions, modul
 Open/Closed Principle: Modules and classes should be open for extension but closed for modification.  Use variables, parameters, and composition to allow customization without changing the core implementation.
 
 **Rationale:** Parameterized configurations allow reuse across environments and prevent hardcoded values.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -62,7 +62,7 @@ Open/Closed Principle: Modules and classes should be open for extension but clos
 Least Privilege: Grant only the minimum permissions required.  Every role assignment, network rule, and access grant should be as narrow as possible.
 
 **Rationale:** Following established standards ensures consistency, quality, and maintainability across the codebase.  
-**Agents:** `terraform-agent, bicep-agent, cloud-architect, security-reviewer`
+**Agents:** `terraform-agent, bicep-agent, cloud-architect, security-architect`
 
 ### Examples
 
@@ -75,7 +75,7 @@ Least Privilege: Grant only the minimum permissions required.  Every role assign
 Explicit Over Implicit: Be explicit about configuration, dependencies, and behavior. Avoid relying on defaults that may change or on implicit ordering.
 
 **Rationale:** Externalized configuration supports environment-specific settings without code changes.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 

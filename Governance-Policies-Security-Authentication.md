@@ -24,24 +24,12 @@ Governance policies for Authentication
 
 <hr />
 
-### Checks (15)
+### Checks (3)
 
 | Check | Severity | Description |
 | ----- | -------- | ----------- |
 | <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-001](#WAF-SEC-AUTH-001)</span> | Required | Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-001](#WAF-SEC-AUTH-001)</span> | Required | Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-001](#WAF-SEC-AUTH-001)</span> | Required | Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-001](#WAF-SEC-AUTH-001)</span> | Required | Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-001](#WAF-SEC-AUTH-001)</span> | Required | Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables |
 | <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-002](#WAF-SEC-AUTH-002)</span> | Recommended | Assign least-privilege RBAC roles for all service principals and user accounts |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-002](#WAF-SEC-AUTH-002)</span> | Recommended | Assign least-privilege RBAC roles for all service principals and user accounts |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-002](#WAF-SEC-AUTH-002)</span> | Recommended | Assign least-privilege RBAC roles for all service principals and user accounts |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-002](#WAF-SEC-AUTH-002)</span> | Recommended | Assign least-privilege RBAC roles for all service principals and user accounts |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-002](#WAF-SEC-AUTH-002)</span> | Recommended | Assign least-privilege RBAC roles for all service principals and user accounts |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-003](#WAF-SEC-AUTH-003)</span> | Recommended | Prefer app registrations with scoped permissions over shared API keys for client authentication |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-003](#WAF-SEC-AUTH-003)</span> | Recommended | Prefer app registrations with scoped permissions over shared API keys for client authentication |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-003](#WAF-SEC-AUTH-003)</span> | Recommended | Prefer app registrations with scoped permissions over shared API keys for client authentication |
-| <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-003](#WAF-SEC-AUTH-003)</span> | Recommended | Prefer app registrations with scoped permissions over shared API keys for client authentication |
 | <span style="text-wrap:nowrap;">[WAF-SEC-AUTH-003](#WAF-SEC-AUTH-003)</span> | Recommended | Prefer app registrations with scoped permissions over shared API keys for client authentication |
 
 <hr />
@@ -56,58 +44,21 @@ Never hardcode credentials, API keys, or secrets in source code, config files, o
 ### Targets
 
 - Microsoft.App/containerApps
-
-<hr />
-
-## WAF-SEC-AUTH-001
-Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables
-
-**Severity:** Required  
-**Rationale:** Hardcoded secrets leak through source control, logs, and error messages  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.Web/sites
-
-<hr />
-
-## WAF-SEC-AUTH-001
-Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables
-
-**Severity:** Required  
-**Rationale:** Hardcoded secrets leak through source control, logs, and error messages  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.ApiManagement/service
-
-<hr />
-
-## WAF-SEC-AUTH-001
-Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables
-
-**Severity:** Required  
-**Rationale:** Hardcoded secrets leak through source control, logs, and error messages  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-AUTH-001
-Never hardcode credentials, API keys, or secrets in source code, config files, or environment variables
-
-**Severity:** Required  
-**Rationale:** Hardcoded secrets leak through source control, logs, and error messages  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
+- Microsoft.Storage/storageAccounts
+- Microsoft.KeyVault/vaults
+- Microsoft.Cache/redis
+- Microsoft.DBforPostgreSQL/flexibleServers
+- Microsoft.DBforMySQL/flexibleServers
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.CognitiveServices/accounts
+- Microsoft.Search/searchServices
+- Microsoft.ContainerRegistry/registries
+- Microsoft.ContainerService/managedClusters
 
 <hr />
 
@@ -121,58 +72,21 @@ Assign least-privilege RBAC roles for all service principals and user accounts
 ### Targets
 
 - Microsoft.App/containerApps
-
-<hr />
-
-## WAF-SEC-AUTH-002
-Assign least-privilege RBAC roles for all service principals and user accounts
-
-**Severity:** Recommended  
-**Rationale:** Principle of least privilege limits blast radius of compromised credentials  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.Web/sites
-
-<hr />
-
-## WAF-SEC-AUTH-002
-Assign least-privilege RBAC roles for all service principals and user accounts
-
-**Severity:** Recommended  
-**Rationale:** Principle of least privilege limits blast radius of compromised credentials  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.ApiManagement/service
-
-<hr />
-
-## WAF-SEC-AUTH-002
-Assign least-privilege RBAC roles for all service principals and user accounts
-
-**Severity:** Recommended  
-**Rationale:** Principle of least privilege limits blast radius of compromised credentials  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-AUTH-002
-Assign least-privilege RBAC roles for all service principals and user accounts
-
-**Severity:** Recommended  
-**Rationale:** Principle of least privilege limits blast radius of compromised credentials  
-**Agents:** `cloud-architect, terraform-agent, bicep-agent, biz-analyst`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
+- Microsoft.Storage/storageAccounts
+- Microsoft.KeyVault/vaults
+- Microsoft.Cache/redis
+- Microsoft.DBforPostgreSQL/flexibleServers
+- Microsoft.DBforMySQL/flexibleServers
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.CognitiveServices/accounts
+- Microsoft.Search/searchServices
+- Microsoft.ContainerRegistry/registries
+- Microsoft.ContainerService/managedClusters
 
 <hr />
 
@@ -186,57 +100,16 @@ Prefer app registrations with scoped permissions over shared API keys for client
 ### Targets
 
 - Microsoft.App/containerApps
-
-<hr />
-
-## WAF-SEC-AUTH-003
-Prefer app registrations with scoped permissions over shared API keys for client authentication
-
-**Severity:** Recommended  
-**Rationale:** App registrations support scoped permissions, token expiry, and audit logging  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
 - Microsoft.Web/sites
-
-<hr />
-
-## WAF-SEC-AUTH-003
-Prefer app registrations with scoped permissions over shared API keys for client authentication
-
-**Severity:** Recommended  
-**Rationale:** App registrations support scoped permissions, token expiry, and audit logging  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
 - Microsoft.ApiManagement/service
-
-<hr />
-
-## WAF-SEC-AUTH-003
-Prefer app registrations with scoped permissions over shared API keys for client authentication
-
-**Severity:** Recommended  
-**Rationale:** App registrations support scoped permissions, token expiry, and audit logging  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
 - Microsoft.Sql/servers/databases
-
-<hr />
-
-## WAF-SEC-AUTH-003
-Prefer app registrations with scoped permissions over shared API keys for client authentication
-
-**Severity:** Recommended  
-**Rationale:** App registrations support scoped permissions, token expiry, and audit logging  
-**Agents:** `cloud-architect, app-developer, csharp-developer, python-developer, biz-analyst`
-
-### Targets
-
 - Microsoft.DocumentDB/databaseAccounts
+- Microsoft.Storage/storageAccounts
+- Microsoft.KeyVault/vaults
+- Microsoft.Cache/redis
+- Microsoft.ServiceBus/namespaces
+- Microsoft.EventHub/namespaces
+- Microsoft.CognitiveServices/accounts
+- Microsoft.Search/searchServices
 
 <hr />

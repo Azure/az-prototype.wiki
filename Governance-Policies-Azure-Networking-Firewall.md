@@ -51,7 +51,7 @@ Deploy Azure Firewall Premium with threat intelligence, IDPS, and TLS inspection
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 ### Companion Resources
 
@@ -72,7 +72,7 @@ Deploy in zone-redundant configuration across all three availability zones
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -85,7 +85,7 @@ Enable DNS proxy on the firewall policy for FQDN-based network rules
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -98,7 +98,7 @@ Organize rules into rule collection groups by function (infra, app, network)
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -111,7 +111,7 @@ Use structured firewall log format and send to Log Analytics
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -124,7 +124,7 @@ Monitor SNAT port utilization, firewall health state, throughput, and latency pr
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -137,7 +137,7 @@ Configure at least 5 public IP addresses for deployments susceptible to SNAT por
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -150,7 +150,7 @@ Use policy analytics dashboard to identify and optimize firewall policies
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />
 
@@ -163,6 +163,6 @@ Place frequently used rules early in rule collection groups to optimize latency
 
 ### Targets
 
-- TODO:azure-firewall
+- Microsoft.Network/azureFirewalls
 
 <hr />

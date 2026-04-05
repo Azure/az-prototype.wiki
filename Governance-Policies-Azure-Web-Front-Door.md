@@ -43,7 +43,7 @@ Deploy Azure Front Door Premium with managed identity, WAF policy, and end-to-en
 
 ### Targets
 
-- Microsoft.Network/frontDoors
+- Microsoft.Cdn/profiles
 
 ### Companion Resources
 
@@ -66,7 +66,7 @@ Enforce HTTPS-only with TLS 1.2 minimum and redirect HTTP to HTTPS
 
 ### Targets
 
-- Microsoft.Network/frontDoors
+- Microsoft.Cdn/profiles
 
 <hr />
 
@@ -79,7 +79,7 @@ Use private link origins for backend connectivity (Premium SKU)
 
 ### Targets
 
-- Microsoft.Network/frontDoors
+- Microsoft.Cdn/profiles
 
 <hr />
 
@@ -92,6 +92,6 @@ Configure caching rules with appropriate TTLs per content type
 
 ### Targets
 
-- Microsoft.Network/frontDoors
+- Microsoft.Cdn/profiles
 
 <hr />

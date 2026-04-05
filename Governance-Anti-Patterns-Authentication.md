@@ -48,7 +48,7 @@ Key Vault using access policies — switch to RBAC authorization model (enableRb
 SAS token detected — use managed identity with appropriate RBAC role instead.
 
 **Rationale:** SAS tokens are time-limited shared secrets that cannot be revoked individually and bypass RBAC audit trails.  
-**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
 
 ### Targets
 

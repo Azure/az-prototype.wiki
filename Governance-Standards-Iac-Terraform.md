@@ -60,7 +60,7 @@ Resource Naming via Locals: Define resource names in a locals block using a cons
 ### Examples
 
 - locals { rg_name = "rg-${var.project}-${var.environment}" }
-- resource "azurerm_resource_group" "main" { name = local.rg_name }
+- resource "azapi_resource" "resource_group" { type = "Microsoft.Resources/resourceGroups@2024-03-01"; name = local.rg_name }
 
 <hr />
 
@@ -86,8 +86,8 @@ Use Data Sources for Existing Resources: Reference existing resources (resource 
 
 ### Examples
 
-- data "azurerm_client_config" "current" {} for tenant/subscription IDs
-- data "azurerm_resource_group" "existing" { name = var.rg_name }
+- data "azapi_client_config" "current" {} for tenant/subscription IDs
+- data "azapi_resource" "existing_rg" { type = "Microsoft.Resources/resourceGroups@2024-03-01"; name = var.rg_name }
 
 <hr />
 
@@ -100,7 +100,7 @@ Cross-Stage Dependencies via Remote State: Multi-stage deployments MUST use terr
 ### Examples
 
 - data "terraform_remote_state" "stage1" { backend = "azurerm"; config = { key = "stage1.tfstate" } }
-- data "azurerm_resource_group" "main" { name = data.terraform_remote_state.stage1.outputs.resource_group_name }
+- data "azapi_resource" "resource_group" { type = "Microsoft.Resources/resourceGroups@2024-03-01"; name = data.terraform_remote_state.stage1.outputs.resource_group_name }
 
 <hr />
 
@@ -126,8 +126,8 @@ Complete Stage Outputs: Every stage's outputs.tf MUST export all resource names,
 
 ### Examples
 
-- output "resource_group_name" { value = azurerm_resource_group.main.name }
-- output "managed_identity_client_id" { value = azurerm_user_assigned_identity.app.client_id }
+- output "resource_group_name" { value = azapi_resource.resource_group.name }
+- output "managed_identity_client_id" { value = azapi_resource.managed_identity.output.properties.clientId }
 - # Do NOT output primary_key when local auth is disabled
 
 <hr />
@@ -153,7 +153,7 @@ Companion Resources for Disabled Auth: When disabling local/key-based authentica
 
 ### Examples
 
-- resource "azurerm_user_assigned_identity" "app" { ... }
-- resource "azurerm_cosmosdb_sql_role_assignment" "app" { principal_id = azurerm_user_assigned_identity.app.principal_id }
+- resource "azapi_resource" "managed_identity" { type = "Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31"; ... }
+- resource "azapi_resource" "cosmosdb_role_assignment" { type = "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-05-15"; body = { properties = { principalId = azapi_resource.managed_identity.output.properties.principalId } } }
 
 <hr />

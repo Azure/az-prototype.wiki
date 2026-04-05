@@ -21,7 +21,7 @@ Code quality standards for generated application and infrastructure code.
 Meaningful Names: Use descriptive, intention-revealing names for variables, functions, resources, and modules.  Avoid abbreviations unless they are universally understood (e.g., HTTP, URL, ID).
 
 **Rationale:** Parameterized configurations allow reuse across environments and prevent hardcoded values.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -34,7 +34,7 @@ Meaningful Names: Use descriptive, intention-revealing names for variables, func
 Small Functions: Functions should be short and focused.  If a function exceeds roughly 30 lines, it likely does too much and should be split.
 
 **Rationale:** The isolated worker model provides better dependency isolation and .NET version flexibility.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -46,7 +46,7 @@ Small Functions: Functions should be short and focused.  If a function exceeds r
 Error Handling at Boundaries: Handle errors at system boundaries (user input, external APIs, file I/O).  Internal code should trust its contracts.
 
 **Rationale:** Parameterized configurations allow reuse across environments and prevent hardcoded values.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -72,7 +72,7 @@ Consistent Module Structure: Terraform modules should follow a consistent file l
 Parameterize, Don't Hard-Code: All environment-specific values (names, regions, SKUs, IP ranges) must be parameterized via variables or parameters.  Never embed environment-specific values in resource definitions.
 
 **Rationale:** Parameterized configurations allow reuse across environments and prevent hardcoded values.  
-**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 

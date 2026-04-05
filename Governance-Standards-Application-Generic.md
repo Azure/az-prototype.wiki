@@ -21,7 +21,7 @@ Language-agnostic application standards for the generic app-developer agent, cov
 Use Azure SDK with DefaultAzureCredential: Always use the platform-appropriate DefaultAzureCredential for authenticating to Azure services. This works with managed identity in Azure and developer credentials locally. Never pass connection strings or access keys when managed identity is available.
 
 **Rationale:** DefaultAzureCredential provides seamless authentication across local dev and managed identity in production.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -36,7 +36,7 @@ Use Azure SDK with DefaultAzureCredential: Always use the platform-appropriate D
 Complete Project Structure: Every generated application must include a dependency manifest (package.json, build.gradle, go.mod, Cargo.toml, etc.), an entry point file, and all model/DTO classes referenced by services. No file may reference a type that is not defined in the generated output.
 
 **Rationale:** Complete outputs enable downstream stages to build and deploy without missing dependencies.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -51,7 +51,7 @@ Complete Project Structure: Every generated application must include a dependenc
 Configuration via Environment Variables: Use environment variables for all configuration. Never hardcode service URLs, ports, connection strings, or feature flags. Include a .env.example file listing all required environment variables with descriptions.
 
 **Rationale:** Externalized configuration supports environment-specific settings without code changes.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -66,7 +66,7 @@ Configuration via Environment Variables: Use environment variables for all confi
 Health Check Endpoints: All web applications and APIs must expose a /healthz endpoint that returns HTTP 200 when the service is ready. Background workers should implement health monitoring appropriate to their platform (e.g., liveness probes for Kubernetes).
 
 **Rationale:** Health check endpoints enable load balancers and orchestrators to route traffic correctly.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 
@@ -80,7 +80,7 @@ Health Check Endpoints: All web applications and APIs must expose a /healthz end
 Structured Logging: Use structured logging with key-value pairs instead of string interpolation. Log levels must be used consistently: ERROR for failures requiring attention, WARN for degraded conditions, INFO for operational events, DEBUG for troubleshooting.
 
 **Rationale:** Structured logging enables centralized log aggregation, querying, and alerting in Azure Monitor.  
-**Agents:** `app-developer, csharp-developer, python-developer`
+**Agents:** `app-developer, csharp-developer, python-developer, react-developer`
 
 ### Examples
 

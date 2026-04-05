@@ -45,7 +45,10 @@ Every private endpoint must have a Private DNS Zone, VNet Link, and DNS Zone Gro
 
 ### Targets
 
-- TODO:private-endpoint
+- Microsoft.Network/privateEndpoints
+- Microsoft.Network/privateDnsZones
+- Microsoft.Network/privateDnsZones/virtualNetworkLinks
+- Microsoft.Network/privateEndpoints/privateDnsZoneGroups
 
 <hr />
 
@@ -58,7 +61,7 @@ Use correct Private DNS Zone names for each Azure service
 
 ### Targets
 
-- TODO:private-endpoint
+- Microsoft.Network/privateEndpoints
 
 <hr />
 
@@ -71,7 +74,7 @@ Use standard naming convention: pe-{resource-name} for private endpoints
 
 ### Targets
 
-- TODO:private-endpoint
+- Microsoft.Network/privateEndpoints
 
 <hr />
 
@@ -84,6 +87,6 @@ Centralize Private DNS Zones in a shared resource group for multi-resource archi
 
 ### Targets
 
-- TODO:private-endpoint
+- Microsoft.Network/privateEndpoints
 
 <hr />

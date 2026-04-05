@@ -23,7 +23,7 @@ Credentials, secrets, and insecure configuration detection
 Possible credential/secret in output — use managed identity instead of connection strings or keys.
 
 **Rationale:** Connection strings and access keys are shared secrets that cannot be scoped to specific identities, automatically rotated, or audited through Entra ID.  
-**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
 
 ### Targets
 
@@ -51,7 +51,7 @@ Admin credentials detected — disable admin user and use managed identity with 
 Possible hardcoded value detected — externalize to Key Vault or use variables.
 
 **Rationale:** Hardcoded values in code cannot be rotated and are permanently exposed in source control history.  
-**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
+**Agents:** `terraform-agent, bicep-agent, app-developer, csharp-developer, python-developer`
 
 ### Targets
 

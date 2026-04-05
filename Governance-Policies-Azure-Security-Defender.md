@@ -82,6 +82,6 @@ Enable continuous export of Defender alerts to Log Analytics
 
 ### Targets
 
-- TODO:defender-for-cloud
+- Microsoft.Security/pricings
 
 <hr />
