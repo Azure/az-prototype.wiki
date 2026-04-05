@@ -10,17 +10,17 @@ Bicep file structure, module conventions, and deployment script patterns
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-BCS-001](#ANTI-BCS-001)</td><td>Inline resource detected — use module references (module <name> './modules/<service>.bicep') for all resources.</td></tr>
-<tr><td>[ANTI-BCS-002](#ANTI-BCS-002)</td><td>listKeys()/listSas() detected — use managed identity with RBAC role assignments instead.</td></tr>
-<tr><td>[ANTI-BCS-003](#ANTI-BCS-003)</td><td>Hardcoded resource name detected — use variables or parameters for resource naming.</td></tr>
-<tr><td>[ANTI-BCS-004](#ANTI-BCS-004)</td><td>Bicep parameter missing @description decorator — add @description() to all parameters.</td></tr>
-<tr><td>[ANTI-BCS-005](#ANTI-BCS-005)</td><td>Bicep module missing output declarations — add outputs for resources consumed by downstream modules.</td></tr>
-<tr><td>[ANTI-BCS-006](#ANTI-BCS-006)</td><td>Deployment script missing error handling — add set -euo pipefail.</td></tr>
-<tr><td>[ANTI-BCS-007](#ANTI-BCS-007)</td><td>Outdated API version detected — use 2023 or 2024 API versions.</td></tr>
+<tr><td><a href="#ANTI-BCS-001">ANTI-BCS-001</a></td><td>Inline resource detected — use module references (module <name> './modules/<service>.bicep') for all resources.</td></tr>
+<tr><td><a href="#ANTI-BCS-002">ANTI-BCS-002</a></td><td>listKeys()/listSas() detected — use managed identity with RBAC role assignments instead.</td></tr>
+<tr><td><a href="#ANTI-BCS-003">ANTI-BCS-003</a></td><td>Hardcoded resource name detected — use variables or parameters for resource naming.</td></tr>
+<tr><td><a href="#ANTI-BCS-004">ANTI-BCS-004</a></td><td>Bicep parameter missing @description decorator — add @description() to all parameters.</td></tr>
+<tr><td><a href="#ANTI-BCS-005">ANTI-BCS-005</a></td><td>Bicep module missing output declarations — add outputs for resources consumed by downstream modules.</td></tr>
+<tr><td><a href="#ANTI-BCS-006">ANTI-BCS-006</a></td><td>Deployment script missing error handling — add set -euo pipefail.</td></tr>
+<tr><td><a href="#ANTI-BCS-007">ANTI-BCS-007</a></td><td>Outdated API version detected — use 2023 or 2024 API versions.</td></tr>
 </tbody>
 </table>
 

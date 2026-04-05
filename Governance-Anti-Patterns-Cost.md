@@ -10,13 +10,13 @@ Oversized SKUs, missing autoscale, and cost-inefficient configurations for POC
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-COST-001](#ANTI-COST-001)</td><td>Premium/Enterprise SKU detected — use Basic or Standard tier for POC unless explicitly required.</td></tr>
-<tr><td>[ANTI-COST-002](#ANTI-COST-002)</td><td>min_replicas > 0 detected — use min_replicas = 0 for scale-to-zero in POC.</td></tr>
-<tr><td>[ANTI-COST-003](#ANTI-COST-003)</td><td>Reserved capacity/instance detected — use pay-as-you-go pricing for POC workloads.</td></tr>
+<tr><td><a href="#ANTI-COST-001">ANTI-COST-001</a></td><td>Premium/Enterprise SKU detected — use Basic or Standard tier for POC unless explicitly required.</td></tr>
+<tr><td><a href="#ANTI-COST-002">ANTI-COST-002</a></td><td>min_replicas > 0 detected — use min_replicas = 0 for scale-to-zero in POC.</td></tr>
+<tr><td><a href="#ANTI-COST-003">ANTI-COST-003</a></td><td>Reserved capacity/instance detected — use pay-as-you-go pricing for POC workloads.</td></tr>
 </tbody>
 </table>
 

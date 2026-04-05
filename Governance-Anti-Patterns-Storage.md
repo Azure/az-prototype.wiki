@@ -10,12 +10,12 @@ Storage account access and data exposure detection
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-STOR-001](#ANTI-STOR-001)</td><td>Storage account shared key access enabled — disable shared key and use Entra ID RBAC with managed identity.</td></tr>
-<tr><td>[ANTI-STOR-002](#ANTI-STOR-002)</td><td>Blob public access enabled — set allowBlobPublicAccess = false.</td></tr>
+<tr><td><a href="#ANTI-STOR-001">ANTI-STOR-001</a></td><td>Storage account shared key access enabled — disable shared key and use Entra ID RBAC with managed identity.</td></tr>
+<tr><td><a href="#ANTI-STOR-002">ANTI-STOR-002</a></td><td>Blob public access enabled — set allowBlobPublicAccess = false.</td></tr>
 </tbody>
 </table>
 

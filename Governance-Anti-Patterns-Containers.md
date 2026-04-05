@@ -10,14 +10,14 @@ Container Apps, ACR, and container runtime configuration detection
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-CONT-001](#ANTI-CONT-001)</td><td>Secret in environment variable — use Key Vault references with managed identity instead.</td></tr>
-<tr><td>[ANTI-CONT-002](#ANTI-CONT-002)</td><td>Container registry admin user enabled — disable admin and use managed identity with AcrPull role.</td></tr>
-<tr><td>[ANTI-CONT-003](#ANTI-CONT-003)</td><td>Container App needs UserAssigned identity (or SystemAssigned,UserAssigned) for ACR image pull — SystemAssigned alone fails on first deploy.</td></tr>
-<tr><td>[ANTI-CONT-004](#ANTI-CONT-004)</td><td>Container image uses :latest tag — use a specific version tag or SHA digest for reproducible deployments.</td></tr>
+<tr><td><a href="#ANTI-CONT-001">ANTI-CONT-001</a></td><td>Secret in environment variable — use Key Vault references with managed identity instead.</td></tr>
+<tr><td><a href="#ANTI-CONT-002">ANTI-CONT-002</a></td><td>Container registry admin user enabled — disable admin and use managed identity with AcrPull role.</td></tr>
+<tr><td><a href="#ANTI-CONT-003">ANTI-CONT-003</a></td><td>Container App needs UserAssigned identity (or SystemAssigned,UserAssigned) for ACR image pull — SystemAssigned alone fails on first deploy.</td></tr>
+<tr><td><a href="#ANTI-CONT-004">ANTI-CONT-004</a></td><td>Container image uses :latest tag — use a specific version tag or SHA digest for reproducible deployments.</td></tr>
 </tbody>
 </table>
 

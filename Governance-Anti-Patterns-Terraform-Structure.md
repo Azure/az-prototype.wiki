@@ -10,19 +10,19 @@ Provider hygiene, version consistency, tag placement, and azapi conventions
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-TFS-001](#ANTI-TFS-001)</td><td>azurerm provider detected — use hashicorp/azapi provider with azapi_resource for all resources.</td></tr>
-<tr><td>[ANTI-TFS-002](#ANTI-TFS-002)</td><td>azurerm resource detected — use azapi_resource with the ARM resource type instead.</td></tr>
-<tr><td>[ANTI-TFS-003](#ANTI-TFS-003)</td><td>Random provider detected — use deterministic alternatives like substr(md5(...)).</td></tr>
-<tr><td>[ANTI-TFS-004](#ANTI-TFS-004)</td><td>Outdated azapi provider version detected — use ~> 2.x.</td></tr>
-<tr><td>[ANTI-TFS-005](#ANTI-TFS-005)</td><td>uuid() detected — use uuidv5() with a deterministic seed for reproducible GUIDs.</td></tr>
-<tr><td>[ANTI-TFS-006](#ANTI-TFS-006)</td><td>jsondecode() on azapi resource output — use .output.properties.* directly (azapi v2 syntax).</td></tr>
-<tr><td>[ANTI-TFS-007](#ANTI-TFS-007)</td><td>Accessing .output.properties.* without response_export_values — add response_export_values = ["*"] to the resource.</td></tr>
-<tr><td>[ANTI-TFS-008](#ANTI-TFS-008)</td><td>data.azurerm_client_config detected — use var.subscription_id and var.tenant_id instead.</td></tr>
-<tr><td>[ANTI-TFS-009](#ANTI-TFS-009)</td><td>data.azurerm_subscription detected — use var.subscription_id instead.</td></tr>
+<tr><td><a href="#ANTI-TFS-001">ANTI-TFS-001</a></td><td>azurerm provider detected — use hashicorp/azapi provider with azapi_resource for all resources.</td></tr>
+<tr><td><a href="#ANTI-TFS-002">ANTI-TFS-002</a></td><td>azurerm resource detected — use azapi_resource with the ARM resource type instead.</td></tr>
+<tr><td><a href="#ANTI-TFS-003">ANTI-TFS-003</a></td><td>Random provider detected — use deterministic alternatives like substr(md5(...)).</td></tr>
+<tr><td><a href="#ANTI-TFS-004">ANTI-TFS-004</a></td><td>Outdated azapi provider version detected — use ~> 2.x.</td></tr>
+<tr><td><a href="#ANTI-TFS-005">ANTI-TFS-005</a></td><td>uuid() detected — use uuidv5() with a deterministic seed for reproducible GUIDs.</td></tr>
+<tr><td><a href="#ANTI-TFS-006">ANTI-TFS-006</a></td><td>jsondecode() on azapi resource output — use .output.properties.* directly (azapi v2 syntax).</td></tr>
+<tr><td><a href="#ANTI-TFS-007">ANTI-TFS-007</a></td><td>Accessing .output.properties.* without response_export_values — add response_export_values = ["*"] to the resource.</td></tr>
+<tr><td><a href="#ANTI-TFS-008">ANTI-TFS-008</a></td><td>data.azurerm_client_config detected — use var.subscription_id and var.tenant_id instead.</td></tr>
+<tr><td><a href="#ANTI-TFS-009">ANTI-TFS-009</a></td><td>data.azurerm_subscription detected — use var.subscription_id instead.</td></tr>
 </tbody>
 </table>
 

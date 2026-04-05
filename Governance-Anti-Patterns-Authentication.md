@@ -10,14 +10,14 @@ Authentication method detection — ensures managed identity and Entra ID are us
 <table>
 <thead>
 <tr>
-<th style="width:185px;">Check</th><th>Description</th>
+<th width="185">Check</th><th>Description</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>[ANTI-AUTH-001](#ANTI-AUTH-001)</td><td>SQL authentication with username/password detected — use Microsoft Entra (Azure AD) authentication with managed identity.</td></tr>
-<tr><td>[ANTI-AUTH-002](#ANTI-AUTH-002)</td><td>Key Vault using access policies — switch to RBAC authorization model (enableRbacAuthorization = true).</td></tr>
-<tr><td>[ANTI-AUTH-003](#ANTI-AUTH-003)</td><td>SAS token detected — use managed identity with appropriate RBAC role instead.</td></tr>
-<tr><td>[ANTI-AUTH-004](#ANTI-AUTH-004)</td><td>Cosmos DB local authentication detected — disable local auth and use Entra RBAC with sqlRoleAssignments.</td></tr>
+<tr><td><a href="#ANTI-AUTH-001">ANTI-AUTH-001</a></td><td>SQL authentication with username/password detected — use Microsoft Entra (Azure AD) authentication with managed identity.</td></tr>
+<tr><td><a href="#ANTI-AUTH-002">ANTI-AUTH-002</a></td><td>Key Vault using access policies — switch to RBAC authorization model (enableRbacAuthorization = true).</td></tr>
+<tr><td><a href="#ANTI-AUTH-003">ANTI-AUTH-003</a></td><td>SAS token detected — use managed identity with appropriate RBAC role instead.</td></tr>
+<tr><td><a href="#ANTI-AUTH-004">ANTI-AUTH-004</a></td><td>Cosmos DB local authentication detected — disable local auth and use Entra RBAC with sqlRoleAssignments.</td></tr>
 </tbody>
 </table>
 
