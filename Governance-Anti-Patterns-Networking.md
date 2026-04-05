@@ -1,171 +1,163 @@
 # Networking
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Network isolation, firewall rules, and public exposure detection
 
-**8 checks**
+**Domain:** `networking`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-NET-001 | Public network access is enabled — disable public access and use private endpoints or service endpoints. This applies to ALL environments including POC.<br /><br />Triggers on: `public_network_access_enabled = true`, `public_network_access = "enabled"`, `publicnetworkaccess = "enabled"`, `publicnetworkaccessforingestion = "enabled"`, `publicnetworkaccessforquery = "enabled"`<br />Exempted by: `public_network_access_enabled = false`, `publicnetworkaccess = "disabled"`, `publicnetworkaccessforingestion = "disabled"`, `publicnetworkaccessforquery = "disabled"`, `public_network_access_enabled = var.` | _all agents_ |
-| ANTI-NET-002 | Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags.<br /><br />Triggers on: `0.0.0.0/0`, `0.0.0.0-255.255.255.255`<br />Exempted by: `do not allow 0.0.0.0`, `avoid 0.0.0.0` | _all agents_ |
-| ANTI-NET-003 | Direct external ingress detected — consider using API Management or Front Door as a gateway.<br /><br />Triggers on: `ingress_type = "external"`, `external_enabled = true`<br />Exempted by: `apim`, `api management`, `front door`, `application gateway` | _all agents_ |
-| ANTI-NET-004 | VNET integration disabled — enable VNET integration for backend connectivity to private resources.<br /><br />Triggers on: `vnet_route_all_enabled = false`, `virtual_network_subnet_id = null` | _all agents_ |
-| ANTI-NET-005 | Empty IP restrictions — configure IP restrictions or use VNET integration to limit access.<br /><br />Triggers on: `ip_restriction = []`, `scm_ip_restriction = []`<br />Exempted by: `ip_restriction = var.` | _all agents_ |
-| ANTI-NET-006 | Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400. Do NOT create placeholder private endpoints in the networking stage. Private endpoints belong in their respective service stages.<br /><br />Triggers on: `privateLinkServiceId = azapi_resource.vnet`, `privateLinkServiceId = azapi_resource.virtual_network`, `private_link_service_id = azurerm_virtual_network` | _all agents_ |
-| ANTI-NET-007 | VNet or NSG diagnostic settings detected. These resources only support AllMetrics for diagnostics, not log categories. Using categoryGroup = "allLogs" on VNet/NSG causes ARM HTTP 400. Use category = "AllMetrics" only.<br /><br />Triggers on: `diag_vnet`, `diag_nsg`, `diagnostics_vnet`, `diagnostics_nsg`<br />Exempted by: `category = "AllMetrics"` | _all agents_ |
-| ANTI-NET-008 | Diagnostic settings created for NSG resource. NSGs do NOT support any diagnostic setting categories (no logs, no metrics). ARM will reject with HTTP 400. Remove the diagnostic settings resource for NSGs entirely.<br /><br />Triggers on: `nsg_pe_diag`, `nsg_aca_diag`, `nsg_diag`, `diagnosticsettings" {
-`<br />Exempted by: `# NSGs do not support diagnostic settings` | _all agents_ |
+### Checks (10)
 
-### ANTI-NET-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-NET-001](#ANTI-NET-001) | Public network access is enabled — disable public access and use private endpoints. This applies to ALL environments including POC. |
+| [ANTI-NET-002](#ANTI-NET-002) | Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags instead. |
+| [ANTI-NET-003](#ANTI-NET-003) | Direct external ingress detected — consider using API Management or Front Door as a gateway for production. |
+| [ANTI-NET-004](#ANTI-NET-004) | VNet integration disabled or missing — enable VNet integration for backend connectivity to private resources. |
+| [ANTI-NET-005](#ANTI-NET-005) | Empty IP restrictions — configure IP restrictions or use VNet integration to limit access. |
+| [ANTI-NET-006](#ANTI-NET-006) | Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400. |
+| [ANTI-NET-007](#ANTI-NET-007) | VNet/NSG diagnostic settings must use category = "AllMetrics" only — log categories are not supported and cause ARM errors. |
+| [ANTI-NET-008](#ANTI-NET-008) | NSGs do NOT support diagnostic settings — remove the diagnostic settings resource entirely. |
+| [ANTI-NET-009](#ANTI-NET-009) | Oversized address space detected — use /22 to /24 for POC subnets, /20 to /22 for VNets. |
+| [ANTI-NET-010](#ANTI-NET-010) | NSG rule uses wildcard (*) for source or destination — use specific IP ranges, CIDR blocks, or service tags. |
 
-Public network access is enabled — disable public access and use private endpoints or service endpoints. This applies to ALL environments including POC.
+<hr />
 
-**Triggers on**:
+## ANTI-NET-001
+Public network access is enabled — disable public access and use private endpoints. This applies to ALL environments including POC.
 
-- `public_network_access_enabled = true`
-- `public_network_access = "enabled"`
-- `publicnetworkaccess = "enabled"`
-- `publicnetworkaccessforingestion = "enabled"`
-- `publicnetworkaccessforquery = "enabled"`
+**Rationale:** Public network access exposes service data planes to internet-based attacks; all PaaS services should disable public access and use private endpoints.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Exempted by**:
+### Targets
 
-- `public_network_access_enabled = false`
-- `publicnetworkaccess = "disabled"`
-- `publicnetworkaccessforingestion = "disabled"`
-- `publicnetworkaccessforquery = "disabled"`
-- `public_network_access_enabled = var.`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.DocumentDB/databaseAccounts</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.Search/searchServices</li><li>Microsoft.CognitiveServices/accounts</li><li>Microsoft.ContainerRegistry/registries</li><li>Microsoft.OperationalInsights/workspaces</li><li>Microsoft.Insights/components</li></ul>|<ul><li>'public_network_access_enabled = true'</li><li>'public_network_access = "enabled"'</li><li>'publicnetworkaccess = "enabled"'</li><li>'publicnetworkaccessforingestion = "enabled"'</li><li>'publicnetworkaccessforquery = "enabled"'</li></ul>|<ul><li>'publicNetworkAccess = "Disabled"'</li><li>'public_network_access_enabled = false'</li><li>'publicNetworkAccessForIngestion = "Disabled"'</li><li>'publicNetworkAccessForQuery = "Disabled"'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `publicNetworkAccess = "Disabled"`
-- `public_network_access_enabled = false`
-- `publicNetworkAccessForIngestion = "Disabled"`
-- `publicNetworkAccessForQuery = "Disabled"`
+## ANTI-NET-002
+Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags instead.
 
----
+**Rationale:** Allowing all internet traffic (0.0.0.0/0) in NSG or firewall rules defeats network segmentation and exposes resources to attack.  
+**Agents:** `terraform-agent, bicep-agent`
 
-### ANTI-NET-002
+### Targets
 
-Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/networkSecurityGroups</li><li>Microsoft.Network/azureFirewalls</li></ul>|<ul><li>'0.0.0.0/0'</li><li>'0.0.0.0-255.255.255.255'</li></ul>||
 
-**Triggers on**:
+<hr />
 
-- `0.0.0.0/0`
-- `0.0.0.0-255.255.255.255`
+## ANTI-NET-003
+Direct external ingress detected — consider using API Management or Front Door as a gateway for production.
 
-**Exempted by**:
+**Rationale:** Direct external ingress bypasses WAF, rate limiting, and centralized authentication that API Management or Front Door provides.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `do not allow 0.0.0.0`
-- `avoid 0.0.0.0`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'ingress_type = "external"'</li><li>'external_enabled = true'</li><li>'external = true'</li></ul>||
 
-### ANTI-NET-003
+<hr />
 
-Direct external ingress detected — consider using API Management or Front Door as a gateway.
+## ANTI-NET-004
+VNet integration disabled or missing — enable VNet integration for backend connectivity to private resources.
 
-**Triggers on**:
+**Rationale:** Without VNet integration, compute resources cannot access private endpoints or backend services on private networks.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `ingress_type = "external"`
-- `external_enabled = true`
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Web/sites</li><li>Microsoft.App/managedEnvironments</li></ul>|<ul><li>'vnet_route_all_enabled = false'</li><li>'virtual_network_subnet_id = null'</li></ul>||
 
-- `apim`
-- `api management`
-- `front door`
-- `application gateway`
+<hr />
 
----
+## ANTI-NET-005
+Empty IP restrictions — configure IP restrictions or use VNet integration to limit access.
 
-### ANTI-NET-004
+**Rationale:** Empty IP restrictions allow all internet traffic to reach the app directly, bypassing network controls.  
+**Agents:** `terraform-agent, bicep-agent`
 
-VNET integration disabled — enable VNET integration for backend connectivity to private resources.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Web/sites</li></ul>|<ul><li>'ip_restriction = []'</li><li>'scm_ip_restriction = []'</li></ul>||
 
-- `vnet_route_all_enabled = false`
-- `virtual_network_subnet_id = null`
+<hr />
 
----
+## ANTI-NET-006
+Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400.
 
-### ANTI-NET-005
+**Rationale:** Private endpoints connect to specific Azure PaaS services, not VNets. ARM will reject this with HTTP 400.  
+**Agents:** `terraform-agent, bicep-agent`
 
-Empty IP restrictions — configure IP restrictions or use VNET integration to limit access.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/privateEndpoints</li></ul>|<ul><li>'privateLinkServiceId = azapi_resource.vnet'</li><li>'privateLinkServiceId = azapi_resource.virtual_network'</li><li>'private_link_service_id = azurerm_virtual_network'</li></ul>|<ul><li>'# Private endpoints target specific PaaS services (e.g., Microsoft.Sql/servers), not VNets'</li></ul>|
 
-- `ip_restriction = []`
-- `scm_ip_restriction = []`
+<hr />
 
-**Exempted by**:
+## ANTI-NET-007
+VNet/NSG diagnostic settings must use category = "AllMetrics" only — log categories are not supported and cause ARM errors.
 
-- `ip_restriction = var.`
+**Rationale:** VNets and NSGs do not support log category groups. Using categoryGroup = "allLogs" causes ARM HTTP 400 validation errors.  
+**Agents:** `terraform-agent, bicep-agent`
 
----
+### Targets
 
-### ANTI-NET-006
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/virtualNetworks</li><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'diag_vnet'</li><li>'diag_nsg'</li><li>'diagnostics_vnet'</li><li>'diagnostics_nsg'</li></ul>|<ul><li>'category = "AllMetrics"'</li><li>'# VNets and NSGs only support AllMetrics, not log categories'</li></ul>|
 
-Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400. Do NOT create placeholder private endpoints in the networking stage. Private endpoints belong in their respective service stages.
+<hr />
 
-**Triggers on**:
+## ANTI-NET-008
+NSGs do NOT support diagnostic settings — remove the diagnostic settings resource entirely.
 
-- `privateLinkServiceId = azapi_resource.vnet`
-- `privateLinkServiceId = azapi_resource.virtual_network`
-- `private_link_service_id = azurerm_virtual_network`
+**Rationale:** NSGs do not support diagnostic settings at all (no logs, no metrics). The ARM API will reject with HTTP 400.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Correct patterns**:
+### Targets
 
-- `# Do NOT create placeholder private endpoints`
-- `# Private endpoints belong in service stages, not the networking stage`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'nsg_pe_diag'</li><li>'nsg_aca_diag'</li><li>'nsg_diag'</li></ul>|<ul><li>'# NSGs do NOT support diagnostic settings — no log or metric categories'</li></ul>|
 
----
+<hr />
 
-### ANTI-NET-007
+## ANTI-NET-009
+Oversized address space detected — use /22 to /24 for POC subnets, /20 to /22 for VNets.
 
-VNet or NSG diagnostic settings detected. These resources only support AllMetrics for diagnostics, not log categories. Using categoryGroup = "allLogs" on VNet/NSG causes ARM HTTP 400. Use category = "AllMetrics" only.
+**Rationale:** A /16 allocates 65,536 IPs and a /8 allocates 16 million — wildly excessive for POC workloads that typically need fewer than 1,000 addresses.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Triggers on**:
+### Targets
 
-- `diag_vnet`
-- `diag_nsg`
-- `diagnostics_vnet`
-- `diagnostics_nsg`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/virtualNetworks</li></ul>|<ul><li>'/8"'</li><li>'/16"'</li><li>'10.0.0.0/8'</li><li>'10.0.0.0/16'</li><li>'172.16.0.0/12'</li></ul>|<ul><li>'addressPrefix = "10.0.0.0/22"'</li><li>'# Use /22-/24 for subnets, /20-/22 for VNets in POC'</li></ul>|
 
-**Exempted by**:
+<hr />
 
-- `category = "AllMetrics"`
+## ANTI-NET-010
+NSG rule uses wildcard (*) for source or destination — use specific IP ranges, CIDR blocks, or service tags.
 
-**Correct patterns**:
+**Rationale:** Wildcard rules negate the purpose of NSGs and allow any traffic through, creating an open network.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `category = "AllMetrics"`
-- `# VNets and NSGs only support AllMetrics, not log categories`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'sourceAddressPrefix = "*"'</li><li>'destinationAddressPrefix = "*"'</li><li>'source_address_prefix = "*"'</li><li>'destination_address_prefix = "*"'</li></ul>|<ul><li>'sourceAddressPrefix = "10.0.0.0/22"'</li><li>'sourceAddressPrefix = "VirtualNetwork"'</li><li>'# Use CIDR blocks or service tags instead of wildcards'</li></ul>|
 
-### ANTI-NET-008
-
-Diagnostic settings created for NSG resource. NSGs do NOT support any diagnostic setting categories (no logs, no metrics). ARM will reject with HTTP 400. Remove the diagnostic settings resource for NSGs entirely.
-
-**Triggers on**:
-
-- `nsg_pe_diag`
-- `nsg_aca_diag`
-- `nsg_diag`
-- `diagnosticsettings" {
-`
-
-**Exempted by**:
-
-- `# NSGs do not support diagnostic settings`
-
-**Correct patterns**:
-
-- `# NSGs do NOT support diagnostic settings — no log or metric categories`
-
----
+<hr />

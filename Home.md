@@ -1,6 +1,6 @@
 # az prototype
 
-An Azure CLI extension that enables users to rapidly build Azure proof-of-concept deployments using AI-driven agent teams. It implements a condensed version of the [Innovation Factory](https://github.com/microsoft/Innovation-Factory) POC methodology that Microsoft sales uses internally — 4 stages, 13 agents, production-quality output.
+An Azure CLI extension that enables users to rapidly build Azure proof-of-concept deployments using AI-driven agent teams. It implements a condensed version of the [Innovation Factory](https://github.com/microsoft/Innovation-Factory) POC methodology that Microsoft sales uses internally — 4 stages, 20 agents, production-quality output.
 
 **Why use it?**
 
@@ -32,13 +32,14 @@ Each stage is re-entrant. Re-run `design` after deployment to refine architectur
 
 ## Features
 
-- **11 AI agents** — cloud-architect, biz-analyst, project-manager, terraform-agent, bicep-agent, app-developer, qa-engineer, cost-analyst, doc-agent, security-reviewer, monitoring-agent
+- **20 AI agents** — 5 architects (cloud, infrastructure, data, application, security), 3 language-specific developers (C#, Python, React) + generic fallback, 2 IaC agents (Terraform, Bicep), and 9 supporting agents (QA, cost, docs, monitoring, governance, advisory, biz-analyst, project-manager, security-reviewer)
 - **5 workload templates** — web-app, serverless-api, microservices, ai-app, data-pipeline
 - **Governance engine** — 58 policy rules, 40 anti-pattern checks, 38 design standards enforced during generation
 - **Benchmark suite** — 14 quality benchmarks (B-INST through B-ANTI) for measuring AI-generated code quality, with HTML dashboard, PDF reporting, and trend tracking
 - **TUI dashboard** — Rich interactive terminal UI for design, build, and deploy sessions
 - **Cost analysis** — S/M/L tier estimation via the cost-analyst agent
 - **Backlog generation** — Generate and push user stories to GitHub Issues or Azure DevOps
+- **Four-level taxonomy** — Layer/Capability/Component/Resource hierarchy drives deployment ordering and agent ownership ([Layer Architecture](Layer-Architecture), [Application Architecture](Application-Architecture))
 - **MCP integration** — Model Context Protocol plugin system for extending agent capabilities
 - **Knowledge system** — Runtime documentation, web search, and self-learning contributions
 - **Error analysis** — QA-first troubleshooting with automatic escalation
@@ -104,6 +105,8 @@ This CLI condenses the Innovation Factory's 12 detailed stages into 4 re-entrant
 | [Stages](Stage-Init) | Detailed documentation for each pipeline stage |
 | [Configuration](Configuration) | `prototype.yaml`, secrets, AI providers, naming strategies |
 | [Agent System](Agent-System) | Built-in agents, custom agents, overrides, governance |
+| [Layer Architecture](Layer-Architecture) | Four-level taxonomy, deployment ordering, layer ownership |
+| [Application Architecture](Application-Architecture) | App sub-layers, developer delegation, project structure |
 | [Templates](Templates) | Workload templates and customization |
 | [Backlog Generation](Backlog-Generation) | Generate and push stories to GitHub/Azure DevOps |
 | [MCP Integration](MCP-Integration) | Extend agents with Model Context Protocol plugins |

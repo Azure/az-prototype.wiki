@@ -1,210 +1,163 @@
 # Completeness
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Structural gaps, incomplete scripts, and missing companion resources
 
-**9 checks**
+**Domain:** `completeness`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-COMP-001 | Local/key-based authentication is disabled but no managed identity or RBAC role assignment found in the same stage. Applications will be unable to authenticate.<br /><br />Triggers on: `local_authentication_disabled = true`, `local_auth_disabled = true`, `disableLocalAuth: true`, `shared_access_key_enabled = false`, `allowSharedKeyAccess: false`<br />Exempted by: `azurerm_user_assigned_identity`, `azurerm_role_assignment`, `azurerm_cosmosdb_sql_role_assignment`, `Microsoft.ManagedIdentity/userAssignedIdentities`, `roleAssignments` | _all agents_ |
-| ANTI-COMP-002 | Incomplete color echo statement in deploy script — use uppercase color variables and close with ${NC}.<br /><br />Triggers on: `echo -e "${yellow}`, `echo -e "${red}`, `echo -e "${green}`<br />Exempted by: `${nc}` | _all agents_ |
-| ANTI-COMP-003 | <br /><br />Triggers on: `terraform_remote_state` | _all agents_ |
-| ANTI-COMP-004 | Data source references existing resource by hardcoded name — use terraform_remote_state or variables to reference resources from prior stages.<br /><br />Triggers on: `data "azurerm_resource_group"`, `data "azurerm_log_analytics_workspace"`, `data "azurerm_key_vault"`<br />Exempted by: `terraform_remote_state`, `data.terraform_remote_state`, `var.` | _all agents_ |
-| ANTI-COMP-005 | Terraform config uses versions.tf — this WILL cause deployment failure. Provider configuration (terraform {}, required_providers, backend) must be in providers.tf only. Using both files causes duplicate required_providers blocks that break terraform init. Remove versions.tf and consolidate into providers.tf.<br /><br />Triggers on: `versions.tf`<br />Exempted by: `providers.tf` | _all agents_ |
-| ANTI-COMP-006 | Backend config uses variable references — Terraform does not support variables in backend blocks. Use literal values or omit the backend to use local state.<br /><br />Triggers on: `var.tfstate_storage_account`, `var.backend_storage_account`, `var.state_storage_account` | _all agents_ |
-| ANTI-COMP-007 | Backend config has empty required fields — terraform init will fail. Either provide literal values or omit the backend block to use local state.<br /><br />Triggers on: `storage_account_name = ""`, `container_name = ""`, `key = ""`, `resource_group_name = ""`<br />Exempted by: `backend "local"` | _all agents_ |
-| ANTI-COMP-008 | Hardcoded upstream resource name detected — use terraform_remote_state outputs or variables to reference resources from other stages. NEVER hardcode resource names.<br /><br />Triggers on: `queueName = "zd-`, `queueName = "pi-`, `queueName = "pm-`, `queueName = "pc-`, `name = "zdacr`<br />Exempted by: `var.`, `local.`, `data.terraform_remote_state`, `data.azapi_resource` | _all agents_ |
-| ANTI-COMP-009 | Storage Blob Delegator role detected. This role only grants User Delegation Key access, NOT actual blob read/write. Use Storage Blob Data Contributor (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for blob data access.<br /><br />Triggers on: `storage blob delegator`<br />Exempted by: `storage blob data contributor`, `storage blob data reader` | _all agents_ |
+### Checks (10)
 
-### ANTI-COMP-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-COMP-001](#ANTI-COMP-001) | Local auth disabled but no managed identity or role assignment detected — include both when disabling local auth. |
+| [ANTI-COMP-002](#ANTI-COMP-002) | Deploy script uses lowercase color variables — use UPPERCASE (YELLOW, RED, GREEN, NC). |
+| [ANTI-COMP-003](#ANTI-COMP-003) | azurerm data source detected — use terraform_remote_state or input variables to reference prior-stage resources. |
+| [ANTI-COMP-004](#ANTI-COMP-004) | versions.tf detected — consolidate terraform {}, required_providers, and backend into providers.tf only. |
+| [ANTI-COMP-005](#ANTI-COMP-005) | Variable reference in backend block — backend blocks only support literal values, not variables. |
+| [ANTI-COMP-006](#ANTI-COMP-006) | Empty backend configuration values detected — provide literal values or use local backend. |
+| [ANTI-COMP-007](#ANTI-COMP-007) | Hardcoded resource name with naming convention prefix detected — use variables or remote state outputs. |
+| [ANTI-COMP-008](#ANTI-COMP-008) | Storage Blob Delegator role detected — use Storage Blob Data Contributor (ba92f5b4) for blob data access. |
+| [ANTI-COMP-009](#ANTI-COMP-009) | capacityMode does not exist in Cosmos DB ARM schema — use capabilities = [{ name = "EnableServerless" }] instead. |
+| [ANTI-COMP-010](#ANTI-COMP-010) | Use an azapi_resource for blobServices/default and reference its .id for diagnostic settings parent_id. |
 
-Local/key-based authentication is disabled but no managed identity or RBAC role assignment found in the same stage. Applications will be unable to authenticate.
+<hr />
 
-**Triggers on**:
+## ANTI-COMP-001
+Local auth disabled but no managed identity or role assignment detected — include both when disabling local auth.
 
-- `local_authentication_disabled = true`
-- `local_auth_disabled = true`
-- `disableLocalAuth: true`
-- `shared_access_key_enabled = false`
-- `allowSharedKeyAccess: false`
+**Rationale:** Disabling local auth without providing an alternative identity causes authentication failures at runtime.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Exempted by**:
+### Targets
 
-- `azurerm_user_assigned_identity`
-- `azurerm_role_assignment`
-- `azurerm_cosmosdb_sql_role_assignment`
-- `Microsoft.ManagedIdentity/userAssignedIdentities`
-- `roleAssignments`
-- `user_assigned_identity`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.CognitiveServices/accounts</li><li>Microsoft.ContainerRegistry/registries</li><li>Microsoft.OperationalInsights/workspaces</li></ul>|<ul><li>'local_authentication_disabled = true'</li><li>'local_auth_disabled = true'</li><li>'disableLocalAuth: true'</li><li>'shared_access_key_enabled = false'</li><li>'allowSharedKeyAccess: false'</li></ul>|<ul><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li><li>'Microsoft.Authorization/roleAssignments'</li><li>'# Include managed identity AND role assignment when disabling local auth'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `azurerm_user_assigned_identity`
-- `azurerm_role_assignment`
-- `Microsoft.ManagedIdentity/userAssignedIdentities`
-- `# Include managed identity AND role assignment when disabling local auth`
+## ANTI-COMP-002
+Deploy script uses lowercase color variables — use UPPERCASE (YELLOW, RED, GREEN, NC).
 
----
+**Rationale:** Bash convention uses UPPERCASE for constants; lowercase color variables conflict with common variable names.  
+**Agents:** `terraform-agent, bicep-agent`
 
-### ANTI-COMP-002
+### Targets
 
-Incomplete color echo statement in deploy script — use uppercase color variables and close with ${NC}.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'echo -e "${yellow}'</li><li>'echo -e "${red}'</li><li>'echo -e "${green}'</li></ul>|<ul><li>'echo -e "${YELLOW}message${NC}"'</li><li>'echo -e "${RED}message${NC}"'</li><li>'echo -e "${GREEN}message${NC}"'</li></ul>|
 
-**Triggers on**:
+<hr />
 
-- `echo -e "${yellow}`
-- `echo -e "${red}`
-- `echo -e "${green}`
+## ANTI-COMP-003
+azurerm data source detected — use terraform_remote_state or input variables to reference prior-stage resources.
 
-**Exempted by**:
+**Rationale:** azurerm data sources require the azurerm provider which is not used in this project — use remote state or variables instead.  
+**Agents:** `terraform-agent`
 
-- `${nc}`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'data "azurerm_resource_group"'</li><li>'data "azurerm_log_analytics_workspace"'</li><li>'data "azurerm_key_vault"'</li><li>'data "azurerm_storage_account"'</li><li>'data "azurerm_container_registry"'</li></ul>|<ul><li>'data.terraform_remote_state.stage_name.outputs.resource_id'</li><li>'var.resource_group_name'</li><li>'# Reference prior-stage resources via remote state or input variables'</li></ul>|
 
-- `echo -e "${YELLOW}message${NC}"`
-- `echo -e "${RED}message${NC}"`
-- `echo -e "${GREEN}message${NC}"`
+<hr />
 
----
+## ANTI-COMP-004
+versions.tf detected — consolidate terraform {}, required_providers, and backend into providers.tf only.
 
-### ANTI-COMP-004
+**Rationale:** This project consolidates terraform {}, required_providers, and backend into providers.tf — a separate versions.tf causes confusion.  
+**Agents:** `terraform-agent`
 
-Data source references existing resource by hardcoded name — use terraform_remote_state or variables to reference resources from prior stages.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'versions.tf'</li></ul>|<ul><li>'providers.tf'</li><li>'# Consolidate terraform {}, required_providers, and backend into providers.tf only'</li></ul>|
 
-- `data "azurerm_resource_group"`
-- `data "azurerm_log_analytics_workspace"`
-- `data "azurerm_key_vault"`
+<hr />
 
-**Exempted by**:
+## ANTI-COMP-005
+Variable reference in backend block — backend blocks only support literal values, not variables.
 
-- `terraform_remote_state`
-- `data.terraform_remote_state`
-- `var.`
+**Rationale:** Terraform backend configuration blocks cannot use variables, locals, or data sources — only literal values are supported.  
+**Agents:** `terraform-agent`
 
-**Correct patterns**:
+### Targets
 
-- `data.terraform_remote_state.stage_name.outputs.resource_id`
-- `var.resource_group_name`
-- `# Reference prior-stage resources via remote state or input variables`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'var.tfstate_storage_account'</li><li>'var.backend_storage_account'</li><li>'var.state_storage_account'</li></ul>|<ul><li>'storage_account_name = "mystorageaccount"'</li><li>'# Use literal values in backend blocks — variables are not supported'</li><li>'backend "local" {}'</li></ul>|
 
----
+<hr />
 
-### ANTI-COMP-005
+## ANTI-COMP-006
+Empty backend configuration values detected — provide literal values or use local backend.
 
-Terraform config uses versions.tf — this WILL cause deployment failure. Provider configuration (terraform {}, required_providers, backend) must be in providers.tf only. Using both files causes duplicate required_providers blocks that break terraform init. Remove versions.tf and consolidate into providers.tf.
+**Rationale:** Empty backend configuration values cause Terraform init failures or silent fallback to defaults.  
+**Agents:** `terraform-agent`
 
-**Triggers on**:
+### Targets
 
-- `versions.tf`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'storage_account_name = ""'</li><li>'container_name = ""'</li><li>'key = ""'</li><li>'resource_group_name = ""'</li></ul>|<ul><li>'storage_account_name = "tfstate12345"'</li><li>'container_name = "tfstate"'</li><li>'key = "stage-name.tfstate"'</li><li>'backend "local" {}'</li></ul>|
 
-**Exempted by**:
+<hr />
 
-- `providers.tf`
+## ANTI-COMP-007
+Hardcoded resource name with naming convention prefix detected — use variables or remote state outputs.
 
-**Correct patterns**:
+**Rationale:** Hardcoded names with zone prefixes (zd-, pm-, pc-) break when naming conventions change or resources are reused across environments.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `providers.tf`
-- `# Consolidate terraform {}, required_providers, and backend into providers.tf only`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'queueName = "zd-'</li><li>'queueName = "pi-'</li><li>'queueName = "pm-'</li><li>'queueName = "pc-'</li><li>'name = "zdacr'</li><li>'name = "zdst'</li><li>'resource_group_name = "zd-rg-'</li><li>'resource_group_name = "pi-rg-'</li><li>'resource_group_name = "pm-rg-'</li></ul>|<ul><li>'data.terraform_remote_state.stage.outputs.queue_name'</li><li>'var.resource_group_name'</li><li>'local.resource_group_name'</li></ul>|
 
-### ANTI-COMP-006
+<hr />
 
-Backend config uses variable references — Terraform does not support variables in backend blocks. Use literal values or omit the backend to use local state.
+## ANTI-COMP-008
+Storage Blob Delegator role detected — use Storage Blob Data Contributor (ba92f5b4) for blob data access.
 
-**Triggers on**:
+**Rationale:** Storage Blob Delegator only grants User Delegation Key access — applications need Storage Blob Data Contributor for actual blob read/write.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `var.tfstate_storage_account`
-- `var.backend_storage_account`
-- `var.state_storage_account`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'storage blob delegator'</li></ul>|<ul><li>'Storage Blob Data Contributor'</li><li>'# ba92f5b4-2d11-453d-a403-e96b0029c9fe'</li></ul>|
 
-- `storage_account_name = "mystorageaccount"`
-- `# Use literal values in backend blocks — variables are not supported`
-- `backend "local" {}`
+<hr />
 
----
+## ANTI-COMP-009
+capacityMode does not exist in Cosmos DB ARM schema — use capabilities = [{ name = "EnableServerless" }] instead.
 
-### ANTI-COMP-007
+**Rationale:** The Cosmos DB ARM schema does not have a capacityMode property. Setting it is silently ignored and serverless mode is not activated.  
+**Agents:** `terraform-agent, bicep-agent`
 
-Backend config has empty required fields — terraform init will fail. Either provide literal values or omit the backend block to use local state.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'capacitymode = "serverless"'</li><li>'capacitymode'</li></ul>|<ul><li>'capabilities = [{ name = "EnableServerless" }]'</li></ul>|
 
-- `storage_account_name = ""`
-- `container_name = ""`
-- `key = ""`
-- `resource_group_name = ""`
+<hr />
 
-**Exempted by**:
+## ANTI-COMP-010
+Use an azapi_resource for blobServices/default and reference its .id for diagnostic settings parent_id.
 
-- `backend "local"`
+**Rationale:** String interpolation for ARM child resource IDs is fragile and breaks when the resource ID format changes.  
+**Agents:** `terraform-agent`
 
-**Correct patterns**:
+### Targets
 
-- `storage_account_name = "tfstate12345"`
-- `container_name = "tfstate"`
-- `key = "stage-name.tfstate"`
-- `backend "local" {}`
-- `# Provide literal values or use local backend`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'/blobservices/default'</li></ul>|<ul><li>'parent_id = azapi_resource.blob_service.id'</li></ul>|
 
----
-
-### ANTI-COMP-008
-
-Hardcoded upstream resource name detected — use terraform_remote_state outputs or variables to reference resources from other stages. NEVER hardcode resource names.
-
-**Triggers on**:
-
-- `queueName = "zd-`
-- `queueName = "pi-`
-- `queueName = "pm-`
-- `queueName = "pc-`
-- `name = "zdacr`
-- `name = "zdst`
-- `resource_group_name = "zd-rg-`
-- `resource_group_name = "pi-rg-`
-- `resource_group_name = "pm-rg-`
-
-**Exempted by**:
-
-- `var.`
-- `local.`
-- `data.terraform_remote_state`
-- `data.azapi_resource`
-
-**Correct patterns**:
-
-- `data.terraform_remote_state.stage.outputs.queue_name`
-- `var.resource_group_name`
-- `local.resource_group_name`
-
----
-
-### ANTI-COMP-009
-
-Storage Blob Delegator role detected. This role only grants User Delegation Key access, NOT actual blob read/write. Use Storage Blob Data Contributor (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for blob data access.
-
-**Triggers on**:
-
-- `storage blob delegator`
-
-**Exempted by**:
-
-- `storage blob data contributor`
-- `storage blob data reader`
-
-**Correct patterns**:
-
-- `Storage Blob Data Contributor`
-- `# ba92f5b4-2d11-453d-a403-e96b0029c9fe`
-
----
+<hr />

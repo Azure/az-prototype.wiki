@@ -1,72 +1,58 @@
 # Monitoring
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Logging, diagnostics, and observability gap detection
 
-**3 checks**
+**Domain:** `monitoring`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-MON-001 | Log retention set to 0 days — configure at least 30 days for compliance and incident investigation.<br /><br />Triggers on: `retention_in_days = 0`, `retention_days = 0` | _all agents_ |
-| ANTI-MON-002 | Diagnostic logs or metrics disabled — enable logging for all PaaS resources.<br /><br />Triggers on: `enabled_log_category = []`, `logs_enabled = false`, `metrics_enabled = false` | _all agents_ |
-| ANTI-MON-003 | InstrumentationKey output detected — InstrumentationKey is deprecated and does not support regional ingestion. Use connection_string instead.<br /><br />Triggers on: `instrumentation_key`, `instrumentationkey`<br />Exempted by: `# deprecated`, `use connection_string`, `do not use instrumentationkey` | _all agents_ |
+### Checks (3)
 
-### ANTI-MON-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-MON-001](#ANTI-MON-001) | Log retention set to 0 days — set retention_in_days to at least 30 for POC. |
+| [ANTI-MON-002](#ANTI-MON-002) | Logging or metrics disabled in diagnostic settings — enable both for observability. |
+| [ANTI-MON-003](#ANTI-MON-003) | InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNECTION_STRING) instead. |
 
-Log retention set to 0 days — configure at least 30 days for compliance and incident investigation.
+<hr />
 
-**Triggers on**:
+## ANTI-MON-001
+Log retention set to 0 days — set retention_in_days to at least 30 for POC.
 
-- `retention_in_days = 0`
-- `retention_days = 0`
+**Rationale:** Zero retention means logs are immediately discarded, making incident investigation impossible.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Correct patterns**:
+### Targets
 
-- `retention_in_days = 30`
-- `retentionInDays = 30`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Insights/diagnosticSettings</li><li>Microsoft.OperationalInsights/workspaces</li></ul>|<ul><li>'retention_in_days = 0'</li><li>'retention_days = 0'</li></ul>|<ul><li>'retention_in_days = 30'</li><li>'retentionInDays = 30'</li></ul>|
 
----
+<hr />
 
-### ANTI-MON-002
+## ANTI-MON-002
+Logging or metrics disabled in diagnostic settings — enable both for observability.
 
-Diagnostic logs or metrics disabled — enable logging for all PaaS resources.
+**Rationale:** Disabled log or metric collection creates blind spots where failures and security events go undetected.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Triggers on**:
+### Targets
 
-- `enabled_log_category = []`
-- `logs_enabled = false`
-- `metrics_enabled = false`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Insights/diagnosticSettings</li></ul>|<ul><li>'enabled_log_category = []'</li><li>'logs_enabled = false'</li><li>'metrics_enabled = false'</li></ul>|<ul><li>'logs_enabled = true'</li><li>'metrics_enabled = true'</li><li>'# Enable diagnostic settings for all PaaS resources'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `logs_enabled = true`
-- `metrics_enabled = true`
-- `enabled = true`
-- `# Enable diagnostic settings for all PaaS resources`
+## ANTI-MON-003
+InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNECTION_STRING) instead.
 
----
+**Rationale:** InstrumentationKey is deprecated by Microsoft. ConnectionString is the supported integration point and includes region routing.  
+**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
 
-### ANTI-MON-003
+### Targets
 
-InstrumentationKey output detected — InstrumentationKey is deprecated and does not support regional ingestion. Use connection_string instead.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Insights/components</li><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'instrumentation_key'</li><li>'instrumentationkey'</li></ul>|<ul><li>'connection_string'</li><li>'APPLICATIONINSIGHTS_CONNECTION_STRING'</li><li>'# Use connection_string instead of InstrumentationKey'</li></ul>|
 
-**Triggers on**:
-
-- `instrumentation_key`
-- `instrumentationkey`
-
-**Exempted by**:
-
-- `# deprecated`
-- `use connection_string`
-- `do not use instrumentationkey`
-
-**Correct patterns**:
-
-- `connection_string`
-- `# Use connection_string instead of InstrumentationKey`
-
----
+<hr />

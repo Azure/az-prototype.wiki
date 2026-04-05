@@ -1,84 +1,73 @@
 # Containers
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Container Apps, ACR, and container runtime configuration detection
 
-**3 checks**
+**Domain:** `containers`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-CONT-001 | Secrets in environment variables detected — use Key Vault references with managed identity instead.<br /><br />Triggers on: `environment_variable`, `env_var`<br />Exempted by: `key vault`, `keyvault`, `managed identity`, `secret_ref`, `secretref` | _all agents_ |
-| ANTI-CONT-002 | Container registry admin credentials detected — use managed identity with AcrPull role assignment.<br /><br />Triggers on: `admin_user_enabled = true`, `acrpush`<br />Exempted by: `managed identity`, `acrpull` | _all agents_ |
-| ANTI-CONT-003 | Container App uses SystemAssigned identity only, but ACR pull requires a User-Assigned Managed Identity (UAMI) attached in the identity block. Use type = "SystemAssigned, UserAssigned" and attach the UAMI in userAssignedIdentities. Otherwise, ACR image pull will fail.<br /><br />Triggers on: `type = "SystemAssigned"`<br />Exempted by: `userassignedidentities`, `systemassigned, userassigned` | _all agents_ |
+### Checks (4)
 
-### ANTI-CONT-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-CONT-001](#ANTI-CONT-001) | Secret in environment variable — use Key Vault references with managed identity instead. |
+| [ANTI-CONT-002](#ANTI-CONT-002) | Container registry admin user enabled — disable admin and use managed identity with AcrPull role. |
+| [ANTI-CONT-003](#ANTI-CONT-003) | Container App needs UserAssigned identity (or SystemAssigned,UserAssigned) for ACR image pull — SystemAssigned alone fails on first deploy. |
+| [ANTI-CONT-004](#ANTI-CONT-004) | Container image uses :latest tag — use a specific version tag or SHA digest for reproducible deployments. |
 
-Secrets in environment variables detected — use Key Vault references with managed identity instead.
+<hr />
 
-**Triggers on**:
+## ANTI-CONT-001
+Secret in environment variable — use Key Vault references with managed identity instead.
 
-- `environment_variable`
-- `env_var`
+**Rationale:** Plain environment variables expose secrets in Container App revision metadata and ARM deployment history.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Exempted by**:
+### Targets
 
-- `key vault`
-- `keyvault`
-- `managed identity`
-- `secret_ref`
-- `secretref`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'environment_variable'</li><li>'env_var'</li></ul>|<ul><li>'secretRef'</li><li>'# Use Key Vault references with managed identity'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `secret_ref`
-- `secretRef`
-- `# Use Key Vault references with managed identity`
-- `keyVaultUrl`
+## ANTI-CONT-002
+Container registry admin user enabled — disable admin and use managed identity with AcrPull role.
 
----
+**Rationale:** Admin credentials are shared secrets that cannot be scoped per-service; managed identity with AcrPull provides per-identity audit.  
+**Agents:** `terraform-agent, bicep-agent`
 
-### ANTI-CONT-002
+### Targets
 
-Container registry admin credentials detected — use managed identity with AcrPull role assignment.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>'admin_user_enabled = true'</li><li>'adminUserEnabled = true'</li></ul>|<ul><li>'admin_user_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul>|
 
-**Triggers on**:
+<hr />
 
-- `admin_user_enabled = true`
-- `acrpush`
+## ANTI-CONT-003
+Container App needs UserAssigned identity (or SystemAssigned,UserAssigned) for ACR image pull — SystemAssigned alone fails on first deploy.
 
-**Exempted by**:
+**Rationale:** SystemAssigned identity alone causes image pull failures on first provision because the identity doesn't exist when ACR pull is attempted.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `managed identity`
-- `acrpull`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.App/containerApps</li></ul>|<ul><li>'microsoft.app/containerapps'</li></ul>|<ul><li>'type = "SystemAssigned, UserAssigned"'</li><li>'identity.userAssignedIdentities'</li></ul>|
 
-- `admin_user_enabled = false`
-- `adminUserEnabled = false`
-- `"AcrPull"`
-- `# Use managed identity with AcrPull role assignment`
+<hr />
 
----
+## ANTI-CONT-004
+Container image uses :latest tag — use a specific version tag or SHA digest for reproducible deployments.
 
-### ANTI-CONT-003
+**Rationale:** The :latest tag is mutable and non-deterministic — different nodes may pull different images, causing inconsistent behavior.  
+**Agents:** `terraform-agent, bicep-agent`
 
-Container App uses SystemAssigned identity only, but ACR pull requires a User-Assigned Managed Identity (UAMI) attached in the identity block. Use type = "SystemAssigned, UserAssigned" and attach the UAMI in userAssignedIdentities. Otherwise, ACR image pull will fail.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>':latest'</li><li>'image:latest'</li></ul>|<ul><li>'image = "myregistry.azurecr.io/myapp:v1.2.3"'</li><li>'image = "myregistry.azurecr.io/myapp@sha256:abc123"'</li></ul>|
 
-- `type = "SystemAssigned"`
-
-**Exempted by**:
-
-- `userassignedidentities`
-- `systemassigned, userassigned`
-
-**Correct patterns**:
-
-- `type = "SystemAssigned, UserAssigned"`
-- `identity.userAssignedIdentities`
-
----
+<hr />

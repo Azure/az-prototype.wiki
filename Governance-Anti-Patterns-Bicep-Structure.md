@@ -1,164 +1,118 @@
 # Bicep Structure
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Bicep file structure, module conventions, and deployment script patterns
 
-**Applies to**: `bicep`
+**Domain:** `bicep_structure`
 
-**7 checks**
+<hr />
 
----
+### Checks (7)
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-BCS-001 | Bicep resources defined inline in main.bicep instead of in modules. Use module references (module <name> './modules/<service>.bicep') for all resources.<br /><br />Triggers on: `resource `<br />Exempted by: `module `, `modules/`, `existing` | _all agents_ |
-| ANTI-BCS-002 | listKeys() or listSas() detected — use managed identity with RBAC role assignments instead of extracting keys or SAS tokens.<br /><br />Triggers on: `listKeys(`, `listAccountSas(`, `listServiceSas(`<br />Exempted by: `Microsoft.ManagedIdentity/userAssignedIdentities`, `managedIdentity`, `identity: {` | _all agents_ |
-| ANTI-BCS-003 | Hardcoded resource name detected — use variables with a consistent naming pattern (e.g., var resourceName = '${prefix}-${type}-${suffix}').<br /><br />Triggers on: `name: '`<br />Exempted by: `name: '${'`, `name: resourceName`, `name: storageAccountName`, `var resourceName =`, `var storageAccountName =` | _all agents_ |
-| ANTI-BCS-004 | Parameter missing @description decorator — all parameters must have @description decorators for documentation and discoverability.<br /><br />Triggers on: `param `<br />Exempted by: `@description(`, `@Description(` | _all agents_ |
-| ANTI-BCS-005 | Modules referenced but no outputs declared — main.bicep must output all resource IDs, endpoints, and principal IDs from module outputs.<br /><br />Triggers on: `module `<br />Exempted by: `output ` | _all agents_ |
-| ANTI-BCS-006 | deploy.sh missing error handling — script must start with set -euo pipefail for safe execution.<br /><br />Triggers on: `az deployment group create`<br />Exempted by: `set -euo pipefail`, `set -e` | _all agents_ |
-| ANTI-BCS-007 | Outdated API version detected — use API versions from 2023 or later for current resource type definitions and feature support.<br /><br />Triggers on: `@2021-`, `@2020-`, `@2019-` | _all agents_ |
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-BCS-001](#ANTI-BCS-001) | Inline resource detected — use module references (module <name> './modules/<service>.bicep') for all resources. |
+| [ANTI-BCS-002](#ANTI-BCS-002) | listKeys()/listSas() detected — use managed identity with RBAC role assignments instead. |
+| [ANTI-BCS-003](#ANTI-BCS-003) | Hardcoded resource name detected — use variables or parameters for resource naming. |
+| [ANTI-BCS-004](#ANTI-BCS-004) | Bicep parameter missing @description decorator — add @description() to all parameters. |
+| [ANTI-BCS-005](#ANTI-BCS-005) | Bicep module missing output declarations — add outputs for resources consumed by downstream modules. |
+| [ANTI-BCS-006](#ANTI-BCS-006) | Deployment script missing error handling — add set -euo pipefail. |
+| [ANTI-BCS-007](#ANTI-BCS-007) | Outdated API version detected — use 2023 or 2024 API versions. |
 
-### ANTI-BCS-001
+<hr />
 
-Bicep resources defined inline in main.bicep instead of in modules. Use module references (module <name> './modules/<service>.bicep') for all resources.
+## ANTI-BCS-001
+Inline resource detected — use module references (module <name> './modules/<service>.bicep') for all resources.
 
-**Triggers on**:
+**Rationale:** Inline resources in main.bicep create monolithic templates that are hard to test, reuse, and review.  
+**Agents:** `bicep-agent`
 
-- `resource `
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'resource '</li></ul>|<ul><li>'module identity './modules/identity.bicep''</li><li>'module monitoring './modules/monitoring.bicep''</li></ul>|
 
-- `module `
-- `modules/`
-- `existing`
+<hr />
 
-**Correct patterns**:
+## ANTI-BCS-002
+listKeys()/listSas() detected — use managed identity with RBAC role assignments instead.
 
-- `module identity './modules/identity.bicep'`
-- `module monitoring './modules/monitoring.bicep'`
+**Rationale:** listKeys() exposes secrets in ARM deployment outputs and template history; managed identity with RBAC avoids secret exposure entirely.  
+**Agents:** `bicep-agent`
 
----
+### Targets
 
-### ANTI-BCS-002
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'listKeys('</li><li>'listAccountSas('</li><li>'listServiceSas('</li></ul>|<ul><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li><li>'identity: { type: 'UserAssigned' }'</li></ul>|
 
-listKeys() or listSas() detected — use managed identity with RBAC role assignments instead of extracting keys or SAS tokens.
+<hr />
 
-**Triggers on**:
+## ANTI-BCS-003
+Hardcoded resource name detected — use variables or parameters for resource naming.
 
-- `listKeys(`
-- `listAccountSas(`
-- `listServiceSas(`
+**Rationale:** Hardcoded resource names prevent reuse across environments and violate naming convention standards.  
+**Agents:** `bicep-agent`
 
-**Exempted by**:
+### Targets
 
-- `Microsoft.ManagedIdentity/userAssignedIdentities`
-- `managedIdentity`
-- `identity: {`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'name: ''</li></ul>|<ul><li>'var storageAccountName = '${prefix}-st-${suffix}''</li><li>'name: storageAccountName'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `Microsoft.ManagedIdentity/userAssignedIdentities`
-- `identity: { type: 'UserAssigned' }`
+## ANTI-BCS-004
+Bicep parameter missing @description decorator — add @description() to all parameters.
 
----
+**Rationale:** Missing parameter descriptions make templates harder to use and prevent proper validation during deployment review.  
+**Agents:** `bicep-agent`
 
-### ANTI-BCS-003
+### Targets
 
-Hardcoded resource name detected — use variables with a consistent naming pattern (e.g., var resourceName = '${prefix}-${type}-${suffix}').
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'param '</li></ul>|<ul><li>'@description('The Azure region for all resources')'</li><li>'param location string'</li></ul>|
 
-**Triggers on**:
+<hr />
 
-- `name: '`
+## ANTI-BCS-005
+Bicep module missing output declarations — add outputs for resources consumed by downstream modules.
 
-**Exempted by**:
+**Rationale:** Missing outputs prevent downstream modules from referencing this module's resources, breaking the deployment chain.  
+**Agents:** `bicep-agent`
 
-- `name: '${'`
-- `name: resourceName`
-- `name: storageAccountName`
-- `var resourceName =`
-- `var storageAccountName =`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'module '</li></ul>|<ul><li>'output storageAccountId string = storage.outputs.id'</li><li>'output identityPrincipalId string = identity.outputs.principalId'</li></ul>|
 
-- `var storageAccountName = '${prefix}-st-${suffix}'`
-- `name: storageAccountName`
+<hr />
 
----
+## ANTI-BCS-006
+Deployment script missing error handling — add set -euo pipefail.
 
-### ANTI-BCS-004
+**Rationale:** Deployment scripts without error handling silently continue after failures, leading to partial and inconsistent deployments.  
+**Agents:** `bicep-agent`
 
-Parameter missing @description decorator — all parameters must have @description decorators for documentation and discoverability.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'az deployment group create'</li></ul>|<ul><li>'set -euo pipefail'</li><li>'#!/bin/bash'</li></ul>|
 
-- `param `
+<hr />
 
-**Exempted by**:
+## ANTI-BCS-007
+Outdated API version detected — use 2023 or 2024 API versions.
 
-- `@description(`
-- `@Description(`
+**Rationale:** Old API versions miss security features, property changes, and may be deprecated by Azure.  
+**Agents:** `bicep-agent`
 
-**Correct patterns**:
+### Targets
 
-- `@description('The Azure region for all resources')`
-- `param location string`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'@2021-'</li><li>'@2020-'</li><li>'@2019-'</li></ul>|<ul><li>'@2023-'</li><li>'@2024-'</li></ul>|
 
----
-
-### ANTI-BCS-005
-
-Modules referenced but no outputs declared — main.bicep must output all resource IDs, endpoints, and principal IDs from module outputs.
-
-**Triggers on**:
-
-- `module `
-
-**Exempted by**:
-
-- `output `
-
-**Correct patterns**:
-
-- `output storageAccountId string = storage.outputs.id`
-- `output identityPrincipalId string = identity.outputs.principalId`
-
----
-
-### ANTI-BCS-006
-
-deploy.sh missing error handling — script must start with set -euo pipefail for safe execution.
-
-**Triggers on**:
-
-- `az deployment group create`
-
-**Exempted by**:
-
-- `set -euo pipefail`
-- `set -e`
-
-**Correct patterns**:
-
-- `set -euo pipefail`
-- `#!/bin/bash`
-
----
-
-### ANTI-BCS-007
-
-Outdated API version detected — use API versions from 2023 or later for current resource type definitions and feature support.
-
-**Triggers on**:
-
-- `@2021-`
-- `@2020-`
-- `@2019-`
-
-**Correct patterns**:
-
-- `@2023-`
-- `@2024-`
-
----
+<hr />

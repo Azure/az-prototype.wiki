@@ -1,85 +1,58 @@
 # Cost
+Oversized SKUs, missing autoscale, and cost-inefficient configurations for POC
 
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
+**Domain:** `cost`
 
-Oversized SKUs, missing autoscale, and cost-inefficient configurations
+<hr />
 
-**3 checks**
+### Checks (3)
 
----
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-COST-001](#ANTI-COST-001) | Premium/Enterprise SKU detected — use Basic or Standard tier for POC unless explicitly required. |
+| [ANTI-COST-002](#ANTI-COST-002) | min_replicas > 0 detected — use min_replicas = 0 for scale-to-zero in POC. |
+| [ANTI-COST-003](#ANTI-COST-003) | Reserved capacity/instance detected — use pay-as-you-go pricing for POC workloads. |
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-COST-001 | Premium SKU detected — consider Standard or Basic tier for POC workloads to reduce cost.<br /><br />Triggers on: `sku_name = "p1v3"`, `sku_name = "p2v3"`, `sku_name = "p3v3"`, `sku_name = "premium"`<br />Exempted by: `sku_name = var.`, `premium is required for` | _all agents_ |
-| ANTI-COST-002 | Minimum instances set to 1 — consider 0 for dev/test to avoid idle costs.<br /><br />Triggers on: `min_replicas = 1`, `minimum_instance_count = 1`<br />Exempted by: `min_replicas = var.`, `# always-on required` | _all agents_ |
-| ANTI-COST-003 | Reserved capacity in POC — reserved instances lock in commitment; use pay-as-you-go for prototypes.<br /><br />Triggers on: `reserved_capacity`, `reserved_instance`<br />Exempted by: `# reserved capacity justified`, `reserved_capacity = var.` | _all agents_ |
+<hr />
 
-### ANTI-COST-001
+## ANTI-COST-001
+Premium/Enterprise SKU detected — use Basic or Standard tier for POC unless explicitly required.
 
-Premium SKU detected — consider Standard or Basic tier for POC workloads to reduce cost.
+**Rationale:** Premium and Enterprise SKUs are 10-50x more expensive than Basic/Standard tiers and rarely needed for POC validation.  
+**Agents:** `terraform-agent, bicep-agent, cloud-architect`
 
-**Triggers on**:
+### Targets
 
-- `sku_name = "p1v3"`
-- `sku_name = "p2v3"`
-- `sku_name = "p3v3"`
-- `sku_name = "premium"`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Web/sites</li><li>Microsoft.Web/serverfarms</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li></ul>|<ul><li>'sku_name = "p1v3"'</li><li>'sku_name = "p2v3"'</li><li>'sku_name = "p3v3"'</li><li>'sku_name = "premium"'</li></ul>|<ul><li>'sku_name = "B1"'</li><li>'sku_name = "S1"'</li><li>'sku_name = "Y1"'</li><li>'name = "Basic"'</li><li>'name = "Standard"'</li></ul>|
 
-**Exempted by**:
+<hr />
 
-- `sku_name = var.`
-- `premium is required for`
+## ANTI-COST-002
+min_replicas > 0 detected — use min_replicas = 0 for scale-to-zero in POC.
 
-**Correct patterns**:
+**Rationale:** Minimum replica count of 1+ means the app runs continuously even with no traffic, consuming resources unnecessarily.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `sku_name = "B1"`
-- `sku_name = "S1"`
-- `name = "Basic"`
-- `name = "Standard"`
-- `tier = "Basic"`
-- `tier = "Standard"`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.App/containerApps</li></ul>|<ul><li>'min_replicas = 1'</li><li>'minimum_instance_count = 1'</li></ul>|<ul><li>'min_replicas = 0'</li><li>'minReplicas = 0'</li></ul>|
 
-### ANTI-COST-002
+<hr />
 
-Minimum instances set to 1 — consider 0 for dev/test to avoid idle costs.
+## ANTI-COST-003
+Reserved capacity/instance detected — use pay-as-you-go pricing for POC workloads.
 
-**Triggers on**:
+**Rationale:** Reserved capacity requires 1-3 year commitments — POC workloads should use pay-as-you-go pricing.  
+**Agents:** `terraform-agent, bicep-agent, cloud-architect`
 
-- `min_replicas = 1`
-- `minimum_instance_count = 1`
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'reserved_capacity'</li><li>'reserved_instance'</li></ul>|<ul><li>'# Use pay-as-you-go pricing for POC workloads'</li></ul>|
 
-- `min_replicas = var.`
-- `# always-on required`
-
-**Correct patterns**:
-
-- `min_replicas = 0`
-- `minimum_instance_count = 0`
-- `minReplicas = 0`
-
----
-
-### ANTI-COST-003
-
-Reserved capacity in POC — reserved instances lock in commitment; use pay-as-you-go for prototypes.
-
-**Triggers on**:
-
-- `reserved_capacity`
-- `reserved_instance`
-
-**Exempted by**:
-
-- `# reserved capacity justified`
-- `reserved_capacity = var.`
-
-**Correct patterns**:
-
-- `# Use pay-as-you-go pricing for POC workloads`
-- `capacityReservationLevel = 0`
-
----
+<hr />

@@ -1,163 +1,118 @@
 # Security
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Credentials, secrets, and insecure configuration detection
 
-**6 checks**
+**Domain:** `security`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-SEC-001 | Possible credential/secret in output — use managed identity instead of connection strings or keys.<br /><br />Triggers on: `connection_string`, `connectionstring`, `access_key`, `accesskey`, `account_key`<br />Exempted by: `applicationinsights_connection_string`, `appinsights_connection_string`, `application_insights_connection_string`, `appinsights_connectionstring`, `.properties.connectionstring` | _all agents_ |
-| ANTI-SEC-002 | Admin credentials detected — use managed identity or RBAC-based authentication instead.<br /><br />Triggers on: `admin_enabled = true`, `admin_username`, `admin_password` | _all agents_ |
-| ANTI-SEC-003 | Possible hard-coded value detected — externalize secrets to Key Vault or use managed identity.<br /><br />Triggers on: `hardcoded`, `hard-coded`, `hard coded`<br />Exempted by: `do not hardcode`, `avoid hardcod`, `never hardcode`, `don't hardcode`, `possible hard-coded value detected` | _all agents_ |
-| ANTI-SEC-004 | Encryption at rest appears disabled — leave default encryption enabled on all data services.<br /><br />Triggers on: `disable_tde`, `transparent_data_encryption = false`, `encryption_at_rest = false` | _all agents_ |
-| ANTI-SEC-005 | Sensitive value exposed as Terraform output — remove this output entirely. Use managed identity instead of keys.<br /><br />Triggers on: `output "cosmos_account_primary_key"`, `output "cosmos_primary_key"`, `output "cosmos_connection_strings"`, `output "primary_key"`, `output "primary_connection_string"`<br />Exempted by: `deprecated`, `do not use` | _all agents_ |
-| ANTI-SEC-006 | Output marked as 'do not use' should be removed entirely, not left with a warning. Omit sensitive outputs.<br /><br />Triggers on: `DO NOT USE - use managed identity`, `DEPRECATED: Use managed identity`, `WARNING: Do not use` | _all agents_ |
+### Checks (7)
 
-### ANTI-SEC-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-SEC-001](#ANTI-SEC-001) | Possible credential/secret in output — use managed identity instead of connection strings or keys. |
+| [ANTI-SEC-002](#ANTI-SEC-002) | Admin credentials detected — disable admin user and use managed identity with AcrPull role assignment. |
+| [ANTI-SEC-003](#ANTI-SEC-003) | Possible hardcoded value detected — externalize to Key Vault or use variables. |
+| [ANTI-SEC-004](#ANTI-SEC-004) | Encryption at rest is disabled — enable TDE for SQL, SSE for Storage. |
+| [ANTI-SEC-005](#ANTI-SEC-005) | Sensitive value in Terraform output — remove the output or add sensitive = true. |
+| [ANTI-SEC-006](#ANTI-SEC-006) | Deprecated sensitive output detected — remove the output entirely instead of adding a warning comment. |
+| [ANTI-SEC-007](#ANTI-SEC-007) | Overprivileged role assignment detected — use the most specific built-in role at the narrowest scope. |
 
+<hr />
+
+## ANTI-SEC-001
 Possible credential/secret in output — use managed identity instead of connection strings or keys.
 
-**Triggers on**:
+**Rationale:** Connection strings and access keys are shared secrets that cannot be scoped to specific identities, automatically rotated, or audited through Entra ID.  
+**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
 
-- `connection_string`
-- `connectionstring`
-- `access_key`
-- `accesskey`
-- `account_key`
-- `accountkey`
-- `shared_access_key`
-- `client_secret`
-- `password =`
-- `password="`
-- `password='`
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'connection_string'</li><li>'connectionstring'</li><li>'access_key'</li><li>'accesskey'</li><li>'account_key'</li><li>'accountkey'</li><li>'shared_access_key'</li><li>'client_secret'</li><li>'password ='</li><li>'password="'</li><li>'password=''</li></ul>|<ul><li>'# Use managed identity via DefaultAzureCredential'</li><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li></ul>|
 
-- `applicationinsights_connection_string`
-- `appinsights_connection_string`
-- `application_insights_connection_string`
-- `appinsights_connectionstring`
-- `.properties.connectionstring`
-- `instrumentationkey`
+<hr />
 
-**Correct patterns**:
+## ANTI-SEC-002
+Admin credentials detected — disable admin user and use managed identity with AcrPull role assignment.
 
-- `# Use managed identity via DefaultAzureCredential`
-- `azurerm_user_assigned_identity`
-- `Microsoft.ManagedIdentity/userAssignedIdentities`
+**Rationale:** Admin credentials are shared secrets that cannot be scoped per-service and bypass RBAC audit trails.  
+**Agents:** `terraform-agent, bicep-agent`
 
----
+### Targets
 
-### ANTI-SEC-002
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>'admin_enabled = true'</li><li>'admin_username'</li><li>'admin_password'</li><li>'adminUserEnabled = true'</li></ul>|<ul><li>'admin_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul>|
 
-Admin credentials detected — use managed identity or RBAC-based authentication instead.
+<hr />
 
-**Triggers on**:
+## ANTI-SEC-003
+Possible hardcoded value detected — externalize to Key Vault or use variables.
 
-- `admin_enabled = true`
-- `admin_username`
-- `admin_password`
+**Rationale:** Hardcoded values in code cannot be rotated and are permanently exposed in source control history.  
+**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
 
-**Correct patterns**:
+### Targets
 
-- `admin_enabled = false`
-- `adminUserEnabled = false`
-- `# Use managed identity with RBAC role assignment`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'hardcoded'</li><li>'hard-coded'</li><li>'hard coded'</li></ul>|<ul><li>'# Externalize secrets to Key Vault or use managed identity'</li></ul>|
 
----
+<hr />
 
-### ANTI-SEC-003
+## ANTI-SEC-004
+Encryption at rest is disabled — enable TDE for SQL, SSE for Storage.
 
-Possible hard-coded value detected — externalize secrets to Key Vault or use managed identity.
+**Rationale:** Disabled encryption exposes data if storage media is compromised or improperly decommissioned.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Triggers on**:
+### Targets
 
-- `hardcoded`
-- `hard-coded`
-- `hard coded`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Sql/servers</li><li>Microsoft.Sql/servers/databases</li><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'disable_tde'</li><li>'transparent_data_encryption = false'</li><li>'encryption_at_rest = false'</li></ul>|<ul><li>'transparent_data_encryption = true'</li><li>'transparentDataEncryption = "Enabled"'</li><li>'encryption_at_rest = true'</li></ul>|
 
-**Exempted by**:
+<hr />
 
-- `do not hardcode`
-- `avoid hardcod`
-- `never hardcode`
-- `don't hardcode`
-- `possible hard-coded value detected`
-- `rather than hardcoded`
-- `instead of hardcod`
+## ANTI-SEC-005
+Sensitive value in Terraform output — remove the output or add sensitive = true.
 
-**Correct patterns**:
+**Rationale:** Terraform outputs are stored in plaintext state files — sensitive values are visible to anyone with state access.  
+**Agents:** `terraform-agent`
 
-- `# Externalize secrets to Key Vault or use managed identity`
-- `azurerm_key_vault_secret`
-- `Microsoft.KeyVault/vaults/secrets`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'output "cosmos_account_primary_key"'</li><li>'output "cosmos_primary_key"'</li><li>'output "cosmos_connection_strings"'</li><li>'output "primary_key"'</li><li>'output "primary_connection_string"'</li><li>'output "secondary_key"'</li><li>'output "storage_account_key"'</li><li>'output "storage_primary_key"'</li><li>'output "sql_admin_password"'</li></ul>|<ul><li>'# Remove sensitive outputs — use managed identity for service-to-service auth'</li><li>'output "resource_id"'</li><li>'output "principal_id"'</li></ul>|
 
-### ANTI-SEC-004
+<hr />
 
-Encryption at rest appears disabled — leave default encryption enabled on all data services.
+## ANTI-SEC-006
+Deprecated sensitive output detected — remove the output entirely instead of adding a warning comment.
 
-**Triggers on**:
+**Rationale:** Outputs marked with "DO NOT USE" or "DEPRECATED" should be removed entirely, not left with warnings.  
+**Agents:** `terraform-agent`
 
-- `disable_tde`
-- `transparent_data_encryption = false`
-- `encryption_at_rest = false`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'DO NOT USE - use managed identity'</li><li>'DEPRECATED: Use managed identity'</li><li>'WARNING: Do not use'</li></ul>|<ul><li>'# Remove this output entirely — do not emit sensitive values'</li></ul>|
 
-- `transparent_data_encryption = true`
-- `encryption_at_rest = true`
-- `transparentDataEncryption = "Enabled"`
+<hr />
 
----
+## ANTI-SEC-007
+Overprivileged role assignment detected — use the most specific built-in role at the narrowest scope.
 
-### ANTI-SEC-005
+**Rationale:** Owner and Contributor roles grant full control — service identities should use the most specific data-plane role at the narrowest scope.  
+**Agents:** `terraform-agent, bicep-agent`
 
-Sensitive value exposed as Terraform output — remove this output entirely. Use managed identity instead of keys.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Authorization/roleAssignments</li></ul>|<ul><li>'"Owner"'</li><li>'"Contributor"'</li></ul>|<ul><li>'"Storage Blob Data Contributor"'</li><li>'"Key Vault Secrets User"'</li><li>'# Use the most specific built-in role at the narrowest scope'</li></ul>|
 
-- `output "cosmos_account_primary_key"`
-- `output "cosmos_primary_key"`
-- `output "cosmos_connection_strings"`
-- `output "primary_key"`
-- `output "primary_connection_string"`
-- `output "secondary_key"`
-- `output "storage_account_key"`
-- `output "storage_primary_key"`
-- `output "sql_admin_password"`
-
-**Exempted by**:
-
-- `deprecated`
-- `do not use`
-
-**Correct patterns**:
-
-- `# Remove sensitive outputs — use managed identity for service-to-service auth`
-- `output "resource_id"`
-- `output "resource_name"`
-- `output "principal_id"`
-
----
-
-### ANTI-SEC-006
-
-Output marked as 'do not use' should be removed entirely, not left with a warning. Omit sensitive outputs.
-
-**Triggers on**:
-
-- `DO NOT USE - use managed identity`
-- `DEPRECATED: Use managed identity`
-- `WARNING: Do not use`
-
-**Correct patterns**:
-
-- `# Remove this output entirely — do not emit sensitive values`
-
----
+<hr />

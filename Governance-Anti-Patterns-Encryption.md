@@ -1,71 +1,58 @@
 # Encryption
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 TLS enforcement, encryption at rest, and transport security detection
 
-**3 checks**
+**Domain:** `encryption`
 
----
+<hr />
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-ENC-001 | Outdated TLS version detected — enforce minimum TLS 1.2 for all connections.<br /><br />Triggers on: `min_tls_version = "1.0"`, `min_tls_version = "1.1"`, `minimum_tls_version = "1.0"`, `minimum_tls_version = "1.1"`, `tls1_0` | _all agents_ |
-| ANTI-ENC-002 | HTTPS enforcement disabled — set https_only = true to redirect all HTTP to HTTPS.<br /><br />Triggers on: `https_only = false`, `https_required = false` | _all agents_ |
-| ANTI-ENC-003 | SSL enforcement disabled — enable SSL enforcement with TLS 1.2 minimum.<br /><br />Triggers on: `ssl_enforcement_enabled = false`, `ssl_minimal_tls_version_enforced = "tldisabled"` | _all agents_ |
+### Checks (3)
 
-### ANTI-ENC-001
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-ENC-001](#ANTI-ENC-001) | TLS version below 1.2 detected — set minimum TLS version to 1.2. |
+| [ANTI-ENC-002](#ANTI-ENC-002) | HTTPS not enforced — set https_only = true. |
+| [ANTI-ENC-003](#ANTI-ENC-003) | SSL enforcement disabled — enable SSL and set minimum TLS 1.2. |
 
-Outdated TLS version detected — enforce minimum TLS 1.2 for all connections.
+<hr />
 
-**Triggers on**:
+## ANTI-ENC-001
+TLS version below 1.2 detected — set minimum TLS version to 1.2.
 
-- `min_tls_version = "1.0"`
-- `min_tls_version = "1.1"`
-- `minimum_tls_version = "1.0"`
-- `minimum_tls_version = "1.1"`
-- `tls1_0`
-- `tls1_1`
+**Rationale:** TLS 1.0 and 1.1 have known vulnerabilities (BEAST, POODLE) and are deprecated by compliance frameworks.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Correct patterns**:
+### Targets
 
-- `min_tls_version = "1.2"`
-- `minimum_tls_version = "1.2"`
-- `minimalTlsVersion = "1.2"`
-- `minimumTlsVersion = "TLS1_2"`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.Cache/redis</li><li>Microsoft.Web/sites</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'min_tls_version = "1.0"'</li><li>'min_tls_version = "1.1"'</li><li>'minimum_tls_version = "1.0"'</li><li>'minimum_tls_version = "1.1"'</li><li>'tls1_0'</li><li>'tls1_1'</li></ul>|<ul><li>'min_tls_version = "1.2"'</li><li>'minimum_tls_version = "1.2"'</li><li>'minimalTlsVersion = "1.2"'</li><li>'minimumTlsVersion = "TLS1_2"'</li></ul>|
 
----
+<hr />
 
-### ANTI-ENC-002
+## ANTI-ENC-002
+HTTPS not enforced — set https_only = true.
 
-HTTPS enforcement disabled — set https_only = true to redirect all HTTP to HTTPS.
+**Rationale:** HTTP transmits data in plaintext, exposing credentials and data to network interception.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Triggers on**:
+### Targets
 
-- `https_only = false`
-- `https_required = false`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Web/sites</li></ul>|<ul><li>'https_only = false'</li><li>'https_required = false'</li></ul>|<ul><li>'https_only = true'</li><li>'httpsOnly = true'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `https_only = true`
-- `httpsOnly = true`
+## ANTI-ENC-003
+SSL enforcement disabled — enable SSL and set minimum TLS 1.2.
 
----
+**Rationale:** Disabled SSL allows unencrypted database connections, exposing query data and credentials in transit.  
+**Agents:** `terraform-agent, bicep-agent`
 
-### ANTI-ENC-003
+### Targets
 
-SSL enforcement disabled — enable SSL enforcement with TLS 1.2 minimum.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.DBforMySQL/flexibleServers</li><li>Microsoft.DBforPostgreSQL/flexibleServers</li></ul>|<ul><li>'ssl_enforcement_enabled = false'</li><li>'ssl_minimal_tls_version_enforced = "tldisabled"'</li></ul>|<ul><li>'ssl_enforcement_enabled = true'</li><li>'sslEnforcement = "Enabled"'</li><li>'ssl_minimal_tls_version_enforced = "TLS1_2"'</li><li>'minimalTlsVersion = "TLS1_2"'</li></ul>|
 
-**Triggers on**:
-
-- `ssl_enforcement_enabled = false`
-- `ssl_minimal_tls_version_enforced = "tldisabled"`
-
-**Correct patterns**:
-
-- `ssl_enforcement_enabled = true`
-- `sslEnforcement = "Enabled"`
-- `ssl_minimal_tls_version_enforced = "TLS1_2"`
-- `minimalTlsVersion = "TLS1_2"`
-
----
+<hr />

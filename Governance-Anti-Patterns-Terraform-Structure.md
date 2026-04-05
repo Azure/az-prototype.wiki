@@ -1,167 +1,148 @@
 # Terraform Structure
-
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
-
 Provider hygiene, version consistency, tag placement, and azapi conventions
 
-**Applies to**: `terraform`
+**Domain:** `terraform_structure`
 
-**7 checks**
+<hr />
 
----
+### Checks (9)
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-TFS-001 | azurerm provider declared — use hashicorp/azapi for all Azure resources. The only allowed provider is hashicorp/azapi.<br /><br />Triggers on: `source  = "hashicorp/azurerm"`, `source = "hashicorp/azurerm"`, `provider "azurerm"`<br />Exempted by: `# do not use azurerm`, `# never use azurerm`, `never declare the azurerm` | _all agents_ |
-| ANTI-TFS-002 | azurerm resource detected — use azapi_resource with the corresponding ARM resource type instead (e.g., Microsoft.Authorization/roleAssignments@2022-04-01).<br /><br />Triggers on: `azurerm_role_assignment`, `azurerm_monitor_metric_alert`, `azurerm_storage_management_policy`, `azurerm_key_vault_secret`, `azurerm_monitor_diagnostic_setting`<br />Exempted by: `# do not use azurerm`, `never use azurerm` | _all agents_ |
-| ANTI-TFS-003 | random provider detected — use Terraform built-in functions (e.g., substr(md5("seed"), 0, 8)) instead of the random provider.<br /><br />Triggers on: `source  = "hashicorp/random"`, `source = "hashicorp/random"`, `provider "random"`, `random_string`, `random_id`<br />Exempted by: `# do not use random` | _all agents_ |
-| ANTI-TFS-004 | azapi v1.x version detected — use ~> 2.8.0 or later. v1.x has different tag placement and output access semantics that are incompatible with v2.x patterns.<br /><br />Triggers on: `~> 1.15`, `~> 1.14`, `~> 1.13`, `~> 1.12`, `~> 1.11` | _all agents_ |
-| ANTI-TFS-005 | Non-deterministic uuid() detected — use uuidv5() with deterministic seeds (resource ID + principal ID + role ID) to ensure idempotent plans.<br /><br />Triggers on: `uuid()`<br />Exempted by: `uuidv5`, `# never use uuid`, `do not use uuid` | _all agents_ |
-| ANTI-TFS-006 | jsondecode() on azapi_resource output detected — in azapi v2.x, output is already a parsed object. Access directly via .output.properties.PropertyName.<br /><br />Triggers on: `jsondecode(azapi_resource.`, `jsondecode( azapi_resource.`<br />Exempted by: `# jsondecode is for v1.x` | _all agents_ |
-| ANTI-TFS-007 | .output.properties referenced but no response_export_values declaration found in this file. Add response_export_values = ["*"] to the azapi_resource whose output properties are being referenced.<br /><br />Triggers on: `.output.properties.`<br />Exempted by: `response_export_values` | _all agents_ |
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-TFS-001](#ANTI-TFS-001) | azurerm provider detected — use hashicorp/azapi provider with azapi_resource for all resources. |
+| [ANTI-TFS-002](#ANTI-TFS-002) | azurerm resource detected — use azapi_resource with the ARM resource type instead. |
+| [ANTI-TFS-003](#ANTI-TFS-003) | Random provider detected — use deterministic alternatives like substr(md5(...)). |
+| [ANTI-TFS-004](#ANTI-TFS-004) | Outdated azapi provider version detected — use ~> 2.x. |
+| [ANTI-TFS-005](#ANTI-TFS-005) | uuid() detected — use uuidv5() with a deterministic seed for reproducible GUIDs. |
+| [ANTI-TFS-006](#ANTI-TFS-006) | jsondecode() on azapi resource output — use .output.properties.* directly (azapi v2 syntax). |
+| [ANTI-TFS-007](#ANTI-TFS-007) | Accessing .output.properties.* without response_export_values — add response_export_values = ["*"] to the resource. |
+| [ANTI-TFS-008](#ANTI-TFS-008) | data.azurerm_client_config detected — use var.subscription_id and var.tenant_id instead. |
+| [ANTI-TFS-009](#ANTI-TFS-009) | data.azurerm_subscription detected — use var.subscription_id instead. |
 
-### ANTI-TFS-001
+<hr />
 
-azurerm provider declared — use hashicorp/azapi for all Azure resources. The only allowed provider is hashicorp/azapi.
+## ANTI-TFS-001
+azurerm provider detected — use hashicorp/azapi provider with azapi_resource for all resources.
 
-**Triggers on**:
+**Rationale:** The azurerm provider is not used in this project. All resources use azapi_resource with ARM resource types.  
+**Agents:** `terraform-agent`
 
-- `source  = "hashicorp/azurerm"`
-- `source = "hashicorp/azurerm"`
-- `provider "azurerm"`
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'source  = "hashicorp/azurerm"'</li><li>'source = "hashicorp/azurerm"'</li><li>'provider "azurerm"'</li></ul>|<ul><li>'source = "hashicorp/azapi"'</li></ul>|
 
-- `# do not use azurerm`
-- `# never use azurerm`
-- `never declare the azurerm`
+<hr />
 
-**Correct patterns**:
+## ANTI-TFS-002
+azurerm resource detected — use azapi_resource with the ARM resource type instead.
 
-- `source = "hashicorp/azapi"`
+**Rationale:** azurerm_* resources require the azurerm provider which is not used; use azapi_resource with ARM resource types instead.  
+**Agents:** `terraform-agent`
 
----
+### Targets
 
-### ANTI-TFS-002
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'azurerm_role_assignment'</li><li>'azurerm_monitor_metric_alert'</li><li>'azurerm_storage_management_policy'</li><li>'azurerm_key_vault_secret'</li><li>'azurerm_monitor_diagnostic_setting'</li></ul>|<ul><li>'Microsoft.Authorization/roleAssignments@'</li><li>'Microsoft.Insights/diagnosticSettings@'</li></ul>|
 
-azurerm resource detected — use azapi_resource with the corresponding ARM resource type instead (e.g., Microsoft.Authorization/roleAssignments@2022-04-01).
+<hr />
 
-**Triggers on**:
+## ANTI-TFS-003
+Random provider detected — use deterministic alternatives like substr(md5(...)).
 
-- `azurerm_role_assignment`
-- `azurerm_monitor_metric_alert`
-- `azurerm_storage_management_policy`
-- `azurerm_key_vault_secret`
-- `azurerm_monitor_diagnostic_setting`
+**Rationale:** The random provider generates different values on each apply, breaking plan reproducibility and causing unnecessary resource recreation.  
+**Agents:** `terraform-agent`
 
-**Exempted by**:
+### Targets
 
-- `# do not use azurerm`
-- `never use azurerm`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'source  = "hashicorp/random"'</li><li>'source = "hashicorp/random"'</li><li>'provider "random"'</li><li>'random_string'</li><li>'random_id'</li><li>'random_pet'</li></ul>|<ul><li>'substr(md5("deterministic-seed"), 0, 8)'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `Microsoft.Authorization/roleAssignments@`
-- `Microsoft.Insights/diagnosticSettings@`
+## ANTI-TFS-004
+Outdated azapi provider version detected — use ~> 2.x.
 
----
+**Rationale:** azapi 1.x uses different output access patterns (jsondecode) and lacks v2 features like direct property access.  
+**Agents:** `terraform-agent`
 
-### ANTI-TFS-003
+### Targets
 
-random provider detected — use Terraform built-in functions (e.g., substr(md5("seed"), 0, 8)) instead of the random provider.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'~> 1.15'</li><li>'~> 1.14'</li><li>'~> 1.13'</li><li>'~> 1.12'</li><li>'~> 1.11'</li><li>'~> 1.10'</li></ul>|<ul><li>'~> 2.8'</li><li>'~> 2.'</li></ul>|
 
-**Triggers on**:
+<hr />
 
-- `source  = "hashicorp/random"`
-- `source = "hashicorp/random"`
-- `provider "random"`
-- `random_string`
-- `random_id`
-- `random_pet`
+## ANTI-TFS-005
+uuid() detected — use uuidv5() with a deterministic seed for reproducible GUIDs.
 
-**Exempted by**:
+**Rationale:** uuid() generates a new value every time Terraform evaluates it, causing unnecessary resource recreation on every apply.  
+**Agents:** `terraform-agent`
 
-- `# do not use random`
+### Targets
 
-**Correct patterns**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'uuid()'</li></ul>|<ul><li>'uuidv5("6ba7b811-9dad-11d1-80b4-00c04fd430c8", "deterministic-seed")'</li></ul>|
 
-- `substr(md5("`
+<hr />
 
----
+## ANTI-TFS-006
+jsondecode() on azapi resource output — use .output.properties.* directly (azapi v2 syntax).
 
-### ANTI-TFS-004
+**Rationale:** azapi v2 provides direct property access via .output.properties.* — jsondecode is a v1 workaround that is unnecessary and error-prone.  
+**Agents:** `terraform-agent`
 
-azapi v1.x version detected — use ~> 2.8.0 or later. v1.x has different tag placement and output access semantics that are incompatible with v2.x patterns.
+### Targets
 
-**Triggers on**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'jsondecode(azapi_resource.'</li><li>'jsondecode( azapi_resource.'</li></ul>|<ul><li>'.output.properties.'</li></ul>|
 
-- `~> 1.15`
-- `~> 1.14`
-- `~> 1.13`
-- `~> 1.12`
-- `~> 1.11`
-- `~> 1.10`
+<hr />
 
-**Correct patterns**:
+## ANTI-TFS-007
+Accessing .output.properties.* without response_export_values — add response_export_values = ["*"] to the resource.
 
-- `~> 2.8`
-- `~> 2.`
+**Rationale:** azapi_resource requires response_export_values to be set for any .output.properties.* access — without it, the value is null.  
+**Agents:** `terraform-agent`
 
----
+### Targets
 
-### ANTI-TFS-005
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'.output.properties.'</li></ul>|<ul><li>'response_export_values = ["*"]'</li></ul>|
 
-Non-deterministic uuid() detected — use uuidv5() with deterministic seeds (resource ID + principal ID + role ID) to ensure idempotent plans.
+<hr />
 
-**Triggers on**:
+## ANTI-TFS-008
+data.azurerm_client_config detected — use var.subscription_id and var.tenant_id instead.
 
-- `uuid()`
+**Rationale:** data.azurerm_client_config requires azurerm provider — use var.subscription_id and var.tenant_id instead.  
+**Agents:** `terraform-agent`
 
-**Exempted by**:
+### Targets
 
-- `uuidv5`
-- `# never use uuid`
-- `do not use uuid`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'data.azurerm_client_config'</li><li>'data "azurerm_client_config"'</li></ul>|<ul><li>'var.subscription_id'</li><li>'var.tenant_id'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `uuidv5("6ba7b811-9dad-11d1-80b4-00c04fd430c8"`
+## ANTI-TFS-009
+data.azurerm_subscription detected — use var.subscription_id instead.
 
----
+**Rationale:** data.azurerm_subscription requires azurerm provider — use var.subscription_id for subscription-level references.  
+**Agents:** `terraform-agent`
 
-### ANTI-TFS-006
+### Targets
 
-jsondecode() on azapi_resource output detected — in azapi v2.x, output is already a parsed object. Access directly via .output.properties.PropertyName.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| *All*|<ul><li>'data.azurerm_subscription'</li><li>'data "azurerm_subscription"'</li></ul>|<ul><li>'var.subscription_id'</li></ul>|
 
-**Triggers on**:
-
-- `jsondecode(azapi_resource.`
-- `jsondecode( azapi_resource.`
-
-**Exempted by**:
-
-- `# jsondecode is for v1.x`
-
-**Correct patterns**:
-
-- `.output.properties.`
-
----
-
-### ANTI-TFS-007
-
-.output.properties referenced but no response_export_values declaration found in this file. Add response_export_values = ["*"] to the azapi_resource whose output properties are being referenced.
-
-**Triggers on**:
-
-- `.output.properties.`
-
-**Exempted by**:
-
-- `response_export_values`
-
-**Correct patterns**:
-
-- `response_export_values = ["*"]`
-
----
+<hr />

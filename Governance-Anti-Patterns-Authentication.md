@@ -1,119 +1,73 @@
 # Authentication
+Authentication method detection — ensures managed identity and Entra ID are used
 
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
+**Domain:** `authentication`
 
-Authentication method and RBAC assignment detection
+<hr />
 
-**4 checks**
+### Checks (4)
 
----
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-AUTH-001](#ANTI-AUTH-001) | SQL authentication with username/password detected — use Microsoft Entra (Azure AD) authentication with managed identity. |
+| [ANTI-AUTH-002](#ANTI-AUTH-002) | Key Vault using access policies — switch to RBAC authorization model (enableRbacAuthorization = true). |
+| [ANTI-AUTH-003](#ANTI-AUTH-003) | SAS token detected — use managed identity with appropriate RBAC role instead. |
+| [ANTI-AUTH-004](#ANTI-AUTH-004) | Cosmos DB local authentication detected — disable local auth and use Entra RBAC with sqlRoleAssignments. |
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-AUTH-001 | SQL authentication with username/password detected — use Microsoft Entra (Azure AD) authentication with managed identity.<br /><br />Triggers on: `sql authentication`, `username/password`, `sql_login`, `administrator_login_password`<br />Exempted by: `do not use sql authentication`, `avoid sql authentication`, `entra authentication` | _all agents_ |
-| ANTI-AUTH-002 | Key Vault access policies detected — use enable_rbac_authorization = true with role assignments instead.<br /><br />Triggers on: `access_policy {`, `access_policy =`, `access policies`<br />Exempted by: `do not use access policies`, `avoid access policies`, `rbac_authorization` | _all agents_ |
-| ANTI-AUTH-003 | Broad role assignment detected (Owner/Contributor at subscription/RG scope) -- use the most specific built-in role at the narrowest scope.<br /><br />Triggers on: `"owner"`, `"contributor"`<br />Exempted by: `storage blob data`, `key vault secrets`, `key vault crypto`, `cosmos db account`, `cosmos db data` | _all agents_ |
-| ANTI-AUTH-004 | Key Vault stage has Secrets User RBAC but is missing Crypto User role (GUID: 12338af0-0e69-4776-bea7-57ae8d297424). Both roles are required per policy AZ-KV-002.<br /><br />Triggers on: `key vault secrets user`<br />Exempted by: `key vault crypto user` | _all agents_ |
+<hr />
 
-### ANTI-AUTH-001
-
+## ANTI-AUTH-001
 SQL authentication with username/password detected — use Microsoft Entra (Azure AD) authentication with managed identity.
 
-**Triggers on**:
+**Rationale:** SQL authentication with passwords is vulnerable to brute force attacks and cannot be audited through Entra ID conditional access.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `sql authentication`
-- `username/password`
-- `sql_login`
-- `administrator_login_password`
+### Targets
 
-**Exempted by**:
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Sql/servers</li></ul>|<ul><li>'sql authentication'</li><li>'username/password'</li><li>'sql_login'</li><li>'administrator_login_password'</li></ul>|<ul><li>'azureADOnlyAuthentication = true'</li><li>'# Use Microsoft Entra authentication with managed identity'</li></ul>|
 
-- `do not use sql authentication`
-- `avoid sql authentication`
-- `entra authentication`
+<hr />
 
-**Correct patterns**:
+## ANTI-AUTH-002
+Key Vault using access policies — switch to RBAC authorization model (enableRbacAuthorization = true).
 
-- `azureADOnlyAuthentication = true`
-- `azuread_authentication_only = true`
-- `# Use Microsoft Entra authentication with managed identity`
+**Rationale:** Access policies provide coarse-grained control and cannot leverage Entra ID conditional access, PIM, or per-identity audit trails.  
+**Agents:** `terraform-agent, bicep-agent`
 
----
+### Targets
 
-### ANTI-AUTH-002
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.KeyVault/vaults</li></ul>|<ul><li>'access_policy {'</li><li>'access_policy ='</li><li>'access policies'</li></ul>|<ul><li>'enableRbacAuthorization = true'</li><li>'# Use RBAC authorization model, not access policies'</li></ul>|
 
-Key Vault access policies detected — use enable_rbac_authorization = true with role assignments instead.
+<hr />
 
-**Triggers on**:
+## ANTI-AUTH-003
+SAS token detected — use managed identity with appropriate RBAC role instead.
 
-- `access_policy {`
-- `access_policy =`
-- `access policies`
+**Rationale:** SAS tokens are time-limited shared secrets that cannot be revoked individually and bypass RBAC audit trails.  
+**Agents:** `terraform-agent, bicep-agent, csharp-developer, python-developer`
 
-**Exempted by**:
+### Targets
 
-- `do not use access policies`
-- `avoid access policies`
-- `rbac_authorization`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li></ul>|<ul><li>'shared_access_policy'</li><li>'sas_token'</li><li>'sas_policy'</li><li>'generate_sas'</li><li>'listAccountSas'</li><li>'listServiceSas'</li><li>'SharedAccessSignature'</li></ul>|<ul><li>'# Use managed identity with RBAC role assignment'</li><li>'DefaultAzureCredential()'</li></ul>|
 
-**Correct patterns**:
+<hr />
 
-- `enable_rbac_authorization = true`
-- `enableRbacAuthorization = true`
-- `azurerm_role_assignment`
+## ANTI-AUTH-004
+Cosmos DB local authentication detected — disable local auth and use Entra RBAC with sqlRoleAssignments.
 
----
+**Rationale:** Cosmos DB key authentication uses shared master keys that grant full access — Entra RBAC provides per-identity scoping and audit.  
+**Agents:** `terraform-agent, bicep-agent`
 
-### ANTI-AUTH-003
+### Targets
 
-Broad role assignment detected (Owner/Contributor at subscription/RG scope) -- use the most specific built-in role at the narrowest scope.
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'primary_key'</li><li>'primary_readonly_key'</li><li>'listKeys('</li><li>'AccountKey='</li></ul>|<ul><li>'disableLocalAuth = true'</li><li>'# Use Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments for data-plane RBAC'</li></ul>|
 
-**Triggers on**:
-
-- `"owner"`
-- `"contributor"`
-
-**Exempted by**:
-
-- `storage blob data`
-- `key vault secrets`
-- `key vault crypto`
-- `cosmos db account`
-- `cosmos db data`
-- `signalr service owner`
-- `service bus data`
-- `redis cache contributor`
-- `acrpull`
-- `acrpush`
-- `monitoring reader`
-- `log analytics reader`
-
-**Correct patterns**:
-
-- `"Reader"`
-- `"Storage Blob Data Contributor"`
-- `"Key Vault Secrets User"`
-- `"Cosmos DB Account Reader Role"`
-- `# Use the most specific built-in role at the narrowest scope`
-
----
-
-### ANTI-AUTH-004
-
-Key Vault stage has Secrets User RBAC but is missing Crypto User role (GUID: 12338af0-0e69-4776-bea7-57ae8d297424). Both roles are required per policy AZ-KV-002.
-
-**Triggers on**:
-
-- `key vault secrets user`
-
-**Exempted by**:
-
-- `key vault crypto user`
-
-**Correct patterns**:
-
-- `Key Vault Secrets User`
-- `Key Vault Crypto User`
-- `# Both Secrets User AND Crypto User roles are required`
-
----
+<hr />

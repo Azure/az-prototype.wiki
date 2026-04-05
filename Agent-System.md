@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `az prototype` extension uses a multi-agent system with 13 built-in agents that collaborate to design, build, and deploy Azure prototypes. Each agent has a defined role, a set of capabilities, keyword-based task matching, and a coordination contract that declares its inputs, outputs, and delegation targets.
+The `az prototype` extension uses a multi-agent system with 20 built-in agents that collaborate to design, build, and deploy Azure prototypes. Each agent has a defined role, a set of capabilities, keyword-based task matching, and a coordination contract that declares its inputs, outputs, and delegation targets.
 
 Agents are managed through a central registry that supports three layers: **custom**, **override**, and **builtin**. Users can extend the system with custom agents, override built-in behavior, or use the defaults out of the box.
 
@@ -10,14 +10,38 @@ All substantive work is delegated to agents. Stages (init, design, build, deploy
 
 ## Built-in Agents
 
+### Architects (5)
+
 | Agent | Role | Capabilities | Keywords (subset) | Web Search |
 |-------|------|-------------|-------------------|------------|
 | `cloud-architect` | Azure architecture design and cross-service coordination | ARCHITECT, COORDINATE, ANALYZE | architect, design, service, infrastructure, networking, security, azure | Yes |
-| `biz-analyst` | Requirements discovery, gap analysis, assumptions surfacing | BIZ_ANALYSIS, ANALYZE | requirement, gap, assumption, business, stakeholder, scope, user story | No |
-| `project-manager` | Backlog generation, scope management, coordination | BACKLOG_GENERATION, COORDINATE | backlog, story, task, issue, work item, sprint, epics, github, devops | No |
+| `infrastructure-architect` | Infrastructure layer oversight -- directs terraform and bicep agents | INFRASTRUCTURE_ARCHITECT, COORDINATE, ANALYZE | infrastructure, networking, compute, container, vnet, subnet, nsg, firewall | Yes |
+| `data-architect` | Data layer ownership -- databases, storage, data access patterns | DATA_ARCHITECT, ANALYZE | database, sql, cosmos, storage, blob, redis, data, schema, query, partition | Yes |
+| `application-architect` | Application layer ownership -- delegates to language-specific developers | APPLICATION_ARCHITECT, COORDINATE, ANALYZE | application, app, code, api, frontend, backend, business logic, presentation | Yes |
+| `security-architect` | Cross-cutting security -- RBAC, identity, encryption, inter-layer access | SECURITY_ARCHITECT, SECURITY_REVIEW, ANALYZE | security, rbac, identity, encryption, tls, firewall, access, credential | No |
+
+### IaC Agents (2)
+
+| Agent | Role | Capabilities | Keywords (subset) | Web Search |
+|-------|------|-------------|-------------------|------------|
 | `terraform-agent` | Terraform module generation using azapi provider | TERRAFORM | terraform, tf, hcl, infrastructure, iac, module | Yes |
 | `bicep-agent` | Bicep template generation using Azure Verified Modules | BICEP | bicep, arm, template, infrastructure, iac | Yes |
-| `app-developer` | Application code generation (APIs, web apps, functions) | DEVELOP | application, app, code, api, function, web, container, python, dotnet | Yes |
+
+### Language-Specific Developers (4)
+
+| Agent | Role | Capabilities | Sub-Layers | Web Search |
+|-------|------|-------------|-----------|------------|
+| `csharp-developer` | C#/.NET application code generation | DEVELOP_CSHARP | api, business-logic, data-access, background, presentation | Yes |
+| `python-developer` | Python application code generation | DEVELOP_PYTHON | api, business-logic, data-access, background | Yes |
+| `react-developer` | React/TypeScript frontend code generation | DEVELOP_REACT | presentation | Yes |
+| `app-developer` | Generic fallback for unsupported languages (Java, Go, Rust, etc.) | DEVELOP | (none) | Yes |
+
+### Supporting Agents (9)
+
+| Agent | Role | Capabilities | Keywords (subset) | Web Search |
+|-------|------|-------------|-------------------|------------|
+| `biz-analyst` | Requirements discovery, gap analysis, assumptions surfacing | BIZ_ANALYSIS, ANALYZE | requirement, gap, assumption, business, stakeholder, scope, user story | No |
+| `project-manager` | Backlog generation, scope management, coordination | BACKLOG_GENERATION, COORDINATE | backlog, story, task, issue, work item, sprint, epics, github, devops | No |
 | `qa-engineer` | Error analysis, diagnosis, fix guidance, troubleshooting | QA | error, bug, fail, exception, crash, log, debug, fix, diagnose | Yes |
 | `cost-analyst` | Azure cost estimation at S/M/L tiers using Retail Prices API | COST_ANALYSIS | cost, price, budget, estimate, spend, sku, billing | No |
 | `doc-agent` | Project documentation generation (README, guides, runbooks) | DOCUMENT | document, readme, guide, runbook, docs, configuration | No |
@@ -52,29 +76,53 @@ The `AgentRegistry` resolves agents by name in this order:
 
 This means a custom agent with the same name as a built-in agent takes precedence. An override replaces a built-in while preserving the name. The same resolution order applies to `find_by_capability()` and `list_all()`.
 
+## Layer Ownership
+
+Each architectural layer is owned by a dedicated architect agent. The owner maintains awareness of all services and patterns within its boundary and delegates code generation to the appropriate specialist agents. See [Layer Architecture](Layer-Architecture) for the full taxonomy.
+
+| Layer | Owner | Delegates To | Scope |
+|-------|-------|-------------|-------|
+| **core** | `cloud-architect` | terraform-agent, bicep-agent | Identity, observability, cross-cutting coordination |
+| **infra** | `infrastructure-architect` | terraform-agent, bicep-agent | Networking, compute, security services, AI services, supporting services |
+| **data** | `data-architect` | terraform-agent, bicep-agent | Databases, storage, messaging, caching |
+| **app** | `application-architect` | csharp-developer, python-developer, react-developer | Application source code across all sub-layers |
+| **docs** | `doc-agent` | (none) | Architecture and deployment documentation |
+
+The `security-architect` operates as a **cross-cutting reviewer** across infra, data, and app layers. It reviews output from other agents and directs corrections but does not own a layer or generate code directly.
+
+The `cloud-architect` is the **top-level coordinator** across all layers. It owns the core cross-cutting layer directly and serves as the escalation point for multi-layer architectural decisions.
+
 ## Agent Contracts
 
-Each agent declares an `AgentContract` with three fields:
+Each agent declares an `AgentContract` with four fields:
 
 - **inputs** -- Artifact keys the agent expects in `AgentContext.artifacts`. Missing inputs are warnings (the agent may still run with reduced context).
 - **outputs** -- Artifact keys the agent produces after execution.
 - **delegates_to** -- Agent names this agent may delegate sub-tasks to.
+- **sub_layers** -- Application sub-layers this agent can generate code for (presentation, api, business-logic, data-access, background). Empty means the agent does not participate in sub-layer delegation.
 
-| Agent | Inputs | Outputs | Delegates To |
-|-------|--------|---------|-------------|
-| `cloud-architect` | requirements | architecture, deployment_plan | terraform-agent, bicep-agent, app-developer |
-| `biz-analyst` | (none) | requirements, scope | (none) |
-| `project-manager` | requirements, scope, architecture | backlog_items | cloud-architect, cost-analyst |
-| `terraform-agent` | architecture, deployment_plan | iac_code | (none) |
-| `bicep-agent` | architecture, deployment_plan | iac_code | (none) |
-| `app-developer` | architecture | app_code | (none) |
-| `qa-engineer` | (none) | qa_diagnosis | terraform-agent, bicep-agent, app-developer, cloud-architect |
-| `cost-analyst` | architecture | cost_estimate | (none) |
-| `doc-agent` | architecture, requirements | documentation | (none) |
-| `security-reviewer` | architecture, iac_code | security_findings | terraform-agent, bicep-agent |
-| `monitoring-agent` | architecture, deployment_plan | monitoring_config | terraform-agent, bicep-agent |
+| Agent | Inputs | Outputs | Delegates To | Sub-Layers |
+|-------|--------|---------|-------------|-----------|
+| `cloud-architect` | requirements | architecture, deployment_plan | terraform-agent, bicep-agent, app-developer | |
+| `infrastructure-architect` | architecture | infrastructure_code | terraform-agent, bicep-agent | |
+| `data-architect` | architecture | data_infrastructure, data_access_patterns | terraform-agent, bicep-agent | |
+| `application-architect` | architecture, infrastructure_code | application_design, application_code | csharp-developer, python-developer, react-developer | presentation, api, business-logic, data-access, background |
+| `security-architect` | architecture, infrastructure_code, application_code | security_review | (none) | |
+| `biz-analyst` | (none) | requirements, scope | (none) | |
+| `project-manager` | requirements, scope, architecture | backlog_items | cloud-architect, cost-analyst | |
+| `terraform-agent` | architecture, deployment_plan | iac_code | (none) | |
+| `bicep-agent` | architecture, deployment_plan | iac_code | (none) | |
+| `csharp-developer` | architecture, application_design | csharp_code | (none) | api, business-logic, data-access, background, presentation |
+| `python-developer` | architecture, application_design | python_code | (none) | api, business-logic, data-access, background |
+| `react-developer` | architecture, application_design | react_code | (none) | presentation |
+| `app-developer` | architecture | app_code | (none) | |
+| `qa-engineer` | (none) | qa_diagnosis | terraform-agent, bicep-agent, app-developer, cloud-architect | |
+| `cost-analyst` | architecture | cost_estimate | (none) | |
+| `doc-agent` | architecture, requirements | documentation | (none) | |
+| `security-reviewer` | architecture, iac_code | security_findings | terraform-agent, bicep-agent | |
+| `monitoring-agent` | architecture, deployment_plan | monitoring_config | terraform-agent, bicep-agent | |
 
-The orchestrator uses contracts to validate that artifact dependencies are satisfiable before executing a plan (`check_contracts()`).
+The orchestrator uses contracts to validate that artifact dependencies are satisfiable before executing a plan (`check_contracts()`). The `sub_layers` field enables the application-architect to route code generation tasks to the developer agent that covers the required sub-layer. See [Application Architecture](Application-Architecture) for details on sub-layer delegation.
 
 ## Parallel Orchestration
 

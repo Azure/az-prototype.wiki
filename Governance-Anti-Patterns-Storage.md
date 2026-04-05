@@ -1,55 +1,43 @@
 # Storage
+Storage account access and data exposure detection
 
-Anti-patterns are automatically detected in AI-generated output after each stage. When a pattern matches and no safe pattern exempts it, a warning is shown.
+**Domain:** `storage`
 
-Storage account, Cosmos DB, and data service configuration detection
+<hr />
 
-**2 checks**
+### Checks (2)
 
----
+| Check | Description |
+| ----- | ----------- |
+| [ANTI-STOR-001](#ANTI-STOR-001) | Storage account shared key access enabled — disable shared key and use Entra ID RBAC with managed identity. |
+| [ANTI-STOR-002](#ANTI-STOR-002) | Blob public access enabled — set allowBlobPublicAccess = false. |
 
-| Check | Description | Agents |
-| ----- | ----------- | ------ |
-| ANTI-STOR-001 | Account-level key access detected — use Microsoft Entra RBAC with managed identity instead.<br /><br />Triggers on: `account-level keys`, `account_key_enabled`, `shared_key_access = true`<br />Exempted by: `do not use account-level keys`, `disable shared key` | _all agents_ |
-| ANTI-STOR-002 | Public blob access enabled — disable public access and use SAS tokens or managed identity.<br /><br />Triggers on: `allow_blob_public_access = true`, `public_access = "blob"`, `public_access = "container"` | _all agents_ |
+<hr />
 
-### ANTI-STOR-001
+## ANTI-STOR-001
+Storage account shared key access enabled — disable shared key and use Entra ID RBAC with managed identity.
 
-Account-level key access detected — use Microsoft Entra RBAC with managed identity instead.
+**Rationale:** Shared key authentication is a legacy pattern that bypasses Entra ID conditional access, PIM, and per-identity audit trails.  
+**Agents:** `terraform-agent, bicep-agent`
 
-**Triggers on**:
+### Targets
 
-- `account-level keys`
-- `account_key_enabled`
-- `shared_key_access = true`
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'account-level keys'</li><li>'account_key_enabled'</li><li>'shared_key_access = true'</li></ul>|<ul><li>'shared_access_key_enabled = false'</li><li>'allowSharedKeyAccess = false'</li><li>'# Use Microsoft Entra RBAC with managed identity'</li></ul>|
 
-**Exempted by**:
+<hr />
 
-- `do not use account-level keys`
-- `disable shared key`
+## ANTI-STOR-002
+Blob public access enabled — set allowBlobPublicAccess = false.
 
-**Correct patterns**:
+**Rationale:** Public blob access allows anonymous internet users to read container contents without any authentication.  
+**Agents:** `terraform-agent, bicep-agent`
 
-- `shared_access_key_enabled = false`
-- `allowSharedKeyAccess = false`
-- `# Use Microsoft Entra RBAC with managed identity`
+### Targets
 
----
+| Services  | Triggers On | Correct Patterns |
+| --------- | ----------- | ---------------- |
+| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'allow_blob_public_access = true'</li><li>'public_access = "blob"'</li><li>'public_access = "container"'</li></ul>|<ul><li>'allow_blob_public_access = false'</li><li>'allowBlobPublicAccess = false'</li><li>'public_access = "none"'</li></ul>|
 
-### ANTI-STOR-002
-
-Public blob access enabled — disable public access and use SAS tokens or managed identity.
-
-**Triggers on**:
-
-- `allow_blob_public_access = true`
-- `public_access = "blob"`
-- `public_access = "container"`
-
-**Correct patterns**:
-
-- `allow_blob_public_access = false`
-- `allowBlobPublicAccess = false`
-- `public_access = "none"`
-
----
+<hr />
