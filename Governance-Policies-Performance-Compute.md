@@ -1,4 +1,4 @@
-# Compute Optimization
+# Compute
 Governance policies for Compute Optimization
 
 **Domain:** `performance`

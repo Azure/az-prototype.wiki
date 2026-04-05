@@ -140,29 +140,8 @@
 
 <details><summary>Policies — Well-Architected</summary>
 
-**Cost Optimization**
-- [Reserved Instances](Governance-Policies-Cost-Reserved-Instances)
-- [Resource Lifecycle](Governance-Policies-Cost-Resource-Lifecycle)
-- [Scaling](Governance-Policies-Cost-Scaling)
-- [Sku Selection](Governance-Policies-Cost-Sku-Selection)
-
-**Integration**
-- [API Patterns](Governance-Policies-Integration-API-Patterns)
-- [APIM To Container Apps](Governance-Policies-Integration-APIM-To-Container-Apps)
-- [Data Pipeline](Governance-Policies-Integration-Data-Pipeline)
-- [Event Driven](Governance-Policies-Integration-Event-Driven)
-- [Frontend Backend](Governance-Policies-Integration-Frontend-Backend)
-- [Microservices](Governance-Policies-Integration-Microservices)
-
-**Performance**
-- [Caching](Governance-Policies-Performance-Caching)
-- [Compute Optimization](Governance-Policies-Performance-Compute-Optimization)
-- [Database Optimization](Governance-Policies-Performance-Database-Optimization)
-- [Monitoring Observability](Governance-Policies-Performance-Monitoring-Observability)
-- [Networking Optimization](Governance-Policies-Performance-Networking-Optimization)
-
 **Reliability**
-- [Backup Recovery](Governance-Policies-Reliability-Backup-Recovery)
+- [Backup &amp; Recovery](Governance-Policies-Reliability-Backup-And-Recovery)
 - [Deployment Safety](Governance-Policies-Reliability-Deployment-Safety)
 - [Fault Tolerance](Governance-Policies-Reliability-Fault-Tolerance)
 - [High Availability](Governance-Policies-Reliability-High-Availability)
@@ -172,6 +151,29 @@
 - [Data Protection](Governance-Policies-Security-Data-Protection)
 - [Managed Identity](Governance-Policies-Security-Managed-Identity)
 - [Network Isolation](Governance-Policies-Security-Network-Isolation)
+
+**Cost Optimization**
+- [Reserved Instances](Governance-Policies-Cost-Reserved-Instances)
+- [Resource Lifecycle](Governance-Policies-Cost-Resource-Lifecycle)
+- [Scaling](Governance-Policies-Cost-Scaling)
+- [Sku Selection](Governance-Policies-Cost-Sku-Selection)
+
+**Operational Excellence**
+- [Monitoring &amp; Observability](Governance-Policies-Operational-Excellence-Monitoring-And-Observability)
+
+**Performance Efficiency**
+- [Caching](Governance-Policies-Performance-Caching)
+- [Compute](Governance-Policies-Performance-Compute)
+- [Database](Governance-Policies-Performance-Database)
+- [Networking](Governance-Policies-Performance-Networking)
+
+**Integration**
+- [API Patterns](Governance-Policies-Integration-API-Patterns)
+- [APIM To Container Apps](Governance-Policies-Integration-APIM-To-Container-Apps)
+- [Data Pipeline](Governance-Policies-Integration-Data-Pipeline)
+- [Event Driven](Governance-Policies-Integration-Event-Driven)
+- [Frontend Backend](Governance-Policies-Integration-Frontend-Backend)
+- [Microservices](Governance-Policies-Integration-Microservices)
 
 </details>
 

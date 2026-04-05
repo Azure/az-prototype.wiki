@@ -1,4 +1,4 @@
-# Monitoring Observability
+# Monitoring &amp; Observability
 Governance policies for Monitoring Observability
 
 **Domain:** `performance`

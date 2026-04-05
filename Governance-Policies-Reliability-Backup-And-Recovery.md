@@ -1,4 +1,4 @@
-# Backup Recovery
+# Backup &amp; Recovery
 Governance policies for Backup Recovery
 
 **Domain:** `reliability`

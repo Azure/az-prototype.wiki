@@ -1,4 +1,4 @@
-# Database Optimization
+# Database
 Governance policies for Database Optimization
 
 **Domain:** `performance`

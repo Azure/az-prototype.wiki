@@ -1,4 +1,4 @@
-# Networking Optimization
+# Networking
 Governance policies for Networking Optimization
 
 **Domain:** `performance`
