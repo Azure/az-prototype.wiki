@@ -34,9 +34,16 @@
 - [Knowledge System](Knowledge-System)
 - [Escalation](Escalation)
 
+**Quality**
+- [Benchmarks](Benchmarks)
+
+**Help**
+- [Troubleshooting](Troubleshooting)
+- [Debug Logging](Debug-Logging)
+
 <!-- GOVERNANCE START -->
 
-**Governance**
+### Governance
 
 <details><summary>Policies — Azure</summary>
 
@@ -202,10 +209,3 @@
 </details>
 
 <!-- GOVERNANCE END -->
-
-**Quality**
-- [Benchmarks](Benchmarks)
-
-**Help**
-- [Troubleshooting](Troubleshooting)
-- [Debug Logging](Debug-Logging)
