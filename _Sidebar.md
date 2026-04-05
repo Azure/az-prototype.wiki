@@ -43,7 +43,7 @@
 
 <!-- GOVERNANCE START -->
 
-### Governance
+**Governance**
 
 <details><summary>Policies</summary>
 
