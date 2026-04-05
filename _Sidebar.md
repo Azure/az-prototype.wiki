@@ -38,20 +38,16 @@
 
 **Governance**
 
-<details><summary>Policies</summary>
+<details><summary>Policies — Azure</summary>
 
-<details><summary>Azure AI Services</summary>
-
+**AI Services**
 - [Azure AI Search](Governance-Policies-Azure-AI-Azure-AI-Search)
 - [Azure Openai](Governance-Policies-Azure-AI-Azure-Openai)
 - [Bot Service](Governance-Policies-Azure-AI-Bot-Service)
 - [Cognitive Services](Governance-Policies-Azure-AI-Cognitive-Services)
 - [Machine Learning](Governance-Policies-Azure-AI-Machine-Learning)
 
-</details>
-
-<details><summary>Azure Compute</summary>
-
+**Compute**
 - [AKS](Governance-Policies-Azure-Compute-AKS)
 - [Batch](Governance-Policies-Azure-Compute-Batch)
 - [Container Instances](Governance-Policies-Azure-Compute-Container-Instances)
@@ -59,10 +55,7 @@
 - [Virtual Machines](Governance-Policies-Azure-Compute-Virtual-Machines)
 - [VMSS](Governance-Policies-Azure-Compute-VMSS)
 
-</details>
-
-<details><summary>Azure Data Services</summary>
-
+**Data Services**
 - [Azure SQL](Governance-Policies-Azure-Data-Azure-SQL)
 - [Backup Vault](Governance-Policies-Azure-Data-Backup-Vault)
 - [Cosmos Db](Governance-Policies-Azure-Data-Cosmos-Db)
@@ -80,41 +73,26 @@
 - [Stream Analytics](Governance-Policies-Azure-Data-Stream-Analytics)
 - [Synapse Workspace](Governance-Policies-Azure-Data-Synapse-Workspace)
 
-</details>
-
-<details><summary>Azure Identity</summary>
-
+**Identity**
 - [Managed Identity](Governance-Policies-Azure-Identity-Managed-Identity)
 - [Resource Groups](Governance-Policies-Azure-Identity-Resource-Groups)
 
-</details>
-
-<details><summary>Azure Management</summary>
-
+**Management**
 - [Automation](Governance-Policies-Azure-Management-Automation)
 - [Communication Services](Governance-Policies-Azure-Management-Communication-Services)
 - [Logic Apps](Governance-Policies-Azure-Management-Logic-Apps)
 - [Managed Grafana](Governance-Policies-Azure-Management-Managed-Grafana)
 
-</details>
-
-<details><summary>Azure Messaging</summary>
-
+**Messaging**
 - [Notification Hubs](Governance-Policies-Azure-Messaging-Notification-Hubs)
 - [Signalr](Governance-Policies-Azure-Messaging-Signalr)
 
-</details>
-
-<details><summary>Azure Monitoring</summary>
-
+**Monitoring**
 - [Action Groups](Governance-Policies-Azure-Monitoring-Action-Groups)
 - [App Insights](Governance-Policies-Azure-Monitoring-App-Insights)
 - [Log Analytics](Governance-Policies-Azure-Monitoring-Log-Analytics)
 
-</details>
-
-<details><summary>Azure Networking</summary>
-
+**Networking**
 - [Application Gateway](Governance-Policies-Azure-Networking-Application-Gateway)
 - [Bastion](Governance-Policies-Azure-Networking-Bastion)
 - [CDN](Governance-Policies-Azure-Networking-CDN)
@@ -133,25 +111,16 @@
 - [Vpn Gateway](Governance-Policies-Azure-Networking-Vpn-Gateway)
 - [WAF Policy](Governance-Policies-Azure-Networking-WAF-Policy)
 
-</details>
-
-<details><summary>Azure Security</summary>
-
+**Security**
 - [Defender](Governance-Policies-Azure-Security-Defender)
 - [Key Vault](Governance-Policies-Azure-Security-Key-Vault)
 - [Managed Hsm](Governance-Policies-Azure-Security-Managed-Hsm)
 - [Sentinel](Governance-Policies-Azure-Security-Sentinel)
 
-</details>
-
-<details><summary>Azure Storage</summary>
-
+**Storage**
 - [Storage Account](Governance-Policies-Azure-Storage-Storage-Account)
 
-</details>
-
-<details><summary>Azure Web & App</summary>
-
+**Web & App**
 - [API Management](Governance-Policies-Azure-Web-API-Management)
 - [App Service](Governance-Policies-Azure-Web-App-Service)
 - [Container Apps](Governance-Policies-Azure-Web-Container-Apps)
@@ -162,17 +131,15 @@
 
 </details>
 
-<details><summary>Cost Optimization</summary>
+<details><summary>Policies — Well-Architected</summary>
 
+**Cost Optimization**
 - [Reserved Instances](Governance-Policies-Cost-Reserved-Instances)
 - [Resource Lifecycle](Governance-Policies-Cost-Resource-Lifecycle)
 - [Scaling](Governance-Policies-Cost-Scaling)
 - [Sku Selection](Governance-Policies-Cost-Sku-Selection)
 
-</details>
-
-<details><summary>Integration</summary>
-
+**Integration**
 - [API Patterns](Governance-Policies-Integration-API-Patterns)
 - [APIM To Container Apps](Governance-Policies-Integration-APIM-To-Container-Apps)
 - [Data Pipeline](Governance-Policies-Integration-Data-Pipeline)
@@ -180,35 +147,24 @@
 - [Frontend Backend](Governance-Policies-Integration-Frontend-Backend)
 - [Microservices](Governance-Policies-Integration-Microservices)
 
-</details>
-
-<details><summary>Performance</summary>
-
+**Performance**
 - [Caching](Governance-Policies-Performance-Caching)
 - [Compute Optimization](Governance-Policies-Performance-Compute-Optimization)
 - [Database Optimization](Governance-Policies-Performance-Database-Optimization)
 - [Monitoring Observability](Governance-Policies-Performance-Monitoring-Observability)
 - [Networking Optimization](Governance-Policies-Performance-Networking-Optimization)
 
-</details>
-
-<details><summary>Reliability</summary>
-
+**Reliability**
 - [Backup Recovery](Governance-Policies-Reliability-Backup-Recovery)
 - [Deployment Safety](Governance-Policies-Reliability-Deployment-Safety)
 - [Fault Tolerance](Governance-Policies-Reliability-Fault-Tolerance)
 - [High Availability](Governance-Policies-Reliability-High-Availability)
 
-</details>
-
-<details><summary>Security Principles</summary>
-
+**Security Principles**
 - [Authentication](Governance-Policies-Security-Authentication)
 - [Data Protection](Governance-Policies-Security-Data-Protection)
 - [Managed Identity](Governance-Policies-Security-Managed-Identity)
 - [Network Isolation](Governance-Policies-Security-Network-Isolation)
-
-</details>
 
 </details>
 
@@ -230,27 +186,18 @@
 
 <details><summary>Standards</summary>
 
-<details><summary>Application</summary>
-
+**Application**
 - [Dotnet](Governance-Standards-Application-Dotnet)
 - [Generic](Governance-Standards-Application-Generic)
 - [Python](Governance-Standards-Application-Python)
 
-</details>
-
-<details><summary>IaC</summary>
-
+**IaC**
 - [Bicep](Governance-Standards-Iac-Bicep)
 - [Terraform](Governance-Standards-Iac-Terraform)
 
-</details>
-
-<details><summary>Principles</summary>
-
+**Principles**
 - [Coding](Governance-Standards-Principles-Coding)
 - [Design](Governance-Standards-Principles-Design)
-
-</details>
 
 </details>
 
