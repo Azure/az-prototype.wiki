@@ -5,16 +5,26 @@ Governance policies for Batch
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Batch account with user-subscription pools and private networking | Batch account with AAD auth, private endpoints, VNet-injected pools, and auto-scale |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Batch account with user-subscription pools and private networking</td><td>Batch account with AAD auth, private endpoints, VNet-injected pools, and auto-scale</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use shared key authentication for Batch | Set allowedAuthenticationModes to AAD only and use managed identity |
-| Do not deploy pools with public IP addresses | Use VNet injection with publicIPAddressConfiguration set to NoPublicIPAddresses |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use shared key authentication for Batch</td><td>Set allowedAuthenticationModes to AAD only and use managed identity</td></tr>
+<tr><td>Do not deploy pools with public IP addresses</td><td>Use VNet injection with publicIPAddressConfiguration set to NoPublicIPAddresses</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Batch
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-BATCH-001](#AZ-BATCH-001)</span> | Required | Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode |
-| <span style="text-wrap:nowrap;">[AZ-BATCH-002](#AZ-BATCH-002)</span> | Required | Deploy Batch pools with VNet injection and no public IP for compute nodes |
-| <span style="text-wrap:nowrap;">[AZ-BATCH-003](#AZ-BATCH-003)</span> | Recommended | Configure auto-scale formulas for cost optimization |
-| <span style="text-wrap:nowrap;">[AZ-BATCH-004](#AZ-BATCH-004)</span> | Recommended | Use container task execution for reproducible and isolated job processing |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-BATCH-001">AZ-BATCH-001</a></td><td>Required</td><td>Deploy Azure Batch account with managed identity, no public access, and user-subscription pool allocation mode</td></tr>
+<tr><td><a href="#AZ-BATCH-002">AZ-BATCH-002</a></td><td>Required</td><td>Deploy Batch pools with VNet injection and no public IP for compute nodes</td></tr>
+<tr><td><a href="#AZ-BATCH-003">AZ-BATCH-003</a></td><td>Recommended</td><td>Configure auto-scale formulas for cost optimization</td></tr>
+<tr><td><a href="#AZ-BATCH-004">AZ-BATCH-004</a></td><td>Recommended</td><td>Use container task execution for reproducible and isolated job processing</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Azure Batch account with managed identity, no public access, and user-sub
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-batch</span> | Private endpoint for Batch account management plane |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.batch.azure.com</span> | Private DNS zone for Batch account private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-batch</span> | Diagnostic settings to route Batch service logs and task events to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Batch Account Contributor</span> | RBAC role assignment for Batch account management and pool operations |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-batch</td><td>Private endpoint for Batch account management plane</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.batch.azure.com</td><td>Private DNS zone for Batch account private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-batch</td><td>Diagnostic settings to route Batch service logs and task events to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Batch Account Contributor</td><td>RBAC role assignment for Batch account management and pool operations</td></tr>
+</tbody>
+</table>
 
 <hr />
 

@@ -5,17 +5,27 @@ Governance policies for App Service
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| App Service with managed identity and VNet | Complete App Service deployment with HTTPS, TLS 1.2, managed identity, VNet integration, private endpoint, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>App Service with managed identity and VNet</td><td>Complete App Service deployment with HTTPS, TLS 1.2, managed identity, VNet integration, private endpoint, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not set httpsOnly = false or omit HTTPS enforcement | Always set httpsOnly = true on App Service |
-| Do not store secrets in App Settings as plaintext | Use Key Vault references (@Microsoft.KeyVault(SecretUri=...)) |
-| Do not enable FTP/FTPS access | Set ftpsState to Disabled |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not set httpsOnly = false or omit HTTPS enforcement</td><td>Always set httpsOnly = true on App Service</td></tr>
+<tr><td>Do not store secrets in App Settings as plaintext</td><td>Use Key Vault references (@Microsoft.KeyVault(SecretUri=...))</td></tr>
+<tr><td>Do not enable FTP/FTPS access</td><td>Set ftpsState to Disabled</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,18 +40,25 @@ Governance policies for App Service
 
 ### Checks (10)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AS-001](#AZ-AS-001)</span> | Required | Create App Service Plan with appropriate SKU |
-| <span style="text-wrap:nowrap;">[AZ-AS-002](#AZ-AS-002)</span> | Required | Create App Service with HTTPS-only, TLS 1.2, managed identity, VNet integration, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-AS-003](#AZ-AS-003)</span> | Required | Deploy into a VNet-integrated subnet for backend connectivity |
-| <span style="text-wrap:nowrap;">[AZ-AS-004](#AZ-AS-004)</span> | Recommended | Use deployment slots for zero-downtime deployments in production |
-| <span style="text-wrap:nowrap;">[AZ-AS-005](#AZ-AS-005)</span> | Recommended | Use App Service Authentication (EasyAuth) or custom middleware for user-facing apps |
-| <span style="text-wrap:nowrap;">[AZ-AS-006](#AZ-AS-006)</span> | Recommended | Enable health check feature on the App Service |
-| <span style="text-wrap:nowrap;">[AZ-AS-007](#AZ-AS-007)</span> | Recommended | Disable ARR affinity for stateless applications |
-| <span style="text-wrap:nowrap;">[AZ-AS-008](#AZ-AS-008)</span> | Recommended | Enable zone redundancy on the App Service Plan for production workloads |
-| <span style="text-wrap:nowrap;">[AZ-AS-009](#AZ-AS-009)</span> | Recommended | Disable remote debugging and basic authentication |
-| <span style="text-wrap:nowrap;">[AZ-AS-010](#AZ-AS-010)</span> | Recommended | Enable auto-heal rules for automatic recovery from unexpected issues |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AS-001">AZ-AS-001</a></td><td>Required</td><td>Create App Service Plan with appropriate SKU</td></tr>
+<tr><td><a href="#AZ-AS-002">AZ-AS-002</a></td><td>Required</td><td>Create App Service with HTTPS-only, TLS 1.2, managed identity, VNet integration, and public access disabled</td></tr>
+<tr><td><a href="#AZ-AS-003">AZ-AS-003</a></td><td>Required</td><td>Deploy into a VNet-integrated subnet for backend connectivity</td></tr>
+<tr><td><a href="#AZ-AS-004">AZ-AS-004</a></td><td>Recommended</td><td>Use deployment slots for zero-downtime deployments in production</td></tr>
+<tr><td><a href="#AZ-AS-005">AZ-AS-005</a></td><td>Recommended</td><td>Use App Service Authentication (EasyAuth) or custom middleware for user-facing apps</td></tr>
+<tr><td><a href="#AZ-AS-006">AZ-AS-006</a></td><td>Recommended</td><td>Enable health check feature on the App Service</td></tr>
+<tr><td><a href="#AZ-AS-007">AZ-AS-007</a></td><td>Recommended</td><td>Disable ARR affinity for stateless applications</td></tr>
+<tr><td><a href="#AZ-AS-008">AZ-AS-008</a></td><td>Recommended</td><td>Enable zone redundancy on the App Service Plan for production workloads</td></tr>
+<tr><td><a href="#AZ-AS-009">AZ-AS-009</a></td><td>Recommended</td><td>Disable remote debugging and basic authentication</td></tr>
+<tr><td><a href="#AZ-AS-010">AZ-AS-010</a></td><td>Recommended</td><td>Enable auto-heal rules for automatic recovery from unexpected issues</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -71,11 +88,16 @@ Create App Service with HTTPS-only, TLS 1.2, managed identity, VNet integration,
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-app-service</span> | Private endpoint for App Service — required when publicNetworkAccess is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azurewebsites.net</span> | Private DNS zone for App Service private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-app-service</span> | Diagnostic settings for App Service to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-app-service</td><td>Private endpoint for App Service — required when publicNetworkAccess is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azurewebsites.net</td><td>Private DNS zone for App Service private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-app-service</td><td>Diagnostic settings for App Service to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

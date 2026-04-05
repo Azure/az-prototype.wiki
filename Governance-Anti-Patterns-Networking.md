@@ -37,9 +37,16 @@ Public network access is enabled — disable public access and use private endpo
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.DocumentDB/databaseAccounts</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.Search/searchServices</li><li>Microsoft.CognitiveServices/accounts</li><li>Microsoft.ContainerRegistry/registries</li><li>Microsoft.OperationalInsights/workspaces</li><li>Microsoft.Insights/components</li></ul>|<ul><li>'public_network_access_enabled = true'</li><li>'public_network_access = "enabled"'</li><li>'publicnetworkaccess = "enabled"'</li><li>'publicnetworkaccessforingestion = "enabled"'</li><li>'publicnetworkaccessforquery = "enabled"'</li></ul>|<ul><li>'publicNetworkAccess = "Disabled"'</li><li>'public_network_access_enabled = false'</li><li>'publicNetworkAccessForIngestion = "Disabled"'</li><li>'publicNetworkAccessForQuery = "Disabled"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.DocumentDB/databaseAccounts</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.Search/searchServices</li><li>Microsoft.CognitiveServices/accounts</li><li>Microsoft.ContainerRegistry/registries</li><li>Microsoft.OperationalInsights/workspaces</li><li>Microsoft.Insights/components</li></ul></td><td><ul><li>'public_network_access_enabled = true'</li><li>'public_network_access = "enabled"'</li><li>'publicnetworkaccess = "enabled"'</li><li>'publicnetworkaccessforingestion = "enabled"'</li><li>'publicnetworkaccessforquery = "enabled"'</li></ul></td><td><ul><li>'publicNetworkAccess = "Disabled"'</li><li>'public_network_access_enabled = false'</li><li>'publicNetworkAccessForIngestion = "Disabled"'</li><li>'publicNetworkAccessForQuery = "Disabled"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -51,9 +58,16 @@ Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges o
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/networkSecurityGroups</li><li>Microsoft.Network/azureFirewalls</li></ul>|<ul><li>'0.0.0.0/0'</li><li>'0.0.0.0-255.255.255.255'</li></ul>||
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/networkSecurityGroups</li><li>Microsoft.Network/azureFirewalls</li></ul></td><td><ul><li>'0.0.0.0/0'</li><li>'0.0.0.0-255.255.255.255'</li></ul></td><td></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -65,9 +79,16 @@ Direct external ingress detected — consider using API Management or Front Door
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'ingress_type = "external"'</li><li>'external_enabled = true'</li><li>'external = true'</li></ul>||
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul></td><td><ul><li>'ingress_type = "external"'</li><li>'external_enabled = true'</li><li>'external = true'</li></ul></td><td></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -79,9 +100,16 @@ VNet integration disabled or missing — enable VNet integration for backend con
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Web/sites</li><li>Microsoft.App/managedEnvironments</li></ul>|<ul><li>'vnet_route_all_enabled = false'</li><li>'virtual_network_subnet_id = null'</li></ul>||
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Web/sites</li><li>Microsoft.App/managedEnvironments</li></ul></td><td><ul><li>'vnet_route_all_enabled = false'</li><li>'virtual_network_subnet_id = null'</li></ul></td><td></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -93,9 +121,16 @@ Empty IP restrictions — configure IP restrictions or use VNet integration to l
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Web/sites</li></ul>|<ul><li>'ip_restriction = []'</li><li>'scm_ip_restriction = []'</li></ul>||
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Web/sites</li></ul></td><td><ul><li>'ip_restriction = []'</li><li>'scm_ip_restriction = []'</li></ul></td><td></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -107,9 +142,16 @@ Private endpoint references a VNet as its privateLinkServiceId — VNets are not
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/privateEndpoints</li></ul>|<ul><li>'privateLinkServiceId = azapi_resource.vnet'</li><li>'privateLinkServiceId = azapi_resource.virtual_network'</li><li>'private_link_service_id = azurerm_virtual_network'</li></ul>|<ul><li>'# Private endpoints target specific PaaS services (e.g., Microsoft.Sql/servers), not VNets'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/privateEndpoints</li></ul></td><td><ul><li>'privateLinkServiceId = azapi_resource.vnet'</li><li>'privateLinkServiceId = azapi_resource.virtual_network'</li><li>'private_link_service_id = azurerm_virtual_network'</li></ul></td><td><ul><li>'# Private endpoints target specific PaaS services (e.g., Microsoft.Sql/servers), not VNets'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -121,9 +163,16 @@ VNet/NSG diagnostic settings must use category = "AllMetrics" only — log categ
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/virtualNetworks</li><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'diag_vnet'</li><li>'diag_nsg'</li><li>'diagnostics_vnet'</li><li>'diagnostics_nsg'</li></ul>|<ul><li>'category = "AllMetrics"'</li><li>'# VNets and NSGs only support AllMetrics, not log categories'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/virtualNetworks</li><li>Microsoft.Network/networkSecurityGroups</li></ul></td><td><ul><li>'diag_vnet'</li><li>'diag_nsg'</li><li>'diagnostics_vnet'</li><li>'diagnostics_nsg'</li></ul></td><td><ul><li>'category = "AllMetrics"'</li><li>'# VNets and NSGs only support AllMetrics, not log categories'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -135,9 +184,16 @@ NSGs do NOT support diagnostic settings — remove the diagnostic settings resou
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'nsg_pe_diag'</li><li>'nsg_aca_diag'</li><li>'nsg_diag'</li></ul>|<ul><li>'# NSGs do NOT support diagnostic settings — no log or metric categories'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/networkSecurityGroups</li></ul></td><td><ul><li>'nsg_pe_diag'</li><li>'nsg_aca_diag'</li><li>'nsg_diag'</li></ul></td><td><ul><li>'# NSGs do NOT support diagnostic settings — no log or metric categories'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -149,9 +205,16 @@ Oversized address space detected — use /22 to /24 for POC subnets, /20 to /22 
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/virtualNetworks</li></ul>|<ul><li>'/8"'</li><li>'/16"'</li><li>'10.0.0.0/8'</li><li>'10.0.0.0/16'</li><li>'172.16.0.0/12'</li></ul>|<ul><li>'addressPrefix = "10.0.0.0/22"'</li><li>'# Use /22-/24 for subnets, /20-/22 for VNets in POC'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/virtualNetworks</li></ul></td><td><ul><li>'/8"'</li><li>'/16"'</li><li>'10.0.0.0/8'</li><li>'10.0.0.0/16'</li><li>'172.16.0.0/12'</li></ul></td><td><ul><li>'addressPrefix = "10.0.0.0/22"'</li><li>'# Use /22-/24 for subnets, /20-/22 for VNets in POC'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -163,8 +226,15 @@ NSG rule uses wildcard (*) for source or destination — use specific IP ranges,
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Network/networkSecurityGroups</li></ul>|<ul><li>'sourceAddressPrefix = "*"'</li><li>'destinationAddressPrefix = "*"'</li><li>'source_address_prefix = "*"'</li><li>'destination_address_prefix = "*"'</li></ul>|<ul><li>'sourceAddressPrefix = "10.0.0.0/22"'</li><li>'sourceAddressPrefix = "VirtualNetwork"'</li><li>'# Use CIDR blocks or service tags instead of wildcards'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Network/networkSecurityGroups</li></ul></td><td><ul><li>'sourceAddressPrefix = "*"'</li><li>'destinationAddressPrefix = "*"'</li><li>'source_address_prefix = "*"'</li><li>'destination_address_prefix = "*"'</li></ul></td><td><ul><li>'sourceAddressPrefix = "10.0.0.0/22"'</li><li>'sourceAddressPrefix = "VirtualNetwork"'</li><li>'# Use CIDR blocks or service tags instead of wildcards'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

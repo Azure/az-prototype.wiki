@@ -5,16 +5,26 @@ Governance policies for Service Bus
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Premium Service Bus with Entra RBAC and private endpoint | Production Service Bus with local auth disabled, private endpoint, and dead-letter queues |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Premium Service Bus with Entra RBAC and private endpoint</td><td>Production Service Bus with local auth disabled, private endpoint, and dead-letter queues</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use SAS keys for Service Bus authentication | Disable local auth and use Entra RBAC with managed identity |
-| Do not use Basic or Standard SKU for production | Use Premium SKU for VNet integration, zone redundancy, and message sessions |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use SAS keys for Service Bus authentication</td><td>Disable local auth and use Entra RBAC with managed identity</td></tr>
+<tr><td>Do not use Basic or Standard SKU for production</td><td>Use Premium SKU for VNet integration, zone redundancy, and message sessions</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Service Bus
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-SB-001](#AZ-SB-001)</span> | Required | Deploy Service Bus namespace with Premium SKU, TLS 1.2, local auth disabled, and public access off |
-| <span style="text-wrap:nowrap;">[AZ-SB-002](#AZ-SB-002)</span> | Required | Create queues and topics with dead-letter and duplicate detection enabled |
-| <span style="text-wrap:nowrap;">[AZ-SB-003](#AZ-SB-003)</span> | Required | Create topic subscriptions with dead-letter and appropriate filters |
-| <span style="text-wrap:nowrap;">[AZ-SB-004](#AZ-SB-004)</span> | Recommended | Enable diagnostic settings for Service Bus namespace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-SB-001">AZ-SB-001</a></td><td>Required</td><td>Deploy Service Bus namespace with Premium SKU, TLS 1.2, local auth disabled, and public access off</td></tr>
+<tr><td><a href="#AZ-SB-002">AZ-SB-002</a></td><td>Required</td><td>Create queues and topics with dead-letter and duplicate detection enabled</td></tr>
+<tr><td><a href="#AZ-SB-003">AZ-SB-003</a></td><td>Required</td><td>Create topic subscriptions with dead-letter and appropriate filters</td></tr>
+<tr><td><a href="#AZ-SB-004">AZ-SB-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Service Bus namespace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Service Bus namespace with Premium SKU, TLS 1.2, local auth disabled, and
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-servicebus</span> | Private endpoint for Service Bus namespace with groupId 'namespace' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.servicebus.windows.net</span> | Private DNS zone for Service Bus private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Azure Service Bus Data Sender/Receiver</span> | Data Sender (69a216fc) and Data Receiver (4f6d3b9b) RBAC roles for managed identity |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-servicebus</span> | Diagnostic settings routing operational and audit logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-servicebus</td><td>Private endpoint for Service Bus namespace with groupId 'namespace'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.servicebus.windows.net</td><td>Private DNS zone for Service Bus private endpoint resolution</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Azure Service Bus Data Sender/Receiver</td><td>Data Sender (69a216fc) and Data Receiver (4f6d3b9b) RBAC roles for managed identity</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-servicebus</td><td>Diagnostic settings routing operational and audit logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -95,8 +117,13 @@ Enable diagnostic settings for Service Bus namespace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Service Bus diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Service Bus diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

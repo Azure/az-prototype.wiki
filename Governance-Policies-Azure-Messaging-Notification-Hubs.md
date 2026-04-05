@@ -5,16 +5,26 @@ Governance policies for Notification Hubs
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Notification Hubs with private endpoint and zone redundancy | Standard tier namespace with zone redundancy, private endpoints, and Key Vault-backed PNS credentials |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Notification Hubs with private endpoint and zone redundancy</td><td>Standard tier namespace with zone redundancy, private endpoints, and Key Vault-backed PNS credentials</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not embed PNS credentials in IaC templates | Store APNS certificates, FCM keys, and WNS secrets in Key Vault |
-| Do not distribute full access SAS keys to clients | Use listen-only or registration-scoped SAS policies for client applications |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not embed PNS credentials in IaC templates</td><td>Store APNS certificates, FCM keys, and WNS secrets in Key Vault</td></tr>
+<tr><td>Do not distribute full access SAS keys to clients</td><td>Use listen-only or registration-scoped SAS policies for client applications</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Notification Hubs
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-NH-001](#AZ-NH-001)</span> | Required | Deploy Notification Hubs namespace with Standard SKU, managed identity, and no public access |
-| <span style="text-wrap:nowrap;">[AZ-NH-002](#AZ-NH-002)</span> | Required | Store PNS credentials (APNS certificates, FCM keys) in Key Vault and reference from hub configuration |
-| <span style="text-wrap:nowrap;">[AZ-NH-003](#AZ-NH-003)</span> | Recommended | Use installation-based registration for device management |
-| <span style="text-wrap:nowrap;">[AZ-NH-004](#AZ-NH-004)</span> | Recommended | Enable zone redundancy for high availability |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-NH-001">AZ-NH-001</a></td><td>Required</td><td>Deploy Notification Hubs namespace with Standard SKU, managed identity, and no public access</td></tr>
+<tr><td><a href="#AZ-NH-002">AZ-NH-002</a></td><td>Required</td><td>Store PNS credentials (APNS certificates, FCM keys) in Key Vault and reference from hub configuration</td></tr>
+<tr><td><a href="#AZ-NH-003">AZ-NH-003</a></td><td>Recommended</td><td>Use installation-based registration for device management</td></tr>
+<tr><td><a href="#AZ-NH-004">AZ-NH-004</a></td><td>Recommended</td><td>Enable zone redundancy for high availability</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Notification Hubs namespace with Standard SKU, managed identity, and no p
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.NotificationHubs/namespaces/notificationHubs</span> | <span style="text-wrap:nowrap;">notification-hub</span> | Notification Hub within the namespace for platform notification service (PNS) integration |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-nh</span> | Private endpoint for Notification Hubs namespace |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.servicebus.windows.net</span> | Private DNS zone for Notification Hubs private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-nh</span> | Diagnostic settings for push notification delivery logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.NotificationHubs/namespaces/notificationHubs</td><td>notification-hub</td><td>Notification Hub within the namespace for platform notification service (PNS) integration</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-nh</td><td>Private endpoint for Notification Hubs namespace</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.servicebus.windows.net</td><td>Private DNS zone for Notification Hubs private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-nh</td><td>Diagnostic settings for push notification delivery logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 

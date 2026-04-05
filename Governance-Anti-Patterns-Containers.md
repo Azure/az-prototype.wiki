@@ -31,9 +31,16 @@ Secret in environment variable — use Key Vault references with managed identit
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'environment_variable'</li><li>'env_var'</li></ul>|<ul><li>'secretRef'</li><li>'# Use Key Vault references with managed identity'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul></td><td><ul><li>'environment_variable'</li><li>'env_var'</li></ul></td><td><ul><li>'secretRef'</li><li>'# Use Key Vault references with managed identity'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -45,9 +52,16 @@ Container registry admin user enabled — disable admin and use managed identity
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>'admin_user_enabled = true'</li><li>'adminUserEnabled = true'</li></ul>|<ul><li>'admin_user_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.ContainerRegistry/registries</li></ul></td><td><ul><li>'admin_user_enabled = true'</li><li>'adminUserEnabled = true'</li></ul></td><td><ul><li>'admin_user_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -59,9 +73,16 @@ Container App needs UserAssigned identity (or SystemAssigned,UserAssigned) for A
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.App/containerApps</li></ul>|<ul><li>'microsoft.app/containerapps'</li></ul>|<ul><li>'type = "SystemAssigned, UserAssigned"'</li><li>'identity.userAssignedIdentities'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.App/containerApps</li></ul></td><td><ul><li>'microsoft.app/containerapps'</li></ul></td><td><ul><li>'type = "SystemAssigned, UserAssigned"'</li><li>'identity.userAssignedIdentities'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -73,8 +94,15 @@ Container image uses :latest tag — use a specific version tag or SHA digest fo
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.App/containerApps</li><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>':latest'</li><li>'image:latest'</li></ul>|<ul><li>'image = "myregistry.azurecr.io/myapp:v1.2.3"'</li><li>'image = "myregistry.azurecr.io/myapp@sha256:abc123"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.App/containerApps</li><li>Microsoft.ContainerRegistry/registries</li></ul></td><td><ul><li>':latest'</li><li>'image:latest'</li></ul></td><td><ul><li>'image = "myregistry.azurecr.io/myapp:v1.2.3"'</li><li>'image = "myregistry.azurecr.io/myapp@sha256:abc123"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

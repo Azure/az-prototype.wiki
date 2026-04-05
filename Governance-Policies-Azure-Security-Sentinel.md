@@ -5,16 +5,26 @@ Governance policies for Sentinel
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Sentinel with core data connectors and Fusion | Dedicated Sentinel workspace with Azure Activity, Entra ID connectors, and Fusion detection |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Sentinel with core data connectors and Fusion</td><td>Dedicated Sentinel workspace with Azure Activity, Entra ID connectors, and Fusion detection</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy Sentinel on a shared operational workspace | Use a dedicated Log Analytics workspace for security monitoring with appropriate retention |
-| Do not disable built-in Fusion detection | Keep Fusion enabled as it provides ML-based multi-stage attack correlation |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy Sentinel on a shared operational workspace</td><td>Use a dedicated Log Analytics workspace for security monitoring with appropriate retention</td></tr>
+<tr><td>Do not disable built-in Fusion detection</td><td>Keep Fusion enabled as it provides ML-based multi-stage attack correlation</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,13 +35,20 @@ Governance policies for Sentinel
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-SNTL-001](#AZ-SNTL-001)</span> | Required | Deploy Microsoft Sentinel on a dedicated Log Analytics workspace with onboarding state enabled |
-| <span style="text-wrap:nowrap;">[AZ-SNTL-002](#AZ-SNTL-002)</span> | Required | Enable core data connectors for Azure Activity, Entra ID, and Defender for Cloud |
-| <span style="text-wrap:nowrap;">[AZ-SNTL-003](#AZ-SNTL-003)</span> | Required | Enable the Fusion alert rule for ML-based multi-stage attack detection |
-| <span style="text-wrap:nowrap;">[AZ-SNTL-004](#AZ-SNTL-004)</span> | Recommended | Configure automation rules for common incident response playbooks |
-| <span style="text-wrap:nowrap;">[AZ-SNTL-005](#AZ-SNTL-005)</span> | Recommended | Set up workspace-level RBAC with Microsoft Sentinel-specific roles |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-SNTL-001">AZ-SNTL-001</a></td><td>Required</td><td>Deploy Microsoft Sentinel on a dedicated Log Analytics workspace with onboarding state enabled</td></tr>
+<tr><td><a href="#AZ-SNTL-002">AZ-SNTL-002</a></td><td>Required</td><td>Enable core data connectors for Azure Activity, Entra ID, and Defender for Cloud</td></tr>
+<tr><td><a href="#AZ-SNTL-003">AZ-SNTL-003</a></td><td>Required</td><td>Enable the Fusion alert rule for ML-based multi-stage attack detection</td></tr>
+<tr><td><a href="#AZ-SNTL-004">AZ-SNTL-004</a></td><td>Recommended</td><td>Configure automation rules for common incident response playbooks</td></tr>
+<tr><td><a href="#AZ-SNTL-005">AZ-SNTL-005</a></td><td>Recommended</td><td>Set up workspace-level RBAC with Microsoft Sentinel-specific roles</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,11 +65,16 @@ Deploy Microsoft Sentinel on a dedicated Log Analytics workspace with onboarding
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.SecurityInsights/dataConnectors</span> | <span style="text-wrap:nowrap;">Azure Activity data connector</span> | Data connector for Azure Activity logs — baseline for subscription-level event monitoring |
-| <span style="text-wrap:nowrap;">Microsoft.SecurityInsights/alertRules</span> | <span style="text-wrap:nowrap;">Fusion alert rule</span> | Built-in Fusion rule for multi-stage attack detection using ML correlation |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Microsoft Sentinel Responder / Reader</span> | RBAC role assignments for SOC analysts and security responders |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.SecurityInsights/dataConnectors</td><td>Azure Activity data connector</td><td>Data connector for Azure Activity logs — baseline for subscription-level event monitoring</td></tr>
+<tr><td>Microsoft.SecurityInsights/alertRules</td><td>Fusion alert rule</td><td>Built-in Fusion rule for multi-stage attack detection using ML correlation</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Microsoft Sentinel Responder / Reader</td><td>RBAC role assignments for SOC analysts and security responders</td></tr>
+</tbody>
+</table>
 
 <hr />
 

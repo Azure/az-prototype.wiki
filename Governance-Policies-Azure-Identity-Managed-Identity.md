@@ -5,17 +5,27 @@ Governance policies for Managed Identity
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| User-Assigned Managed Identity with RBAC | Create identity and assign roles to target resources using deterministic names |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>User-Assigned Managed Identity with RBAC</td><td>Create identity and assign roles to target resources using deterministic names</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use system-assigned identity when multiple resources need shared access | Use user-assigned managed identity shared across the application boundary |
-| Do not use newGuid() for role assignment names | Use guid() with deterministic seeds: guid(resourceId, identityId, roleDefId) |
-| Do not create multiple identities for tightly coupled services in the same app | Share one user-assigned identity per logical application |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use system-assigned identity when multiple resources need shared access</td><td>Use user-assigned managed identity shared across the application boundary</td></tr>
+<tr><td>Do not use newGuid() for role assignment names</td><td>Use guid() with deterministic seeds: guid(resourceId, identityId, roleDefId)</td></tr>
+<tr><td>Do not create multiple identities for tightly coupled services in the same app</td><td>Share one user-assigned identity per logical application</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,12 +36,19 @@ Governance policies for Managed Identity
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-MI-001](#AZ-MI-001)</span> | Required | Create User-Assigned Managed Identity for shared identity across services |
-| <span style="text-wrap:nowrap;">[AZ-MI-002](#AZ-MI-002)</span> | Required | Use deterministic names for RBAC role assignments using uuidv5 |
-| <span style="text-wrap:nowrap;">[AZ-MI-003](#AZ-MI-003)</span> | Required | Always output client_id and principal_id from the identity module |
-| <span style="text-wrap:nowrap;">[AZ-MI-004](#AZ-MI-004)</span> | Recommended | Create one identity per logical application boundary |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-MI-001">AZ-MI-001</a></td><td>Required</td><td>Create User-Assigned Managed Identity for shared identity across services</td></tr>
+<tr><td><a href="#AZ-MI-002">AZ-MI-002</a></td><td>Required</td><td>Use deterministic names for RBAC role assignments using uuidv5</td></tr>
+<tr><td><a href="#AZ-MI-003">AZ-MI-003</a></td><td>Required</td><td>Always output client_id and principal_id from the identity module</td></tr>
+<tr><td><a href="#AZ-MI-004">AZ-MI-004</a></td><td>Recommended</td><td>Create one identity per logical application boundary</td></tr>
+</tbody>
+</table>
 
 <hr />
 

@@ -5,16 +5,26 @@ Governance policies for Container Instances
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| ACI with VNet injection and managed identity | Private container group with VNet integration, managed identity for ACR pull, and encrypted secrets |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>ACI with VNet injection and managed identity</td><td>Private container group with VNet integration, managed identity for ACR pull, and encrypted secrets</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy containers with public IP addresses | Use VNet injection with ipAddress.type=Private and subnetIds |
-| Do not use registry passwords for image pull | Use managed identity with AcrPull role assignment on the container registry |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy containers with public IP addresses</td><td>Use VNet injection with ipAddress.type=Private and subnetIds</td></tr>
+<tr><td>Do not use registry passwords for image pull</td><td>Use managed identity with AcrPull role assignment on the container registry</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Container Instances
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ACI-001](#AZ-ACI-001)</span> | Required | Deploy Azure Container Instances with managed identity, VNet injection, and no public IP |
-| <span style="text-wrap:nowrap;">[AZ-ACI-002](#AZ-ACI-002)</span> | Required | Use secure environment variables or Key Vault references for secrets |
-| <span style="text-wrap:nowrap;">[AZ-ACI-003](#AZ-ACI-003)</span> | Recommended | Set resource limits and requests on all containers |
-| <span style="text-wrap:nowrap;">[AZ-ACI-004](#AZ-ACI-004)</span> | Recommended | Pull images from a private registry using managed identity |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ACI-001">AZ-ACI-001</a></td><td>Required</td><td>Deploy Azure Container Instances with managed identity, VNet injection, and no public IP</td></tr>
+<tr><td><a href="#AZ-ACI-002">AZ-ACI-002</a></td><td>Required</td><td>Use secure environment variables or Key Vault references for secrets</td></tr>
+<tr><td><a href="#AZ-ACI-003">AZ-ACI-003</a></td><td>Recommended</td><td>Set resource limits and requests on all containers</td></tr>
+<tr><td><a href="#AZ-ACI-004">AZ-ACI-004</a></td><td>Recommended</td><td>Pull images from a private registry using managed identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,11 +64,16 @@ Deploy Azure Container Instances with managed identity, VNet injection, and no p
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ContainerRegistry/registries</span> | <span style="text-wrap:nowrap;">Container Registry</span> | Private container registry for image storage — use managed identity for image pull |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-aci</span> | Diagnostic settings to route container logs and events to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">AcrPull role</span> | RBAC role assignment granting ACI managed identity the AcrPull role on the container registry |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.ContainerRegistry/registries</td><td>Container Registry</td><td>Private container registry for image storage — use managed identity for image pull</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-aci</td><td>Diagnostic settings to route container logs and events to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>AcrPull role</td><td>RBAC role assignment granting ACI managed identity the AcrPull role on the container registry</td></tr>
+</tbody>
+</table>
 
 <hr />
 

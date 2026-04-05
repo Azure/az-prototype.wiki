@@ -5,19 +5,29 @@ Governance policies for High Availability
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Health endpoint pattern | Implement a /healthz endpoint in every service that checks all downstream dependencies (database connectivity, cache availability, external API reachability) and returns structured health status. |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Health endpoint pattern</td><td>Implement a /healthz endpoint in every service that checks all downstream dependencies (database connectivity, cache availability, external API reachability) and returns structured health status.</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Deploying all resources in a single availability zone without zone redundancy | Spread resources across availability zones 1, 2, and 3 for datacenter-level fault tolerance |
-| Using TCP health probes that only check port availability | Use HTTP/HTTPS health probes with /healthz endpoint that validates application and dependency health |
-| Relying on single-region deployment for production workloads | Deploy to at least two regions with Front Door or Traffic Manager for automatic failover |
-| Using Standard_LRS storage for production data | Use Standard_ZRS (zone-redundant) or Standard_GZRS (geo-zone-redundant) for production storage |
-| Deploying databases without geo-replication | Configure SQL failover groups, Cosmos DB multi-region, or PostgreSQL read replicas for DR |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Deploying all resources in a single availability zone without zone redundancy</td><td>Spread resources across availability zones 1, 2, and 3 for datacenter-level fault tolerance</td></tr>
+<tr><td>Using TCP health probes that only check port availability</td><td>Use HTTP/HTTPS health probes with /healthz endpoint that validates application and dependency health</td></tr>
+<tr><td>Relying on single-region deployment for production workloads</td><td>Deploy to at least two regions with Front Door or Traffic Manager for automatic failover</td></tr>
+<tr><td>Using Standard_LRS storage for production data</td><td>Use Standard_ZRS (zone-redundant) or Standard_GZRS (geo-zone-redundant) for production storage</td></tr>
+<tr><td>Deploying databases without geo-replication</td><td>Configure SQL failover groups, Cosmos DB multi-region, or PostgreSQL read replicas for DR</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,13 +41,20 @@ Governance policies for High Availability
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-REL-HA-001](#WAF-REL-HA-001)</span> | Recommended | Enable zone redundancy for ALL production PaaS services.  Every service that supports availability zones MUST be configured with zone-redundant deployment.  This is the single most impactful reliability control — it protects against datacenter-level failures with zero application changes.  Configure the exact zone properties per service type: zoneRedundant for Container Apps and Service Bus Premium; zones for AKS node pools, VMs, and Public IPs; ZRS replication for Storage; zone-redundant HA for SQL and PostgreSQL Flexible; multi-AZ writes for Cosmos DB; zone redundancy for Redis Enterprise. |
-| <span style="text-wrap:nowrap;">[WAF-REL-HA-002](#WAF-REL-HA-002)</span> | Recommended | Deploy critical workloads across multiple Azure regions using Azure Front Door or Traffic Manager for active-active or active-passive failover.  Front Door is preferred for HTTP workloads (global load balancing with WAF, SSL offload, and sub-second failover).  Traffic Manager is for non-HTTP protocols (DNS-based routing, 30-60s failover).  Each region must be independently deployable with its own data tier. |
-| <span style="text-wrap:nowrap;">[WAF-REL-HA-003](#WAF-REL-HA-003)</span> | Required | Deploy production VMs and VM Scale Sets across availability zones. Single VMs MUST specify a zones property.  VM Scale Sets MUST use zones = ["1", "2", "3"] with max spreading (platformFaultDomainCount = 1) for optimal zone distribution.  Availability sets are legacy — use zones instead for new deployments. |
-| <span style="text-wrap:nowrap;">[WAF-REL-HA-004](#WAF-REL-HA-004)</span> | Required | Configure health probes for ALL load-balanced services.  Every Load Balancer, Application Gateway, and Front Door MUST have health probes that check application-level health (not just TCP connectivity).  Use HTTP/HTTPS probes with a dedicated /healthz endpoint that validates downstream dependencies.  Probes must have appropriate intervals and thresholds to balance detection speed with false-positive avoidance. |
-| <span style="text-wrap:nowrap;">[WAF-REL-HA-005](#WAF-REL-HA-005)</span> | Recommended | Configure geo-replication for all production databases.  SQL Database must have active geo-replication or auto-failover groups to a paired region.  Cosmos DB must have multi-region writes enabled with automatic failover.  PostgreSQL Flexible must have read replicas in a secondary region.  Geo-replication provides both read scaling and disaster recovery. |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-REL-HA-001">WAF-REL-HA-001</a></td><td>Recommended</td><td>Enable zone redundancy for ALL production PaaS services.  Every service that supports availability zones MUST be configured with zone-redundant deployment.  This is the single most impactful reliability control — it protects against datacenter-level failures with zero application changes.  Configure the exact zone properties per service type: zoneRedundant for Container Apps and Service Bus Premium; zones for AKS node pools, VMs, and Public IPs; ZRS replication for Storage; zone-redundant HA for SQL and PostgreSQL Flexible; multi-AZ writes for Cosmos DB; zone redundancy for Redis Enterprise.</td></tr>
+<tr><td><a href="#WAF-REL-HA-002">WAF-REL-HA-002</a></td><td>Recommended</td><td>Deploy critical workloads across multiple Azure regions using Azure Front Door or Traffic Manager for active-active or active-passive failover.  Front Door is preferred for HTTP workloads (global load balancing with WAF, SSL offload, and sub-second failover).  Traffic Manager is for non-HTTP protocols (DNS-based routing, 30-60s failover).  Each region must be independently deployable with its own data tier.</td></tr>
+<tr><td><a href="#WAF-REL-HA-003">WAF-REL-HA-003</a></td><td>Required</td><td>Deploy production VMs and VM Scale Sets across availability zones. Single VMs MUST specify a zones property.  VM Scale Sets MUST use zones = ["1", "2", "3"] with max spreading (platformFaultDomainCount = 1) for optimal zone distribution.  Availability sets are legacy — use zones instead for new deployments.</td></tr>
+<tr><td><a href="#WAF-REL-HA-004">WAF-REL-HA-004</a></td><td>Required</td><td>Configure health probes for ALL load-balanced services.  Every Load Balancer, Application Gateway, and Front Door MUST have health probes that check application-level health (not just TCP connectivity).  Use HTTP/HTTPS probes with a dedicated /healthz endpoint that validates downstream dependencies.  Probes must have appropriate intervals and thresholds to balance detection speed with false-positive avoidance.</td></tr>
+<tr><td><a href="#WAF-REL-HA-005">WAF-REL-HA-005</a></td><td>Recommended</td><td>Configure geo-replication for all production databases.  SQL Database must have active geo-replication or auto-failover groups to a paired region.  Cosmos DB must have multi-region writes enabled with automatic failover.  PostgreSQL Flexible must have read replicas in a secondary region.  Geo-replication provides both read scaling and disaster recovery.</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -108,11 +125,16 @@ Deploy critical workloads across multiple Azure regions using Azure Front Door o
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/securityPolicies</span> | <span style="text-wrap:nowrap;">waf-security-policy</span> | WAF policy attached to Front Door endpoint for DDoS and bot protection |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateLinkServices</span> | <span style="text-wrap:nowrap;">pls-origin</span> | Private Link service for Front Door to origin connectivity (Private Link origin) |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-frontdoor</span> | Diagnostic settings for Front Door access logs and health probe logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Cdn/profiles/securityPolicies</td><td>waf-security-policy</td><td>WAF policy attached to Front Door endpoint for DDoS and bot protection</td></tr>
+<tr><td>Microsoft.Network/privateLinkServices</td><td>pls-origin</td><td>Private Link service for Front Door to origin connectivity (Private Link origin)</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-frontdoor</td><td>Diagnostic settings for Front Door access logs and health probe logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -201,10 +223,15 @@ Configure geo-replication for all production databases.  SQL Database must have 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Sql/servers</span> | <span style="text-wrap:nowrap;">sql-server</span> | Secondary SQL Server in paired region for failover group partner |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-resource</span> | Private endpoints for secondary region database servers |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-resource</span> | Diagnostic settings for replication lag monitoring and failover events |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Sql/servers</td><td>sql-server</td><td>Secondary SQL Server in paired region for failover group partner</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-resource</td><td>Private endpoints for secondary region database servers</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-resource</td><td>Diagnostic settings for replication lag monitoring and failover events</td></tr>
+</tbody>
+</table>
 
 <hr />

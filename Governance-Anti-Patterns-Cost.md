@@ -30,9 +30,16 @@ Premium/Enterprise SKU detected — use Basic or Standard tier for POC unless ex
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Web/sites</li><li>Microsoft.Web/serverfarms</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li></ul>|<ul><li>'sku_name = "p1v3"'</li><li>'sku_name = "p2v3"'</li><li>'sku_name = "p3v3"'</li><li>'sku_name = "premium"'</li></ul>|<ul><li>'sku_name = "B1"'</li><li>'sku_name = "S1"'</li><li>'sku_name = "Y1"'</li><li>'name = "Basic"'</li><li>'name = "Standard"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Web/sites</li><li>Microsoft.Web/serverfarms</li><li>Microsoft.Cache/redis</li><li>Microsoft.ServiceBus/namespaces</li></ul></td><td><ul><li>'sku_name = "p1v3"'</li><li>'sku_name = "p2v3"'</li><li>'sku_name = "p3v3"'</li><li>'sku_name = "premium"'</li></ul></td><td><ul><li>'sku_name = "B1"'</li><li>'sku_name = "S1"'</li><li>'sku_name = "Y1"'</li><li>'name = "Basic"'</li><li>'name = "Standard"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -44,9 +51,16 @@ min_replicas > 0 detected — use min_replicas = 0 for scale-to-zero in POC.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.App/containerApps</li></ul>|<ul><li>'min_replicas = 1'</li><li>'minimum_instance_count = 1'</li></ul>|<ul><li>'min_replicas = 0'</li><li>'minReplicas = 0'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.App/containerApps</li></ul></td><td><ul><li>'min_replicas = 1'</li><li>'minimum_instance_count = 1'</li></ul></td><td><ul><li>'min_replicas = 0'</li><li>'minReplicas = 0'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -58,8 +72,15 @@ Reserved capacity/instance detected — use pay-as-you-go pricing for POC worklo
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'reserved_capacity'</li><li>'reserved_instance'</li></ul>|<ul><li>'# Use pay-as-you-go pricing for POC workloads'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'reserved_capacity'</li><li>'reserved_instance'</li></ul></td><td><ul><li>'# Use pay-as-you-go pricing for POC workloads'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

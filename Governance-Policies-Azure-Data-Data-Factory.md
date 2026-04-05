@@ -5,16 +5,26 @@ Governance policies for Data Factory
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Data Factory with managed VNet and Key Vault integration | Production ADF with managed IR, private endpoints, and Key Vault for secrets |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Data Factory with managed VNet and Key Vault integration</td><td>Production ADF with managed IR, private endpoints, and Key Vault for secrets</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not store credentials in Data Factory linked service definitions | Use Key Vault linked service with managed identity for all secrets |
-| Do not use the public Azure IR for production data movement | Configure managed virtual network integration runtime |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not store credentials in Data Factory linked service definitions</td><td>Use Key Vault linked service with managed identity for all secrets</td></tr>
+<tr><td>Do not use the public Azure IR for production data movement</td><td>Configure managed virtual network integration runtime</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Data Factory
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ADF-001](#AZ-ADF-001)</span> | Required | Deploy Data Factory with managed identity, managed VNet integration, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-ADF-002](#AZ-ADF-002)</span> | Required | Configure managed virtual network for integration runtime |
-| <span style="text-wrap:nowrap;">[AZ-ADF-003](#AZ-ADF-003)</span> | Required | Use Key Vault linked service for all secrets and connection strings |
-| <span style="text-wrap:nowrap;">[AZ-ADF-004](#AZ-ADF-004)</span> | Recommended | Enable diagnostic settings for pipeline runs and activity logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ADF-001">AZ-ADF-001</a></td><td>Required</td><td>Deploy Data Factory with managed identity, managed VNet integration, and public access disabled</td></tr>
+<tr><td><a href="#AZ-ADF-002">AZ-ADF-002</a></td><td>Required</td><td>Configure managed virtual network for integration runtime</td></tr>
+<tr><td><a href="#AZ-ADF-003">AZ-ADF-003</a></td><td>Required</td><td>Use Key Vault linked service for all secrets and connection strings</td></tr>
+<tr><td><a href="#AZ-ADF-004">AZ-ADF-004</a></td><td>Recommended</td><td>Enable diagnostic settings for pipeline runs and activity logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,14 +64,19 @@ Deploy Data Factory with managed identity, managed VNet integration, and public 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-adf</span> | Private endpoint for Data Factory data plane with groupId 'dataFactory' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.datafactory.azure.net</span> | Private DNS zone for Data Factory data plane endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.adf.azure.com</span> | Private DNS zone for Data Factory portal (authoring) endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.DataFactory/factories/managedVirtualNetworks</span> | <span style="text-wrap:nowrap;">default</span> | Managed virtual network isolating integration runtime data movement traffic |
-| <span style="text-wrap:nowrap;">Microsoft.DataFactory/factories/integrationRuntimes</span> | <span style="text-wrap:nowrap;">AutoResolveIntegrationRuntime</span> | Managed VNet integration runtime for secure data movement |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-adf</span> | Diagnostic settings routing pipeline and activity logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-adf</td><td>Private endpoint for Data Factory data plane with groupId 'dataFactory'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.datafactory.azure.net</td><td>Private DNS zone for Data Factory data plane endpoint resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.adf.azure.com</td><td>Private DNS zone for Data Factory portal (authoring) endpoint resolution</td></tr>
+<tr><td>Microsoft.DataFactory/factories/managedVirtualNetworks</td><td>default</td><td>Managed virtual network isolating integration runtime data movement traffic</td></tr>
+<tr><td>Microsoft.DataFactory/factories/integrationRuntimes</td><td>AutoResolveIntegrationRuntime</td><td>Managed VNet integration runtime for secure data movement</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-adf</td><td>Diagnostic settings routing pipeline and activity logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -71,9 +93,14 @@ Configure managed virtual network for integration runtime
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints</span> | <span style="text-wrap:nowrap;">mpe-datasource</span> | Managed private endpoint connecting ADF integration runtime to data sources |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints</td><td>mpe-datasource</td><td>Managed private endpoint connecting ADF integration runtime to data sources</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -90,9 +117,14 @@ Use Key Vault linked service for all secrets and connection strings
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-secrets</span> | Key Vault storing secrets and connection strings referenced by ADF linked services |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-secrets</td><td>Key Vault storing secrets and connection strings referenced by ADF linked services</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -109,8 +141,13 @@ Enable diagnostic settings for pipeline runs and activity logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Data Factory diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Data Factory diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

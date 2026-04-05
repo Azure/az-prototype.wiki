@@ -5,16 +5,26 @@ Governance policies for Databricks
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Databricks Premium with VNet injection and private endpoints | Fully isolated Databricks workspace with no public IPs and workspace-level encryption |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Databricks Premium with VNet injection and private endpoints</td><td>Fully isolated Databricks workspace with no public IPs and workspace-level encryption</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy Databricks without VNet injection | Use customVirtualNetworkId parameter with dedicated subnets |
-| Do not use Standard SKU for production | Use Premium SKU for RBAC, audit logging, and CMK support |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy Databricks without VNet injection</td><td>Use customVirtualNetworkId parameter with dedicated subnets</td></tr>
+<tr><td>Do not use Standard SKU for production</td><td>Use Premium SKU for RBAC, audit logging, and CMK support</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Databricks
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-DBR-001](#AZ-DBR-001)</span> | Required | Deploy Databricks workspace with Premium SKU, VNet injection, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-DBR-002](#AZ-DBR-002)</span> | Required | Create two dedicated subnets delegated to Databricks with required NSG rules |
-| <span style="text-wrap:nowrap;">[AZ-DBR-003](#AZ-DBR-003)</span> | Recommended | Create private endpoints for workspace UI/API and browser authentication |
-| <span style="text-wrap:nowrap;">[AZ-DBR-004](#AZ-DBR-004)</span> | Recommended | Enable diagnostic settings for Databricks workspace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-DBR-001">AZ-DBR-001</a></td><td>Required</td><td>Deploy Databricks workspace with Premium SKU, VNet injection, and public access disabled</td></tr>
+<tr><td><a href="#AZ-DBR-002">AZ-DBR-002</a></td><td>Required</td><td>Create two dedicated subnets delegated to Databricks with required NSG rules</td></tr>
+<tr><td><a href="#AZ-DBR-003">AZ-DBR-003</a></td><td>Recommended</td><td>Create private endpoints for workspace UI/API and browser authentication</td></tr>
+<tr><td><a href="#AZ-DBR-004">AZ-DBR-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Databricks workspace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy Databricks workspace with Premium SKU, VNet injection, and public access 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">snet-dbr-public, snet-dbr-private</span> | Two delegated subnets for Databricks cluster nodes (public and private) |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-dbr</span> | NSG with Databricks-required inbound/outbound rules on both subnets |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-dbr-ui-api, pe-dbr-browser</span> | Private endpoints for Databricks workspace UI/API and browser authentication |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azuredatabricks.net</span> | Private DNS zone for Databricks workspace private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-databricks</span> | Diagnostic settings routing workspace and cluster logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>snet-dbr-public, snet-dbr-private</td><td>Two delegated subnets for Databricks cluster nodes (public and private)</td></tr>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-dbr</td><td>NSG with Databricks-required inbound/outbound rules on both subnets</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-dbr-ui-api, pe-dbr-browser</td><td>Private endpoints for Databricks workspace UI/API and browser authentication</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azuredatabricks.net</td><td>Private DNS zone for Databricks workspace private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-databricks</td><td>Diagnostic settings routing workspace and cluster logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -70,9 +92,14 @@ Create two dedicated subnets delegated to Databricks with required NSG rules
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-dbr</span> | NSG with required Databricks communication rules for delegated subnets |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-dbr</td><td>NSG with required Databricks communication rules for delegated subnets</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,10 +116,15 @@ Create private endpoints for workspace UI/API and browser authentication
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azuredatabricks.net</span> | Private DNS zone for Databricks private endpoint name resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints/privateDnsZoneGroups</span> | <span style="text-wrap:nowrap;">default</span> | DNS zone group registering Databricks private endpoint records |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azuredatabricks.net</td><td>Private DNS zone for Databricks private endpoint name resolution</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints/privateDnsZoneGroups</td><td>default</td><td>DNS zone group registering Databricks private endpoint records</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -109,8 +141,13 @@ Enable diagnostic settings for Databricks workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Databricks diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Databricks diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

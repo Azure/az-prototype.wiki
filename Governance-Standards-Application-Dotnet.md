@@ -7,13 +7,20 @@ Standards for generated .NET/C# application code, including project structure, d
 
 ### Checks (5)
 
-| Check | Description |
-| ----- | ----------- |
-| <span style="text-wrap:nowrap;">[STAN-CS-001](#STAN-CS-001)</span> | Use Azure SDK with DefaultAzureCredential: Always use DefaultAzureCredential from Azure.Identity for authenticating to Azure services.  This works with managed identity in Azure and developer credentials locally. |
-| <span style="text-wrap:nowrap;">[STAN-CS-002](#STAN-CS-002)</span> | Complete Project Structure: Every generated .NET app must include a .csproj file with all NuGet PackageReferences, a Program.cs entry point, and all model/DTO classes referenced by services.  No file may reference a type that is not defined in the generated output. |
-| <span style="text-wrap:nowrap;">[STAN-CS-003](#STAN-CS-003)</span> | Azure Functions Isolated Worker Model: All C# Azure Functions must target the .NET isolated worker model using Microsoft.Azure.Functions.Worker (not the in-process model). Must include host.json (version 2.0) and local.settings.json with all required app settings. |
-| <span style="text-wrap:nowrap;">[STAN-CS-004](#STAN-CS-004)</span> | Configuration via appsettings.json: Use IConfiguration with appsettings.json for all configuration. Never hardcode endpoints, connection strings, or secrets.  Use the Options pattern for strongly-typed settings. |
-| <span style="text-wrap:nowrap;">[STAN-CS-005](#STAN-CS-005)</span> | Dependency Injection: Use IServiceCollection for DI registration.  All services, repositories, and Azure SDK clients must be registered in Program.cs.  Use interface-based abstractions for testability. |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#STAN-CS-001">STAN-CS-001</a></td><td>Use Azure SDK with DefaultAzureCredential: Always use DefaultAzureCredential from Azure.Identity for authenticating to Azure services.  This works with managed identity in Azure and developer credentials locally.</td></tr>
+<tr><td><a href="#STAN-CS-002">STAN-CS-002</a></td><td>Complete Project Structure: Every generated .NET app must include a .csproj file with all NuGet PackageReferences, a Program.cs entry point, and all model/DTO classes referenced by services.  No file may reference a type that is not defined in the generated output.</td></tr>
+<tr><td><a href="#STAN-CS-003">STAN-CS-003</a></td><td>Azure Functions Isolated Worker Model: All C# Azure Functions must target the .NET isolated worker model using Microsoft.Azure.Functions.Worker (not the in-process model). Must include host.json (version 2.0) and local.settings.json with all required app settings.</td></tr>
+<tr><td><a href="#STAN-CS-004">STAN-CS-004</a></td><td>Configuration via appsettings.json: Use IConfiguration with appsettings.json for all configuration. Never hardcode endpoints, connection strings, or secrets.  Use the Options pattern for strongly-typed settings.</td></tr>
+<tr><td><a href="#STAN-CS-005">STAN-CS-005</a></td><td>Dependency Injection: Use IServiceCollection for DI registration.  All services, repositories, and Azure SDK clients must be registered in Program.cs.  Use interface-based abstractions for testability.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

@@ -5,16 +5,26 @@ Governance policies for Azure Ai Search
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Azure AI Search with private endpoint and RBAC | Secure search service with no public access, managed identity, and private connectivity |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Azure AI Search with private endpoint and RBAC</td><td>Secure search service with no public access, managed identity, and private connectivity</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use API key authentication for Azure AI Search | Set disableLocalAuth=true and use RBAC with Search Index Data Reader/Contributor roles |
-| Do not leave publicNetworkAccess enabled | Set publicNetworkAccess to disabled and use private endpoints |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use API key authentication for Azure AI Search</td><td>Set disableLocalAuth=true and use RBAC with Search Index Data Reader/Contributor roles</td></tr>
+<tr><td>Do not leave publicNetworkAccess enabled</td><td>Set publicNetworkAccess to disabled and use private endpoints</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,11 +35,18 @@ Governance policies for Azure Ai Search
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AIS-001](#AZ-AIS-001)</span> | Required | Deploy Azure AI Search with managed identity, disabled API key auth, and no public access |
-| <span style="text-wrap:nowrap;">[AZ-AIS-002](#AZ-AIS-002)</span> | Recommended | Configure semantic ranking and vector search with appropriate dimensions |
-| <span style="text-wrap:nowrap;">[AZ-AIS-003](#AZ-AIS-003)</span> | Recommended | Enable customer-managed key encryption for indexes containing sensitive data |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AIS-001">AZ-AIS-001</a></td><td>Required</td><td>Deploy Azure AI Search with managed identity, disabled API key auth, and no public access</td></tr>
+<tr><td><a href="#AZ-AIS-002">AZ-AIS-002</a></td><td>Recommended</td><td>Configure semantic ranking and vector search with appropriate dimensions</td></tr>
+<tr><td><a href="#AZ-AIS-003">AZ-AIS-003</a></td><td>Recommended</td><td>Enable customer-managed key encryption for indexes containing sensitive data</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -46,12 +63,17 @@ Deploy Azure AI Search with managed identity, disabled API key auth, and no publ
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-search</span> | Private endpoint for Azure AI Search to eliminate public network exposure |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.search.windows.net</span> | Private DNS zone for Azure AI Search private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-search</span> | Diagnostic settings to route operational and query logs to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Search Index Data Reader / Contributor</span> | RBAC role assignment granting consuming identity the appropriate Search data-plane role |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-search</td><td>Private endpoint for Azure AI Search to eliminate public network exposure</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.search.windows.net</td><td>Private DNS zone for Azure AI Search private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-search</td><td>Diagnostic settings to route operational and query logs to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Search Index Data Reader / Contributor</td><td>RBAC role assignment granting consuming identity the appropriate Search data-plane role</td></tr>
+</tbody>
+</table>
 
 <hr />
 

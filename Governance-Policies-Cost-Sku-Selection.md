@@ -5,17 +5,27 @@ Governance policies for Sku Selection
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Environment-tiered SKU selection | Select SKUs based on environment: dev/POC uses lowest viable tier, production uses appropriate performance tier with redundancy |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Environment-tiered SKU selection</td><td>Select SKUs based on environment: dev/POC uses lowest viable tier, production uses appropriate performance tier with redundancy</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use the same SKU for dev and production environments | Use tiered SKU selection — burstable/basic/consumption for dev, standard/premium for production |
-| Do not select SKUs based solely on feature availability | Balance features against cost — many premium features are unnecessary for POC validation |
-| Do not use Classic or deprecated resource types | Use current-generation resource types (StorageV2, Gen5 SQL, Flexible PostgreSQL) |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use the same SKU for dev and production environments</td><td>Use tiered SKU selection — burstable/basic/consumption for dev, standard/premium for production</td></tr>
+<tr><td>Do not select SKUs based solely on feature availability</td><td>Balance features against cost — many premium features are unnecessary for POC validation</td></tr>
+<tr><td>Do not use Classic or deprecated resource types</td><td>Use current-generation resource types (StorageV2, Gen5 SQL, Flexible PostgreSQL)</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -29,13 +39,20 @@ Governance policies for Sku Selection
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-COST-SKU-001](#WAF-COST-SKU-001)</span> | Required | Select appropriate compute SKU based on environment tier — B-series for dev/POC, D-series for production |
-| <span style="text-wrap:nowrap;">[WAF-COST-SKU-002](#WAF-COST-SKU-002)</span> | Required | Select appropriate database SKU based on environment tier — serverless/burstable for dev, provisioned/GP for production |
-| <span style="text-wrap:nowrap;">[WAF-COST-SKU-003](#WAF-COST-SKU-003)</span> | Required | Select appropriate storage redundancy — LRS for dev/POC, GRS or ZRS for production; use tiered access (Hot/Cool/Archive) |
-| <span style="text-wrap:nowrap;">[WAF-COST-SKU-004](#WAF-COST-SKU-004)</span> | Required | Select appropriate networking SKU — Basic for dev/POC, Standard for production |
-| <span style="text-wrap:nowrap;">[WAF-COST-SKU-005](#WAF-COST-SKU-005)</span> | Required | Select appropriate cache SKU — Basic C0 for dev/POC, Standard C1+ for staging, Premium for production clustering |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-COST-SKU-001">WAF-COST-SKU-001</a></td><td>Required</td><td>Select appropriate compute SKU based on environment tier — B-series for dev/POC, D-series for production</td></tr>
+<tr><td><a href="#WAF-COST-SKU-002">WAF-COST-SKU-002</a></td><td>Required</td><td>Select appropriate database SKU based on environment tier — serverless/burstable for dev, provisioned/GP for production</td></tr>
+<tr><td><a href="#WAF-COST-SKU-003">WAF-COST-SKU-003</a></td><td>Required</td><td>Select appropriate storage redundancy — LRS for dev/POC, GRS or ZRS for production; use tiered access (Hot/Cool/Archive)</td></tr>
+<tr><td><a href="#WAF-COST-SKU-004">WAF-COST-SKU-004</a></td><td>Required</td><td>Select appropriate networking SKU — Basic for dev/POC, Standard for production</td></tr>
+<tr><td><a href="#WAF-COST-SKU-005">WAF-COST-SKU-005</a></td><td>Required</td><td>Select appropriate cache SKU — Basic C0 for dev/POC, Standard C1+ for staging, Premium for production clustering</td></tr>
+</tbody>
+</table>
 
 <hr />
 

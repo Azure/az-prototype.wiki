@@ -31,9 +31,16 @@ SQL authentication with username/password detected — use Microsoft Entra (Azur
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Sql/servers</li></ul>|<ul><li>'sql authentication'</li><li>'username/password'</li><li>'sql_login'</li><li>'administrator_login_password'</li></ul>|<ul><li>'azureADOnlyAuthentication = true'</li><li>'# Use Microsoft Entra authentication with managed identity'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Sql/servers</li></ul></td><td><ul><li>'sql authentication'</li><li>'username/password'</li><li>'sql_login'</li><li>'administrator_login_password'</li></ul></td><td><ul><li>'azureADOnlyAuthentication = true'</li><li>'# Use Microsoft Entra authentication with managed identity'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -45,9 +52,16 @@ Key Vault using access policies — switch to RBAC authorization model (enableRb
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.KeyVault/vaults</li></ul>|<ul><li>'access_policy {'</li><li>'access_policy ='</li><li>'access policies'</li></ul>|<ul><li>'enableRbacAuthorization = true'</li><li>'# Use RBAC authorization model, not access policies'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.KeyVault/vaults</li></ul></td><td><ul><li>'access_policy {'</li><li>'access_policy ='</li><li>'access policies'</li></ul></td><td><ul><li>'enableRbacAuthorization = true'</li><li>'# Use RBAC authorization model, not access policies'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -59,9 +73,16 @@ SAS token detected — use managed identity with appropriate RBAC role instead.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li></ul>|<ul><li>'shared_access_policy'</li><li>'sas_token'</li><li>'sas_policy'</li><li>'generate_sas'</li><li>'listAccountSas'</li><li>'listServiceSas'</li><li>'SharedAccessSignature'</li></ul>|<ul><li>'# Use managed identity with RBAC role assignment'</li><li>'DefaultAzureCredential()'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li></ul></td><td><ul><li>'shared_access_policy'</li><li>'sas_token'</li><li>'sas_policy'</li><li>'generate_sas'</li><li>'listAccountSas'</li><li>'listServiceSas'</li><li>'SharedAccessSignature'</li></ul></td><td><ul><li>'# Use managed identity with RBAC role assignment'</li><li>'DefaultAzureCredential()'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -73,8 +94,15 @@ Cosmos DB local authentication detected — disable local auth and use Entra RBA
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'primary_key'</li><li>'primary_readonly_key'</li><li>'listKeys('</li><li>'AccountKey='</li></ul>|<ul><li>'disableLocalAuth = true'</li><li>'# Use Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments for data-plane RBAC'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.DocumentDB/databaseAccounts</li></ul></td><td><ul><li>'primary_key'</li><li>'primary_readonly_key'</li><li>'listKeys('</li><li>'AccountKey='</li></ul></td><td><ul><li>'disableLocalAuth = true'</li><li>'# Use Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments for data-plane RBAC'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

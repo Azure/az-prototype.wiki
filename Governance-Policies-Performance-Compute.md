@@ -5,19 +5,29 @@ Governance policies for Compute Optimization
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Right-sized container resources | Define CPU/memory based on workload type: API (0.5 CPU/1Gi), worker (0.25 CPU/0.5Gi), data processing (1.0 CPU/2Gi) |
-| Async request-reply pattern | API returns 202 Accepted with status URL; background worker processes via Service Bus; status endpoint returns progress |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Right-sized container resources</td><td>Define CPU/memory based on workload type: API (0.5 CPU/1Gi), worker (0.25 CPU/0.5Gi), data processing (1.0 CPU/2Gi)</td></tr>
+<tr><td>Async request-reply pattern</td><td>API returns 202 Accepted with status URL; background worker processes via Service Bus; status endpoint returns progress</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not run long-running operations in HTTP request handlers | Enqueue to Service Bus and process asynchronously; return 202 Accepted with a status URL |
-| Do not deploy containers or pods without resource limits | Define explicit CPU and memory requests/limits based on workload profiling |
-| Do not deploy directly to production App Service slot | Deploy to staging slot, warm up, then swap to production for zero-downtime deployment |
-| Do not use default Azure Functions host.json settings | Configure timeout, concurrency, batching, and sampling based on workload requirements |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not run long-running operations in HTTP request handlers</td><td>Enqueue to Service Bus and process asynchronously; return 202 Accepted with a status URL</td></tr>
+<tr><td>Do not deploy containers or pods without resource limits</td><td>Define explicit CPU and memory requests/limits based on workload profiling</td></tr>
+<tr><td>Do not deploy directly to production App Service slot</td><td>Deploy to staging slot, warm up, then swap to production for zero-downtime deployment</td></tr>
+<tr><td>Do not use default Azure Functions host.json settings</td><td>Configure timeout, concurrency, batching, and sampling based on workload requirements</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,13 +41,20 @@ Governance policies for Compute Optimization
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-PERF-COMP-001](#WAF-PERF-COMP-001)</span> | Required | Define explicit CPU and memory resource limits for Container Apps — prevent unbounded resource consumption and noisy neighbor issues |
-| <span style="text-wrap:nowrap;">[WAF-PERF-COMP-002](#WAF-PERF-COMP-002)</span> | Recommended | Configure App Service per-app scaling and deployment slots for density optimization and zero-downtime deployments |
-| <span style="text-wrap:nowrap;">[WAF-PERF-COMP-003](#WAF-PERF-COMP-003)</span> | Required | Define Kubernetes pod resource requests and limits for AKS workloads — prevent scheduling issues and resource contention |
-| <span style="text-wrap:nowrap;">[WAF-PERF-COMP-004](#WAF-PERF-COMP-004)</span> | Required | Configure Azure Functions timeout, concurrency, and batching settings in host.json |
-| <span style="text-wrap:nowrap;">[WAF-PERF-COMP-005](#WAF-PERF-COMP-005)</span> | Required | Offload long-running operations to asynchronous processing with queues and background workers |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-PERF-COMP-001">WAF-PERF-COMP-001</a></td><td>Required</td><td>Define explicit CPU and memory resource limits for Container Apps — prevent unbounded resource consumption and noisy neighbor issues</td></tr>
+<tr><td><a href="#WAF-PERF-COMP-002">WAF-PERF-COMP-002</a></td><td>Recommended</td><td>Configure App Service per-app scaling and deployment slots for density optimization and zero-downtime deployments</td></tr>
+<tr><td><a href="#WAF-PERF-COMP-003">WAF-PERF-COMP-003</a></td><td>Required</td><td>Define Kubernetes pod resource requests and limits for AKS workloads — prevent scheduling issues and resource contention</td></tr>
+<tr><td><a href="#WAF-PERF-COMP-004">WAF-PERF-COMP-004</a></td><td>Required</td><td>Configure Azure Functions timeout, concurrency, and batching settings in host.json</td></tr>
+<tr><td><a href="#WAF-PERF-COMP-005">WAF-PERF-COMP-005</a></td><td>Required</td><td>Offload long-running operations to asynchronous processing with queues and background workers</td></tr>
+</tbody>
+</table>
 
 <hr />
 

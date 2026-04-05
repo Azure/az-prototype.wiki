@@ -5,18 +5,28 @@ Governance policies for Scaling
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Environment-aware autoscale configuration | Dev/POC uses aggressive scale-down with low maximums; production uses higher minimums with zone-redundant capacity |
-| Spot VM cost optimization | Use spot VMs for interruptible workloads in dev/POC to achieve up to 90% cost savings |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Environment-aware autoscale configuration</td><td>Dev/POC uses aggressive scale-down with low maximums; production uses higher minimums with zone-redundant capacity</td></tr>
+<tr><td>Spot VM cost optimization</td><td>Use spot VMs for interruptible workloads in dev/POC to achieve up to 90% cost savings</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy compute resources with fixed instance counts | Configure autoscale with appropriate min/max and metrics-based scaling rules |
-| Do not use the same scale configuration for dev and production | Use lower minimums, lower maximums, and scale-to-zero where possible in dev |
-| Do not scale on a single metric | Use CPU as the primary trigger; add memory, queue depth, or HTTP connections as secondary triggers |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy compute resources with fixed instance counts</td><td>Configure autoscale with appropriate min/max and metrics-based scaling rules</td></tr>
+<tr><td>Do not use the same scale configuration for dev and production</td><td>Use lower minimums, lower maximums, and scale-to-zero where possible in dev</td></tr>
+<tr><td>Do not scale on a single metric</td><td>Use CPU as the primary trigger; add memory, queue depth, or HTTP connections as secondary triggers</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,13 +40,20 @@ Governance policies for Scaling
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-COST-SCALE-001](#WAF-COST-SCALE-001)</span> | Required | Configure App Service autoscale with CPU-based rules — scale out at >70%, scale in at <30%, with cooldown periods |
-| <span style="text-wrap:nowrap;">[WAF-COST-SCALE-002](#WAF-COST-SCALE-002)</span> | Required | Configure Container Apps scaling rules with appropriate min/max replicas and HTTP/custom scaling triggers |
-| <span style="text-wrap:nowrap;">[WAF-COST-SCALE-003](#WAF-COST-SCALE-003)</span> | Required | Configure VMSS autoscale profiles with CPU-based rules and scheduled profiles for predictable workloads |
-| <span style="text-wrap:nowrap;">[WAF-COST-SCALE-004](#WAF-COST-SCALE-004)</span> | Required | Configure database autoscale — Cosmos DB autoscale maxThroughput for production, SQL elastic pools for multi-database workloads |
-| <span style="text-wrap:nowrap;">[WAF-COST-SCALE-005](#WAF-COST-SCALE-005)</span> | Required | Configure AKS cluster autoscaler with appropriate node pool settings — spot nodes for dev, on-demand for production |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-COST-SCALE-001">WAF-COST-SCALE-001</a></td><td>Required</td><td>Configure App Service autoscale with CPU-based rules — scale out at >70%, scale in at <30%, with cooldown periods</td></tr>
+<tr><td><a href="#WAF-COST-SCALE-002">WAF-COST-SCALE-002</a></td><td>Required</td><td>Configure Container Apps scaling rules with appropriate min/max replicas and HTTP/custom scaling triggers</td></tr>
+<tr><td><a href="#WAF-COST-SCALE-003">WAF-COST-SCALE-003</a></td><td>Required</td><td>Configure VMSS autoscale profiles with CPU-based rules and scheduled profiles for predictable workloads</td></tr>
+<tr><td><a href="#WAF-COST-SCALE-004">WAF-COST-SCALE-004</a></td><td>Required</td><td>Configure database autoscale — Cosmos DB autoscale maxThroughput for production, SQL elastic pools for multi-database workloads</td></tr>
+<tr><td><a href="#WAF-COST-SCALE-005">WAF-COST-SCALE-005</a></td><td>Required</td><td>Configure AKS cluster autoscaler with appropriate node pool settings — spot nodes for dev, on-demand for production</td></tr>
+</tbody>
+</table>
 
 <hr />
 

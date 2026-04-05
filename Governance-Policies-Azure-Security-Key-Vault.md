@@ -5,17 +5,27 @@ Governance policies for Key Vault
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Key Vault with RBAC and private endpoint | Complete Key Vault deployment with RBAC authorization, soft-delete, purge protection, private endpoint, diagnostics, and role assignments |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Key Vault with RBAC and private endpoint</td><td>Complete Key Vault deployment with RBAC authorization, soft-delete, purge protection, private endpoint, diagnostics, and role assignments</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use access policies for authorization | Set enableRbacAuthorization = true and use role assignments |
-| Do not disable soft-delete or purge protection | Keep both enabled with at least 90-day retention |
-| Do not use service principal secrets to access Key Vault | Use managed identity with Key Vault RBAC roles |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use access policies for authorization</td><td>Set enableRbacAuthorization = true and use role assignments</td></tr>
+<tr><td>Do not disable soft-delete or purge protection</td><td>Keep both enabled with at least 90-day retention</td></tr>
+<tr><td>Do not use service principal secrets to access Key Vault</td><td>Use managed identity with Key Vault RBAC roles</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -27,10 +37,17 @@ Governance policies for Key Vault
 
 ### Checks (2)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-KV-001](#AZ-KV-001)</span> | Required | Create Key Vault with RBAC authorization, soft-delete, purge protection, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-KV-002](#AZ-KV-002)</span> | Required | Assign Key Vault RBAC roles to application identities |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-KV-001">AZ-KV-001</a></td><td>Required</td><td>Create Key Vault with RBAC authorization, soft-delete, purge protection, and public access disabled</td></tr>
+<tr><td><a href="#AZ-KV-002">AZ-KV-002</a></td><td>Required</td><td>Assign Key Vault RBAC roles to application identities</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,11 +64,16 @@ Create Key Vault with RBAC authorization, soft-delete, purge protection, and pub
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-keyvault</span> | Private endpoint for Key Vault — required when publicNetworkAccess is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.vaultcore.azure.net</span> | Private DNS zone for Key Vault private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-keyvault</span> | Diagnostic settings for Key Vault to Log Analytics — audit trail for secret access and key operations |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-keyvault</td><td>Private endpoint for Key Vault — required when publicNetworkAccess is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.vaultcore.azure.net</td><td>Private DNS zone for Key Vault private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-keyvault</td><td>Diagnostic settings for Key Vault to Log Analytics — audit trail for secret access and key operations</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -68,9 +90,14 @@ Assign Key Vault RBAC roles to application identities
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Key Vault Secrets User</span> | Key Vault Secrets User role (4633458b-17de-408a-b874-0445c86b69e6) for reading secrets |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Key Vault Crypto User</span> | Key Vault Crypto User role (12338af0-0e69-4776-bea7-57ae8d297424) for cryptographic operations — ONLY required when the architecture uses key encrypt/decrypt/wrap/unwrap operations |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Key Vault Secrets User</td><td>Key Vault Secrets User role (4633458b-17de-408a-b874-0445c86b69e6) for reading secrets</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Key Vault Crypto User</td><td>Key Vault Crypto User role (12338af0-0e69-4776-bea7-57ae8d297424) for cryptographic operations — ONLY required when the architecture uses key encrypt/decrypt/wrap/unwrap operations</td></tr>
+</tbody>
+</table>
 
 <hr />

@@ -5,17 +5,27 @@ Governance policies for Functions
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Function App with managed identity and Key Vault references | Standard Function App deployment with identity-based storage, Key Vault secret references, and monitoring |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Function App with managed identity and Key Vault references</td><td>Standard Function App deployment with identity-based storage, Key Vault secret references, and monitoring</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not store connection strings in Function App Settings as plaintext | Use Key Vault references: @Microsoft.KeyVault(SecretUri=...) |
-| Do not use Consumption plan when VNet integration is required | Use Premium plan (EP1+) or App Service plan for VNet-integrated functions |
-| Do not use in-process model for C# functions | Use isolated worker model with Microsoft.Azure.Functions.Worker.Sdk |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not store connection strings in Function App Settings as plaintext</td><td>Use Key Vault references: @Microsoft.KeyVault(SecretUri=...)</td></tr>
+<tr><td>Do not use Consumption plan when VNet integration is required</td><td>Use Premium plan (EP1+) or App Service plan for VNet-integrated functions</td></tr>
+<tr><td>Do not use in-process model for C# functions</td><td>Use isolated worker model with Microsoft.Azure.Functions.Worker.Sdk</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,17 +40,24 @@ Governance policies for Functions
 
 ### Checks (9)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-FN-001](#AZ-FN-001)</span> | Required | Create Azure Functions app with HTTPS-only, TLS 1.2, managed identity, and Key Vault references |
-| <span style="text-wrap:nowrap;">[AZ-FN-002](#AZ-FN-002)</span> | Required | C# Azure Functions must use the isolated worker model (not in-process) |
-| <span style="text-wrap:nowrap;">[AZ-FN-003](#AZ-FN-003)</span> | Recommended | Use Consumption plan for event-driven, variable workloads; Premium for VNet or sustained load |
-| <span style="text-wrap:nowrap;">[AZ-FN-004](#AZ-FN-004)</span> | Recommended | Enable Application Insights for function monitoring and distributed tracing |
-| <span style="text-wrap:nowrap;">[AZ-FN-005](#AZ-FN-005)</span> | Recommended | Use durable functions or Service Bus for long-running orchestrations |
-| <span style="text-wrap:nowrap;">[AZ-FN-006](#AZ-FN-006)</span> | Recommended | Use Premium plan (EP1+) or Flex Consumption when VNet integration is required |
-| <span style="text-wrap:nowrap;">[AZ-FN-007](#AZ-FN-007)</span> | Recommended | Enable availability zone support for critical function apps |
-| <span style="text-wrap:nowrap;">[AZ-FN-008](#AZ-FN-008)</span> | Recommended | Configure automatic retries for transient errors on function triggers |
-| <span style="text-wrap:nowrap;">[AZ-FN-009](#AZ-FN-009)</span> | Recommended | Enable diagnostic settings to Log Analytics workspace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-FN-001">AZ-FN-001</a></td><td>Required</td><td>Create Azure Functions app with HTTPS-only, TLS 1.2, managed identity, and Key Vault references</td></tr>
+<tr><td><a href="#AZ-FN-002">AZ-FN-002</a></td><td>Required</td><td>C# Azure Functions must use the isolated worker model (not in-process)</td></tr>
+<tr><td><a href="#AZ-FN-003">AZ-FN-003</a></td><td>Recommended</td><td>Use Consumption plan for event-driven, variable workloads; Premium for VNet or sustained load</td></tr>
+<tr><td><a href="#AZ-FN-004">AZ-FN-004</a></td><td>Recommended</td><td>Enable Application Insights for function monitoring and distributed tracing</td></tr>
+<tr><td><a href="#AZ-FN-005">AZ-FN-005</a></td><td>Recommended</td><td>Use durable functions or Service Bus for long-running orchestrations</td></tr>
+<tr><td><a href="#AZ-FN-006">AZ-FN-006</a></td><td>Recommended</td><td>Use Premium plan (EP1+) or Flex Consumption when VNet integration is required</td></tr>
+<tr><td><a href="#AZ-FN-007">AZ-FN-007</a></td><td>Recommended</td><td>Enable availability zone support for critical function apps</td></tr>
+<tr><td><a href="#AZ-FN-008">AZ-FN-008</a></td><td>Recommended</td><td>Configure automatic retries for transient errors on function triggers</td></tr>
+<tr><td><a href="#AZ-FN-009">AZ-FN-009</a></td><td>Recommended</td><td>Enable diagnostic settings to Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -161,8 +178,13 @@ Enable diagnostic settings to Log Analytics workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-function-app</span> | Diagnostic settings for Function App to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-function-app</td><td>Diagnostic settings for Function App to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />

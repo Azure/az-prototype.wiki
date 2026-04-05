@@ -5,16 +5,26 @@ Governance policies for Recovery Services
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Recovery Services vault with GRS, soft delete, and private endpoint | Production Recovery Services vault with geo-redundancy, immutability, and private connectivity |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Recovery Services vault with GRS, soft delete, and private endpoint</td><td>Production Recovery Services vault with geo-redundancy, immutability, and private connectivity</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use locally redundant storage for production Recovery Services vaults | Use GeoRedundant storage and enable cross-region restore |
-| Do not disable soft delete or enhanced security | Keep both enabled for ransomware protection and accidental deletion recovery |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use locally redundant storage for production Recovery Services vaults</td><td>Use GeoRedundant storage and enable cross-region restore</td></tr>
+<tr><td>Do not disable soft delete or enhanced security</td><td>Keep both enabled for ransomware protection and accidental deletion recovery</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,13 +35,20 @@ Governance policies for Recovery Services
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-RSV-001](#AZ-RSV-001)</span> | Required | Deploy Recovery Services vault with geo-redundant storage, soft delete, and immutability |
-| <span style="text-wrap:nowrap;">[AZ-RSV-002](#AZ-RSV-002)</span> | Required | Configure storage replication as geo-redundant before protecting any items |
-| <span style="text-wrap:nowrap;">[AZ-RSV-003](#AZ-RSV-003)</span> | Required | Create backup policies with daily backups and appropriate retention tiers |
-| <span style="text-wrap:nowrap;">[AZ-RSV-004](#AZ-RSV-004)</span> | Recommended | Create private endpoint for Recovery Services vault |
-| <span style="text-wrap:nowrap;">[AZ-RSV-005](#AZ-RSV-005)</span> | Recommended | Enable diagnostic settings for Recovery Services vault |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-RSV-001">AZ-RSV-001</a></td><td>Required</td><td>Deploy Recovery Services vault with geo-redundant storage, soft delete, and immutability</td></tr>
+<tr><td><a href="#AZ-RSV-002">AZ-RSV-002</a></td><td>Required</td><td>Configure storage replication as geo-redundant before protecting any items</td></tr>
+<tr><td><a href="#AZ-RSV-003">AZ-RSV-003</a></td><td>Required</td><td>Create backup policies with daily backups and appropriate retention tiers</td></tr>
+<tr><td><a href="#AZ-RSV-004">AZ-RSV-004</a></td><td>Recommended</td><td>Create private endpoint for Recovery Services vault</td></tr>
+<tr><td><a href="#AZ-RSV-005">AZ-RSV-005</a></td><td>Recommended</td><td>Enable diagnostic settings for Recovery Services vault</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,13 +65,18 @@ Deploy Recovery Services vault with geo-redundant storage, soft delete, and immu
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.RecoveryServices/vaults/backupPolicies</span> | <span style="text-wrap:nowrap;">daily-vm-policy</span> | Backup schedule and retention policy defining RPO and recovery tiers |
-| <span style="text-wrap:nowrap;">Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems</span> | <span style="text-wrap:nowrap;">protected-vm</span> | Protected item registering a VM or resource for backup in the vault |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-recovery-vault</span> | Private endpoint for Recovery Services vault with groupId 'AzureBackup' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.{region}.backup.windowsazure.com</span> | Private DNS zone for Recovery Services vault backup endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-recovery-vault</span> | Diagnostic settings routing backup job and alert logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.RecoveryServices/vaults/backupPolicies</td><td>daily-vm-policy</td><td>Backup schedule and retention policy defining RPO and recovery tiers</td></tr>
+<tr><td>Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems</td><td>protected-vm</td><td>Protected item registering a VM or resource for backup in the vault</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-recovery-vault</td><td>Private endpoint for Recovery Services vault with groupId 'AzureBackup'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.{region}.backup.windowsazure.com</td><td>Private DNS zone for Recovery Services vault backup endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-recovery-vault</td><td>Diagnostic settings routing backup job and alert logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -84,9 +106,14 @@ Create backup policies with daily backups and appropriate retention tiers
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.RecoveryServices/vaults</span> | <span style="text-wrap:nowrap;">recovery-vault</span> | Parent Recovery Services vault that owns this backup policy |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.RecoveryServices/vaults</td><td>recovery-vault</td><td>Parent Recovery Services vault that owns this backup policy</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -103,11 +130,16 @@ Create private endpoint for Recovery Services vault
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.{region}.backup.windowsazure.com</span> | Private DNS zone for Recovery Services vault backup endpoint |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.blob.core.windows.net</span> | Private DNS zone for backup data storage blob endpoint |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.queue.core.windows.net</span> | Private DNS zone for backup communication queue endpoint |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.{region}.backup.windowsazure.com</td><td>Private DNS zone for Recovery Services vault backup endpoint</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.blob.core.windows.net</td><td>Private DNS zone for backup data storage blob endpoint</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.queue.core.windows.net</td><td>Private DNS zone for backup communication queue endpoint</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -124,8 +156,13 @@ Enable diagnostic settings for Recovery Services vault
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Recovery Services diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Recovery Services diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

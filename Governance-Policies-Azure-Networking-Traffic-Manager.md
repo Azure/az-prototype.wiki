@@ -5,16 +5,26 @@ Governance policies for Traffic Manager
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Traffic Manager with Performance routing and HTTPS monitoring | Multi-region failover with Performance routing and health probes |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Traffic Manager with Performance routing and HTTPS monitoring</td><td>Multi-region failover with Performance routing and health probes</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use HTTP health monitoring for production endpoints | Always use HTTPS monitoring with a proper health check path |
-| Do not use Traffic Manager with a single endpoint | Use at least two endpoints in different regions for high availability |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use HTTP health monitoring for production endpoints</td><td>Always use HTTPS monitoring with a proper health check path</td></tr>
+<tr><td>Do not use Traffic Manager with a single endpoint</td><td>Use at least two endpoints in different regions for high availability</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Traffic Manager
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-TM-001](#AZ-TM-001)</span> | Required | Configure Traffic Manager profile with appropriate routing method and HTTPS monitoring |
-| <span style="text-wrap:nowrap;">[AZ-TM-002](#AZ-TM-002)</span> | Required | Configure endpoints with proper priority and geographic constraints |
-| <span style="text-wrap:nowrap;">[AZ-TM-003](#AZ-TM-003)</span> | Recommended | Enable diagnostic settings for Traffic Manager profile |
-| <span style="text-wrap:nowrap;">[AZ-TM-004](#AZ-TM-004)</span> | Recommended | Use nested profiles for complex routing topologies |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-TM-001">AZ-TM-001</a></td><td>Required</td><td>Configure Traffic Manager profile with appropriate routing method and HTTPS monitoring</td></tr>
+<tr><td><a href="#AZ-TM-002">AZ-TM-002</a></td><td>Required</td><td>Configure endpoints with proper priority and geographic constraints</td></tr>
+<tr><td><a href="#AZ-TM-003">AZ-TM-003</a></td><td>Recommended</td><td>Enable diagnostic settings for Traffic Manager profile</td></tr>
+<tr><td><a href="#AZ-TM-004">AZ-TM-004</a></td><td>Recommended</td><td>Use nested profiles for complex routing topologies</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,11 +64,16 @@ Configure Traffic Manager profile with appropriate routing method and HTTPS moni
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/trafficManagerProfiles/azureEndpoints</span> | <span style="text-wrap:nowrap;">ep-azure</span> | Azure endpoint definitions |
-| <span style="text-wrap:nowrap;">Microsoft.Network/trafficManagerProfiles/externalEndpoints</span> | <span style="text-wrap:nowrap;">ep-external</span> | External endpoint definitions |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-udr</span> | Route logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/trafficManagerProfiles/azureEndpoints</td><td>ep-azure</td><td>Azure endpoint definitions</td></tr>
+<tr><td>Microsoft.Network/trafficManagerProfiles/externalEndpoints</td><td>ep-external</td><td>External endpoint definitions</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-udr</td><td>Route logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -68,10 +90,15 @@ Configure endpoints with proper priority and geographic constraints
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/trafficManagerProfiles</span> | <span style="text-wrap:nowrap;">tm-profile</span> | Parent profile |
-| <span style="text-wrap:nowrap;">Microsoft.Web/sites</span> | <span style="text-wrap:nowrap;">app</span> | Target resources |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/trafficManagerProfiles</td><td>tm-profile</td><td>Parent profile</td></tr>
+<tr><td>Microsoft.Web/sites</td><td>app</td><td>Target resources</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -88,9 +115,14 @@ Enable diagnostic settings for Traffic Manager profile
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -107,8 +139,13 @@ Use nested profiles for complex routing topologies
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/trafficManagerProfiles</span> | <span style="text-wrap:nowrap;">tm-child</span> | Child profile |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/trafficManagerProfiles</td><td>tm-child</td><td>Child profile</td></tr>
+</tbody>
+</table>
 
 <hr />

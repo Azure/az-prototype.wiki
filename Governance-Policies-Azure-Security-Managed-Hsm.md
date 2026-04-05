@@ -5,17 +5,27 @@ Governance policies for Managed Hsm
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Managed HSM with private endpoint and dual control | FIPS 140-2 Level 3 HSM with private access, soft delete, purge protection, and role separation |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Managed HSM with private endpoint and dual control</td><td>FIPS 140-2 Level 3 HSM with private access, soft delete, purge protection, and role separation</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy HSM with a single administrator | Specify at least 3 initialAdminObjectIds for quorum-based administration |
-| Do not disable soft delete or purge protection | Always enable both with softDeleteRetentionInDays set to 90 |
-| Do not combine Crypto Officer and Crypto User on the same identity | Use separate identities for key management (Officer) and key usage (User) |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy HSM with a single administrator</td><td>Specify at least 3 initialAdminObjectIds for quorum-based administration</td></tr>
+<tr><td>Do not disable soft delete or purge protection</td><td>Always enable both with softDeleteRetentionInDays set to 90</td></tr>
+<tr><td>Do not combine Crypto Officer and Crypto User on the same identity</td><td>Use separate identities for key management (Officer) and key usage (User)</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,13 +36,20 @@ Governance policies for Managed Hsm
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-HSM-001](#AZ-HSM-001)</span> | Required | Deploy Managed HSM with multiple administrators, RBAC authorization, and no public access |
-| <span style="text-wrap:nowrap;">[AZ-HSM-002](#AZ-HSM-002)</span> | Required | Enable soft delete with 90-day retention and purge protection |
-| <span style="text-wrap:nowrap;">[AZ-HSM-003](#AZ-HSM-003)</span> | Required | Download and securely store the security domain immediately after HSM activation |
-| <span style="text-wrap:nowrap;">[AZ-HSM-004](#AZ-HSM-004)</span> | Required | Separate Crypto Officer and Crypto User roles — enforce dual control |
-| <span style="text-wrap:nowrap;">[AZ-HSM-005](#AZ-HSM-005)</span> | Recommended | Enable diagnostic logging for all key operations to Log Analytics |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-HSM-001">AZ-HSM-001</a></td><td>Required</td><td>Deploy Managed HSM with multiple administrators, RBAC authorization, and no public access</td></tr>
+<tr><td><a href="#AZ-HSM-002">AZ-HSM-002</a></td><td>Required</td><td>Enable soft delete with 90-day retention and purge protection</td></tr>
+<tr><td><a href="#AZ-HSM-003">AZ-HSM-003</a></td><td>Required</td><td>Download and securely store the security domain immediately after HSM activation</td></tr>
+<tr><td><a href="#AZ-HSM-004">AZ-HSM-004</a></td><td>Required</td><td>Separate Crypto Officer and Crypto User roles — enforce dual control</td></tr>
+<tr><td><a href="#AZ-HSM-005">AZ-HSM-005</a></td><td>Recommended</td><td>Enable diagnostic logging for all key operations to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -49,12 +66,17 @@ Deploy Managed HSM with multiple administrators, RBAC authorization, and no publ
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-hsm</span> | Private endpoint for Managed HSM to secure key operations |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.managedhsm.azure.net</span> | Private DNS zone for Managed HSM private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-hsm</span> | Diagnostic settings to route HSM audit logs to Log Analytics for compliance |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Managed HSM Crypto User / Officer</span> | RBAC local role assignments for key operations — separate Crypto User from Crypto Officer |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-hsm</td><td>Private endpoint for Managed HSM to secure key operations</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.managedhsm.azure.net</td><td>Private DNS zone for Managed HSM private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-hsm</td><td>Diagnostic settings to route HSM audit logs to Log Analytics for compliance</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Managed HSM Crypto User / Officer</td><td>RBAC local role assignments for key operations — separate Crypto User from Crypto Officer</td></tr>
+</tbody>
+</table>
 
 <hr />
 

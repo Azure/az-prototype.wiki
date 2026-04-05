@@ -5,16 +5,26 @@ Governance policies for Event Hubs
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Event Hubs namespace with Entra RBAC and private endpoint | Standard namespace with local auth disabled, private endpoint, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Event Hubs namespace with Entra RBAC and private endpoint</td><td>Standard namespace with local auth disabled, private endpoint, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use SAS keys for Event Hub authentication | Disable local auth and use Entra RBAC with managed identity |
-| Do not share consumer groups between applications | Create a dedicated consumer group per consuming application |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use SAS keys for Event Hub authentication</td><td>Disable local auth and use Entra RBAC with managed identity</td></tr>
+<tr><td>Do not share consumer groups between applications</td><td>Create a dedicated consumer group per consuming application</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -28,15 +38,22 @@ Governance policies for Event Hubs
 
 ### Checks (7)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-EH-001](#AZ-EH-001)</span> | Required | Deploy Event Hubs namespace with Standard or Premium SKU, TLS 1.2, and local auth disabled |
-| <span style="text-wrap:nowrap;">[AZ-EH-002](#AZ-EH-002)</span> | Required | Create Event Hubs with appropriate partition count and message retention |
-| <span style="text-wrap:nowrap;">[AZ-EH-003](#AZ-EH-003)</span> | Required | Create dedicated consumer groups for each consuming application |
-| <span style="text-wrap:nowrap;">[AZ-EH-004](#AZ-EH-004)</span> | Recommended | Enable Event Hubs Capture for cold-path analytics |
-| <span style="text-wrap:nowrap;">[AZ-EH-005](#AZ-EH-005)</span> | Recommended | Enable geo-disaster recovery pairing for critical namespaces |
-| <span style="text-wrap:nowrap;">[AZ-EH-006](#AZ-EH-006)</span> | Recommended | Use schema registry for event schema management and evolution |
-| <span style="text-wrap:nowrap;">[AZ-EH-007](#AZ-EH-007)</span> | Recommended | Enable diagnostic settings for Event Hubs namespace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-EH-001">AZ-EH-001</a></td><td>Required</td><td>Deploy Event Hubs namespace with Standard or Premium SKU, TLS 1.2, and local auth disabled</td></tr>
+<tr><td><a href="#AZ-EH-002">AZ-EH-002</a></td><td>Required</td><td>Create Event Hubs with appropriate partition count and message retention</td></tr>
+<tr><td><a href="#AZ-EH-003">AZ-EH-003</a></td><td>Required</td><td>Create dedicated consumer groups for each consuming application</td></tr>
+<tr><td><a href="#AZ-EH-004">AZ-EH-004</a></td><td>Recommended</td><td>Enable Event Hubs Capture for cold-path analytics</td></tr>
+<tr><td><a href="#AZ-EH-005">AZ-EH-005</a></td><td>Recommended</td><td>Enable geo-disaster recovery pairing for critical namespaces</td></tr>
+<tr><td><a href="#AZ-EH-006">AZ-EH-006</a></td><td>Recommended</td><td>Use schema registry for event schema management and evolution</td></tr>
+<tr><td><a href="#AZ-EH-007">AZ-EH-007</a></td><td>Recommended</td><td>Enable diagnostic settings for Event Hubs namespace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -53,12 +70,17 @@ Deploy Event Hubs namespace with Standard or Premium SKU, TLS 1.2, and local aut
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-eventhubs</span> | Private endpoint for Event Hubs namespace with groupId 'namespace' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.servicebus.windows.net</span> | Private DNS zone for Event Hubs private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Azure Event Hubs Data Sender/Receiver</span> | RBAC roles granting send and receive permissions on the Event Hubs namespace |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-eventhubs</span> | Diagnostic settings routing operational and audit logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-eventhubs</td><td>Private endpoint for Event Hubs namespace with groupId 'namespace'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.servicebus.windows.net</td><td>Private DNS zone for Event Hubs private endpoint resolution</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Azure Event Hubs Data Sender/Receiver</td><td>RBAC roles granting send and receive permissions on the Event Hubs namespace</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-eventhubs</td><td>Diagnostic settings routing operational and audit logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -75,9 +97,14 @@ Create Event Hubs with appropriate partition count and message retention
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.EventHub/namespaces/eventhubs/consumergroups</span> | <span style="text-wrap:nowrap;">cg-app</span> | Dedicated consumer group for each consuming application |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.EventHub/namespaces/eventhubs/consumergroups</td><td>cg-app</td><td>Dedicated consumer group for each consuming application</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -146,8 +173,13 @@ Enable diagnostic settings for Event Hubs namespace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Event Hubs diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Event Hubs diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

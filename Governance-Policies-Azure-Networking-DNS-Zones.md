@@ -5,16 +5,26 @@ Governance policies for Dns Zones
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Private DNS Zone with VNet link and private endpoint | Private DNS zone for Azure service private endpoints with VNet resolution |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Private DNS Zone with VNet link and private endpoint</td><td>Private DNS zone for Azure service private endpoints with VNet resolution</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use public DNS for internal service communication | Use Azure Private DNS Zones linked to your VNet |
-| Do not use custom DNS zone names for Azure private endpoints | Use the standard privatelink.* zone names documented by Microsoft |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use public DNS for internal service communication</td><td>Use Azure Private DNS Zones linked to your VNet</td></tr>
+<tr><td>Do not use custom DNS zone names for Azure private endpoints</td><td>Use the standard privatelink.* zone names documented by Microsoft</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,13 +36,20 @@ Governance policies for Dns Zones
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-DNS-001](#AZ-DNS-001)</span> | Required | Use Azure Private DNS Zones for internal name resolution within virtual networks |
-| <span style="text-wrap:nowrap;">[AZ-DNS-002](#AZ-DNS-002)</span> | Required | Link Private DNS Zones to all VNets that need resolution |
-| <span style="text-wrap:nowrap;">[AZ-DNS-003](#AZ-DNS-003)</span> | Required | Use standard private DNS zone names for Azure private endpoints |
-| <span style="text-wrap:nowrap;">[AZ-DNS-004](#AZ-DNS-004)</span> | Recommended | Configure public DNS zones with appropriate TTL values and DNSSEC when available |
-| <span style="text-wrap:nowrap;">[AZ-DNS-005](#AZ-DNS-005)</span> | Recommended | Enable diagnostic settings for DNS zone query logging |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-DNS-001">AZ-DNS-001</a></td><td>Required</td><td>Use Azure Private DNS Zones for internal name resolution within virtual networks</td></tr>
+<tr><td><a href="#AZ-DNS-002">AZ-DNS-002</a></td><td>Required</td><td>Link Private DNS Zones to all VNets that need resolution</td></tr>
+<tr><td><a href="#AZ-DNS-003">AZ-DNS-003</a></td><td>Required</td><td>Use standard private DNS zone names for Azure private endpoints</td></tr>
+<tr><td><a href="#AZ-DNS-004">AZ-DNS-004</a></td><td>Recommended</td><td>Configure public DNS zones with appropriate TTL values and DNSSEC when available</td></tr>
+<tr><td><a href="#AZ-DNS-005">AZ-DNS-005</a></td><td>Recommended</td><td>Enable diagnostic settings for DNS zone query logging</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -49,10 +66,15 @@ Use Azure Private DNS Zones for internal name resolution within virtual networks
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones/virtualNetworkLinks</span> | <span style="text-wrap:nowrap;">link-vnet</span> | VNet link enabling DNS resolution from the virtual network |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints/privateDnsZoneGroups</span> | <span style="text-wrap:nowrap;">default</span> | DNS zone group auto-registering private endpoint A records |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones/virtualNetworkLinks</td><td>link-vnet</td><td>VNet link enabling DNS resolution from the virtual network</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints/privateDnsZoneGroups</td><td>default</td><td>DNS zone group auto-registering private endpoint A records</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -69,10 +91,15 @@ Link Private DNS Zones to all VNets that need resolution
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">parent-zone</span> | Parent private DNS zone that the VNet link attaches to |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks</span> | <span style="text-wrap:nowrap;">vnet</span> | Target virtual network to link to the private DNS zone |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>parent-zone</td><td>Parent private DNS zone that the VNet link attaches to</td></tr>
+<tr><td>Microsoft.Network/virtualNetworks</td><td>vnet</td><td>Target virtual network to link to the private DNS zone</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,10 +116,15 @@ Use standard private DNS zone names for Azure private endpoints
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-service</span> | Private endpoint for the Azure service requiring DNS resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones/virtualNetworkLinks</span> | <span style="text-wrap:nowrap;">link-vnet</span> | VNet link enabling private DNS zone resolution from the virtual network |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-service</td><td>Private endpoint for the Azure service requiring DNS resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones/virtualNetworkLinks</td><td>link-vnet</td><td>VNet link enabling private DNS zone resolution from the virtual network</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -109,9 +141,14 @@ Configure public DNS zones with appropriate TTL values and DNSSEC when available
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-dns</span> | Diagnostic settings routing DNS query logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-dns</td><td>Diagnostic settings routing DNS query logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -128,8 +165,13 @@ Enable diagnostic settings for DNS zone query logging
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for DNS zone query logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for DNS zone query logs</td></tr>
+</tbody>
+</table>
 
 <hr />

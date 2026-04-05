@@ -5,16 +5,26 @@ Governance policies for Log Analytics
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Log Analytics Workspace with private endpoint | Complete Log Analytics deployment with PerGB2018 SKU, private access, and DNS configuration |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Log Analytics Workspace with private endpoint</td><td>Complete Log Analytics deployment with PerGB2018 SKU, private access, and DNS configuration</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy resources without routing diagnostics to Log Analytics | Create diagnostic settings on every PaaS resource pointing to the shared workspace |
-| Do not use Free SKU for shared workspaces | Use PerGB2018 for predictable pricing and full feature set |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy resources without routing diagnostics to Log Analytics</td><td>Create diagnostic settings on every PaaS resource pointing to the shared workspace</td></tr>
+<tr><td>Do not use Free SKU for shared workspaces</td><td>Use PerGB2018 for predictable pricing and full feature set</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,11 +36,18 @@ Governance policies for Log Analytics
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-LA-001](#AZ-LA-001)</span> | Required | Create Log Analytics Workspace with PerGB2018 SKU and appropriate retention |
-| <span style="text-wrap:nowrap;">[AZ-LA-002](#AZ-LA-002)</span> | Required | Output workspace ID and customer ID for downstream diagnostic settings |
-| <span style="text-wrap:nowrap;">[AZ-LA-003](#AZ-LA-003)</span> | Recommended | Set retention to 30 days for POC, 90 days for production |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-LA-001">AZ-LA-001</a></td><td>Required</td><td>Create Log Analytics Workspace with PerGB2018 SKU and appropriate retention</td></tr>
+<tr><td><a href="#AZ-LA-002">AZ-LA-002</a></td><td>Required</td><td>Output workspace ID and customer ID for downstream diagnostic settings</td></tr>
+<tr><td><a href="#AZ-LA-003">AZ-LA-003</a></td><td>Recommended</td><td>Set retention to 30 days for POC, 90 days for production</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,10 +64,15 @@ Create Log Analytics Workspace with PerGB2018 SKU and appropriate retention
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-log-analytics</span> | Private endpoint for Log Analytics ingestion — required when publicNetworkAccessForIngestion is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.oms.opinsights.azure.com</span> | Private DNS zones for Log Analytics private endpoint resolution (requires multiple zones) |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-log-analytics</td><td>Private endpoint for Log Analytics ingestion — required when publicNetworkAccessForIngestion is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.oms.opinsights.azure.com</td><td>Private DNS zones for Log Analytics private endpoint resolution (requires multiple zones)</td></tr>
+</tbody>
+</table>
 
 <hr />
 

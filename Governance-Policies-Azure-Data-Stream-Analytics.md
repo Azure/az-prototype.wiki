@@ -5,16 +5,26 @@ Governance policies for Stream Analytics
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Stream Analytics job with managed identity and diagnostics | Production ASA job using managed identity for all connections |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Stream Analytics job with managed identity and diagnostics</td><td>Production ASA job using managed identity for all connections</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use connection strings for input/output authentication | Use managed identity (authenticationMode: Msi) for all data connections |
-| Do not set outputErrorPolicy to Drop without explicit error handling | Use Stop policy and configure alerts on error metrics |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use connection strings for input/output authentication</td><td>Use managed identity (authenticationMode: Msi) for all data connections</td></tr>
+<tr><td>Do not set outputErrorPolicy to Drop without explicit error handling</td><td>Use Stop policy and configure alerts on error metrics</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Stream Analytics
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ASA-001](#AZ-ASA-001)</span> | Required | Deploy Stream Analytics job with Standard SKU, managed identity, and secure networking |
-| <span style="text-wrap:nowrap;">[AZ-ASA-002](#AZ-ASA-002)</span> | Required | Use managed identity for all input and output connections |
-| <span style="text-wrap:nowrap;">[AZ-ASA-003](#AZ-ASA-003)</span> | Recommended | Deploy Stream Analytics in a dedicated cluster for VNet isolation |
-| <span style="text-wrap:nowrap;">[AZ-ASA-004](#AZ-ASA-004)</span> | Recommended | Enable diagnostic settings for Stream Analytics job metrics and logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ASA-001">AZ-ASA-001</a></td><td>Required</td><td>Deploy Stream Analytics job with Standard SKU, managed identity, and secure networking</td></tr>
+<tr><td><a href="#AZ-ASA-002">AZ-ASA-002</a></td><td>Required</td><td>Use managed identity for all input and output connections</td></tr>
+<tr><td><a href="#AZ-ASA-003">AZ-ASA-003</a></td><td>Recommended</td><td>Deploy Stream Analytics in a dedicated cluster for VNet isolation</td></tr>
+<tr><td><a href="#AZ-ASA-004">AZ-ASA-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Stream Analytics job metrics and logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy Stream Analytics job with Standard SKU, managed identity, and secure netw
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Storage/storageAccounts</span> | <span style="text-wrap:nowrap;">st-asa-checkpoint</span> | Storage account for Stream Analytics job checkpointing and state storage |
-| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingJobs/inputs</span> | <span style="text-wrap:nowrap;">asa-input</span> | Input binding connecting the job to its event source (Event Hub, IoT Hub, etc.) |
-| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/streamingJobs/outputs</span> | <span style="text-wrap:nowrap;">asa-output</span> | Output binding connecting the job to its destination (Cosmos DB, SQL, Blob, etc.) |
-| <span style="text-wrap:nowrap;">Microsoft.StreamAnalytics/clusters</span> | <span style="text-wrap:nowrap;">asa-cluster</span> | Dedicated cluster for VNet isolation of Stream Analytics jobs |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-asa</span> | Diagnostic settings routing execution and authoring logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Storage/storageAccounts</td><td>st-asa-checkpoint</td><td>Storage account for Stream Analytics job checkpointing and state storage</td></tr>
+<tr><td>Microsoft.StreamAnalytics/streamingJobs/inputs</td><td>asa-input</td><td>Input binding connecting the job to its event source (Event Hub, IoT Hub, etc.)</td></tr>
+<tr><td>Microsoft.StreamAnalytics/streamingJobs/outputs</td><td>asa-output</td><td>Output binding connecting the job to its destination (Cosmos DB, SQL, Blob, etc.)</td></tr>
+<tr><td>Microsoft.StreamAnalytics/clusters</td><td>asa-cluster</td><td>Dedicated cluster for VNet isolation of Stream Analytics jobs</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-asa</td><td>Diagnostic settings routing execution and authoring logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -70,9 +92,14 @@ Use managed identity for all input and output connections
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">ASA Data Reader/Sender</span> | Data reader/sender roles granting ASA managed identity access to input/output resources |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>ASA Data Reader/Sender</td><td>Data reader/sender roles granting ASA managed identity access to input/output resources</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,9 +116,14 @@ Deploy Stream Analytics in a dedicated cluster for VNet isolation
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-asa-cluster</span> | Private endpoints connecting the ASA cluster to input and output resources |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-asa-cluster</td><td>Private endpoints connecting the ASA cluster to input and output resources</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -108,8 +140,13 @@ Enable diagnostic settings for Stream Analytics job metrics and logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Stream Analytics diagnostic data |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Stream Analytics diagnostic data</td></tr>
+</tbody>
+</table>
 
 <hr />

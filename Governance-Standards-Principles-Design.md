@@ -7,13 +7,20 @@ Universal design principles that all generated code and infrastructure must foll
 
 ### Checks (5)
 
-| Check | Description |
-| ----- | ----------- |
-| <span style="text-wrap:nowrap;">[STAN-DES-001](#STAN-DES-001)</span> | Single Responsibility: Every function, method, class, and module must have exactly one responsibility.  If a function does more than one thing, split it. |
-| <span style="text-wrap:nowrap;">[STAN-DES-002](#STAN-DES-002)</span> | DRY (Don't Repeat Yourself): Extract repeated logic into shared functions, modules, or variables. Duplication is acceptable only when the duplicated code serves genuinely different purposes that may evolve independently. |
-| <span style="text-wrap:nowrap;">[STAN-DES-003](#STAN-DES-003)</span> | Open/Closed Principle: Modules and classes should be open for extension but closed for modification.  Use variables, parameters, and composition to allow customization without changing the core implementation. |
-| <span style="text-wrap:nowrap;">[STAN-DES-004](#STAN-DES-004)</span> | Least Privilege: Grant only the minimum permissions required.  Every role assignment, network rule, and access grant should be as narrow as possible. |
-| <span style="text-wrap:nowrap;">[STAN-DES-005](#STAN-DES-005)</span> | Explicit Over Implicit: Be explicit about configuration, dependencies, and behavior. Avoid relying on defaults that may change or on implicit ordering. |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#STAN-DES-001">STAN-DES-001</a></td><td>Single Responsibility: Every function, method, class, and module must have exactly one responsibility.  If a function does more than one thing, split it.</td></tr>
+<tr><td><a href="#STAN-DES-002">STAN-DES-002</a></td><td>DRY (Don't Repeat Yourself): Extract repeated logic into shared functions, modules, or variables. Duplication is acceptable only when the duplicated code serves genuinely different purposes that may evolve independently.</td></tr>
+<tr><td><a href="#STAN-DES-003">STAN-DES-003</a></td><td>Open/Closed Principle: Modules and classes should be open for extension but closed for modification.  Use variables, parameters, and composition to allow customization without changing the core implementation.</td></tr>
+<tr><td><a href="#STAN-DES-004">STAN-DES-004</a></td><td>Least Privilege: Grant only the minimum permissions required.  Every role assignment, network rule, and access grant should be as narrow as possible.</td></tr>
+<tr><td><a href="#STAN-DES-005">STAN-DES-005</a></td><td>Explicit Over Implicit: Be explicit about configuration, dependencies, and behavior. Avoid relying on defaults that may change or on implicit ordering.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

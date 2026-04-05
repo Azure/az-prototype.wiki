@@ -5,17 +5,27 @@ Governance policies for Api Management
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| APIM with VNet integration and Key Vault | Internal APIM deployment with VNet injection, TLS enforcement, and Key Vault-backed secrets |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>APIM with VNet integration and Key Vault</td><td>Internal APIM deployment with VNet injection, TLS enforcement, and Key Vault-backed secrets</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not store secrets as plain-text named values | Use Key Vault-backed named values with managed identity access |
-| Do not expose APIs without authentication policies | Configure subscription key validation or OAuth 2.0 validation in inbound policies |
-| Do not deploy APIM without VNet integration | Use Internal or External virtualNetworkType with dedicated subnet |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not store secrets as plain-text named values</td><td>Use Key Vault-backed named values with managed identity access</td></tr>
+<tr><td>Do not expose APIs without authentication policies</td><td>Configure subscription key validation or OAuth 2.0 validation in inbound policies</td></tr>
+<tr><td>Do not deploy APIM without VNet integration</td><td>Use Internal or External virtualNetworkType with dedicated subnet</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -29,18 +39,25 @@ Governance policies for Api Management
 
 ### Checks (10)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-APIM-001](#AZ-APIM-001)</span> | Required | Deploy API Management with managed identity, VNet integration, and TLS 1.2+ enforcement |
-| <span style="text-wrap:nowrap;">[AZ-APIM-002](#AZ-APIM-002)</span> | Required | Use subscription keys or OAuth 2.0 for API authentication — never expose APIs without auth |
-| <span style="text-wrap:nowrap;">[AZ-APIM-003](#AZ-APIM-003)</span> | Recommended | Implement rate limiting and quota policies on all API products |
-| <span style="text-wrap:nowrap;">[AZ-APIM-004](#AZ-APIM-004)</span> | Recommended | Use managed identity for backend service authentication |
-| <span style="text-wrap:nowrap;">[AZ-APIM-005](#AZ-APIM-005)</span> | Recommended | Enable zone redundancy for Premium tier APIM instances |
-| <span style="text-wrap:nowrap;">[AZ-APIM-006](#AZ-APIM-006)</span> | Recommended | Enable autoscaling or deploy multiple units to handle traffic spikes |
-| <span style="text-wrap:nowrap;">[AZ-APIM-007](#AZ-APIM-007)</span> | Recommended | Use Defender for APIs for threat detection and API security insights |
-| <span style="text-wrap:nowrap;">[AZ-APIM-008](#AZ-APIM-008)</span> | Recommended | Implement validate-jwt, validate-content, and validate-headers policies for API security |
-| <span style="text-wrap:nowrap;">[AZ-APIM-009](#AZ-APIM-009)</span> | Recommended | Use built-in cache or external Redis-compatible cache for frequently accessed API responses |
-| <span style="text-wrap:nowrap;">[AZ-APIM-010](#AZ-APIM-010)</span> | Recommended | Disable the direct management REST API |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-APIM-001">AZ-APIM-001</a></td><td>Required</td><td>Deploy API Management with managed identity, VNet integration, and TLS 1.2+ enforcement</td></tr>
+<tr><td><a href="#AZ-APIM-002">AZ-APIM-002</a></td><td>Required</td><td>Use subscription keys or OAuth 2.0 for API authentication — never expose APIs without auth</td></tr>
+<tr><td><a href="#AZ-APIM-003">AZ-APIM-003</a></td><td>Recommended</td><td>Implement rate limiting and quota policies on all API products</td></tr>
+<tr><td><a href="#AZ-APIM-004">AZ-APIM-004</a></td><td>Recommended</td><td>Use managed identity for backend service authentication</td></tr>
+<tr><td><a href="#AZ-APIM-005">AZ-APIM-005</a></td><td>Recommended</td><td>Enable zone redundancy for Premium tier APIM instances</td></tr>
+<tr><td><a href="#AZ-APIM-006">AZ-APIM-006</a></td><td>Recommended</td><td>Enable autoscaling or deploy multiple units to handle traffic spikes</td></tr>
+<tr><td><a href="#AZ-APIM-007">AZ-APIM-007</a></td><td>Recommended</td><td>Use Defender for APIs for threat detection and API security insights</td></tr>
+<tr><td><a href="#AZ-APIM-008">AZ-APIM-008</a></td><td>Recommended</td><td>Implement validate-jwt, validate-content, and validate-headers policies for API security</td></tr>
+<tr><td><a href="#AZ-APIM-009">AZ-APIM-009</a></td><td>Recommended</td><td>Use built-in cache or external Redis-compatible cache for frequently accessed API responses</td></tr>
+<tr><td><a href="#AZ-APIM-010">AZ-APIM-010</a></td><td>Recommended</td><td>Disable the direct management REST API</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -57,12 +74,17 @@ Deploy API Management with managed identity, VNet integration, and TLS 1.2+ enfo
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-apim</span> | Private endpoint for APIM management plane access |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azure-api.net</span> | Private DNS zone for APIM gateway private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-apim</span> | Diagnostic settings for gateway logs, request/response logging to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/namedValues</span> | <span style="text-wrap:nowrap;">Key Vault named values</span> | Named values backed by Key Vault secrets — never store secrets as plain text named values |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-apim</td><td>Private endpoint for APIM management plane access</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azure-api.net</td><td>Private DNS zone for APIM gateway private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-apim</td><td>Diagnostic settings for gateway logs, request/response logging to Log Analytics</td></tr>
+<tr><td>Microsoft.ApiManagement/service/namedValues</td><td>Key Vault named values</td><td>Named values backed by Key Vault secrets — never store secrets as plain text named values</td></tr>
+</tbody>
+</table>
 
 <hr />
 

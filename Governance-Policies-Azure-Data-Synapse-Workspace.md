@@ -5,16 +5,26 @@ Governance policies for Synapse Workspace
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Synapse Workspace with managed VNet and private endpoints | Fully isolated Synapse workspace with CMK, managed VNet, and Entra auth |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Synapse Workspace with managed VNet and private endpoints</td><td>Fully isolated Synapse workspace with CMK, managed VNet, and Entra auth</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy Synapse without managed virtual network | Enable managedVirtualNetwork to isolate Spark and pipeline traffic |
-| Do not use SQL authentication for Synapse SQL pools | Enable Entra-only authentication via azureADOnlyAuthentications |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy Synapse without managed virtual network</td><td>Enable managedVirtualNetwork to isolate Spark and pipeline traffic</td></tr>
+<tr><td>Do not use SQL authentication for Synapse SQL pools</td><td>Enable Entra-only authentication via azureADOnlyAuthentications</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Synapse Workspace
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-SYN-001](#AZ-SYN-001)</span> | Required | Deploy Synapse Workspace with managed VNet, managed identity, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-SYN-002](#AZ-SYN-002)</span> | Required | Configure Entra-only authentication for Synapse SQL pools |
-| <span style="text-wrap:nowrap;">[AZ-SYN-003](#AZ-SYN-003)</span> | Required | Create private endpoints for all Synapse endpoints (SQL, SqlOnDemand, Dev) |
-| <span style="text-wrap:nowrap;">[AZ-SYN-004](#AZ-SYN-004)</span> | Recommended | Enable diagnostic settings for Synapse workspace audit logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-SYN-001">AZ-SYN-001</a></td><td>Required</td><td>Deploy Synapse Workspace with managed VNet, managed identity, and public access disabled</td></tr>
+<tr><td><a href="#AZ-SYN-002">AZ-SYN-002</a></td><td>Required</td><td>Configure Entra-only authentication for Synapse SQL pools</td></tr>
+<tr><td><a href="#AZ-SYN-003">AZ-SYN-003</a></td><td>Required</td><td>Create private endpoints for all Synapse endpoints (SQL, SqlOnDemand, Dev)</td></tr>
+<tr><td><a href="#AZ-SYN-004">AZ-SYN-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Synapse workspace audit logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy Synapse Workspace with managed VNet, managed identity, and public access 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Storage/storageAccounts</span> | <span style="text-wrap:nowrap;">st-synapse-datalake</span> | ADLS Gen2 storage account serving as the default data lake for Synapse |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-synapse-sql, pe-synapse-sqlod, pe-synapse-dev</span> | Private endpoints for Synapse SQL, SqlOnDemand, and Dev endpoints |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.sql.azuresynapse.net</span> | Private DNS zones for Synapse SQL, Dev, and workspace endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-cmk</span> | Key Vault storing customer-managed encryption keys for Synapse workspace |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-synapse</span> | Diagnostic settings routing RBAC, gateway, and pipeline logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Storage/storageAccounts</td><td>st-synapse-datalake</td><td>ADLS Gen2 storage account serving as the default data lake for Synapse</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-synapse-sql, pe-synapse-sqlod, pe-synapse-dev</td><td>Private endpoints for Synapse SQL, SqlOnDemand, and Dev endpoints</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.sql.azuresynapse.net</td><td>Private DNS zones for Synapse SQL, Dev, and workspace endpoint resolution</td></tr>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-cmk</td><td>Key Vault storing customer-managed encryption keys for Synapse workspace</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-synapse</td><td>Diagnostic settings routing RBAC, gateway, and pipeline logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -70,9 +92,14 @@ Configure Entra-only authentication for Synapse SQL pools
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Synapse/workspaces/administrators</span> | <span style="text-wrap:nowrap;">activeDirectory</span> | Entra ID admin assignment for Synapse workspace SQL pools |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Synapse/workspaces/administrators</td><td>activeDirectory</td><td>Entra ID admin assignment for Synapse workspace SQL pools</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,12 +116,17 @@ Create private endpoints for all Synapse endpoints (SQL, SqlOnDemand, Dev)
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.sql.azuresynapse.net</span> | Private DNS zone for Synapse SQL endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.dev.azuresynapse.net</span> | Private DNS zone for Synapse Dev (Studio) endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azuresynapse.net</span> | Private DNS zone for Synapse workspace management endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints/privateDnsZoneGroups</span> | <span style="text-wrap:nowrap;">default</span> | DNS zone group registering Synapse private endpoint DNS records |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.sql.azuresynapse.net</td><td>Private DNS zone for Synapse SQL endpoint resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.dev.azuresynapse.net</td><td>Private DNS zone for Synapse Dev (Studio) endpoint resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azuresynapse.net</td><td>Private DNS zone for Synapse workspace management endpoint resolution</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints/privateDnsZoneGroups</td><td>default</td><td>DNS zone group registering Synapse private endpoint DNS records</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -111,8 +143,13 @@ Enable diagnostic settings for Synapse workspace audit logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Synapse workspace diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Synapse workspace diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

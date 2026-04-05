@@ -5,17 +5,27 @@ Governance policies for Cosmos Db
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Cosmos DB with Entra RBAC and private endpoint | Complete Cosmos DB deployment with local auth disabled, RBAC role assignment, private endpoint, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Cosmos DB with Entra RBAC and private endpoint</td><td>Complete Cosmos DB deployment with local auth disabled, RBAC role assignment, private endpoint, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use account-level keys for application access | Use Microsoft Entra RBAC with managed identity and Cosmos DB Built-in Data Contributor role |
-| Do not use unlimited containers without TTL policy | Set TTL on containers with transient data |
-| Do not use Strong consistency unless explicitly justified | Use Session consistency for most workloads |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use account-level keys for application access</td><td>Use Microsoft Entra RBAC with managed identity and Cosmos DB Built-in Data Contributor role</td></tr>
+<tr><td>Do not use unlimited containers without TTL policy</td><td>Set TTL on containers with transient data</td></tr>
+<tr><td>Do not use Strong consistency unless explicitly justified</td><td>Use Session consistency for most workloads</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,18 +40,25 @@ Governance policies for Cosmos Db
 
 ### Checks (10)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-CDB-001](#AZ-CDB-001)</span> | Required | Create Cosmos DB account with Entra RBAC and local auth disabled |
-| <span style="text-wrap:nowrap;">[AZ-CDB-002](#AZ-CDB-002)</span> | Recommended | Do not use Strong consistency for POC workloads |
-| <span style="text-wrap:nowrap;">[AZ-CDB-003](#AZ-CDB-003)</span> | Recommended | Use autoscale throughput for variable workloads or serverless for POC |
-| <span style="text-wrap:nowrap;">[AZ-CDB-004](#AZ-CDB-004)</span> | Recommended | Design partition keys based on query patterns, not just cardinality |
-| <span style="text-wrap:nowrap;">[AZ-CDB-005](#AZ-CDB-005)</span> | Recommended | Enable continuous backup for point-in-time restore |
-| <span style="text-wrap:nowrap;">[AZ-CDB-006](#AZ-CDB-006)</span> | Recommended | Configure availability zone support on the Cosmos DB account |
-| <span style="text-wrap:nowrap;">[AZ-CDB-007](#AZ-CDB-007)</span> | Recommended | Enable Microsoft Defender for Cosmos DB |
-| <span style="text-wrap:nowrap;">[AZ-CDB-008](#AZ-CDB-008)</span> | Recommended | Configure multi-region replication for critical workloads |
-| <span style="text-wrap:nowrap;">[AZ-CDB-009](#AZ-CDB-009)</span> | Recommended | Implement TTL (time-to-live) on containers with transient data |
-| <span style="text-wrap:nowrap;">[AZ-CDB-010](#AZ-CDB-010)</span> | Required | Enable diagnostic settings to Log Analytics workspace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-CDB-001">AZ-CDB-001</a></td><td>Required</td><td>Create Cosmos DB account with Entra RBAC and local auth disabled</td></tr>
+<tr><td><a href="#AZ-CDB-002">AZ-CDB-002</a></td><td>Recommended</td><td>Do not use Strong consistency for POC workloads</td></tr>
+<tr><td><a href="#AZ-CDB-003">AZ-CDB-003</a></td><td>Recommended</td><td>Use autoscale throughput for variable workloads or serverless for POC</td></tr>
+<tr><td><a href="#AZ-CDB-004">AZ-CDB-004</a></td><td>Recommended</td><td>Design partition keys based on query patterns, not just cardinality</td></tr>
+<tr><td><a href="#AZ-CDB-005">AZ-CDB-005</a></td><td>Recommended</td><td>Enable continuous backup for point-in-time restore</td></tr>
+<tr><td><a href="#AZ-CDB-006">AZ-CDB-006</a></td><td>Recommended</td><td>Configure availability zone support on the Cosmos DB account</td></tr>
+<tr><td><a href="#AZ-CDB-007">AZ-CDB-007</a></td><td>Recommended</td><td>Enable Microsoft Defender for Cosmos DB</td></tr>
+<tr><td><a href="#AZ-CDB-008">AZ-CDB-008</a></td><td>Recommended</td><td>Configure multi-region replication for critical workloads</td></tr>
+<tr><td><a href="#AZ-CDB-009">AZ-CDB-009</a></td><td>Recommended</td><td>Implement TTL (time-to-live) on containers with transient data</td></tr>
+<tr><td><a href="#AZ-CDB-010">AZ-CDB-010</a></td><td>Required</td><td>Enable diagnostic settings to Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -58,11 +75,16 @@ Create Cosmos DB account with Entra RBAC and local auth disabled
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments</span> | <span style="text-wrap:nowrap;">Cosmos DB Built-in Data Contributor</span> | RBAC role assignment granting Cosmos DB Built-in Data Contributor to the application identity |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-cosmos</span> | Private endpoint for Cosmos DB — required when publicNetworkAccess is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.documents.azure.com</span> | Private DNS zone for Cosmos DB private endpoint resolution |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments</td><td>Cosmos DB Built-in Data Contributor</td><td>RBAC role assignment granting Cosmos DB Built-in Data Contributor to the application identity</td></tr>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-cosmos</td><td>Private endpoint for Cosmos DB — required when publicNetworkAccess is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.documents.azure.com</td><td>Private DNS zone for Cosmos DB private endpoint resolution</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -183,8 +205,13 @@ Enable diagnostic settings to Log Analytics workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-cosmos</span> | Diagnostic settings for Cosmos DB to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-cosmos</td><td>Diagnostic settings for Cosmos DB to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />

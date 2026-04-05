@@ -5,16 +5,26 @@ Governance policies for Redis Cache
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Premium Redis with private endpoint and Entra auth | Zone-redundant Premium Redis with TLS 1.2, private endpoint, and Entra authentication |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Premium Redis with private endpoint and Entra auth</td><td>Zone-redundant Premium Redis with TLS 1.2, private endpoint, and Entra authentication</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Basic or Standard SKU for production workloads | Use Premium or Enterprise SKU for clustering, persistence, and VNet support |
-| Do not enable the non-SSL port | Set enableNonSslPort: false and enforce TLS 1.2 |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Basic or Standard SKU for production workloads</td><td>Use Premium or Enterprise SKU for clustering, persistence, and VNet support</td></tr>
+<tr><td>Do not enable the non-SSL port</td><td>Set enableNonSslPort: false and enforce TLS 1.2</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Redis Cache
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-RED-001](#AZ-RED-001)</span> | Required | Deploy Azure Cache for Redis with Premium or Enterprise SKU, TLS 1.2, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-RED-002](#AZ-RED-002)</span> | Required | Disable the non-SSL port and enforce TLS 1.2 for all connections |
-| <span style="text-wrap:nowrap;">[AZ-RED-003](#AZ-RED-003)</span> | Recommended | Use Microsoft Entra authentication instead of access keys |
-| <span style="text-wrap:nowrap;">[AZ-RED-004](#AZ-RED-004)</span> | Recommended | Enable diagnostic settings for Redis cache metrics and connection logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-RED-001">AZ-RED-001</a></td><td>Required</td><td>Deploy Azure Cache for Redis with Premium or Enterprise SKU, TLS 1.2, and public access disabled</td></tr>
+<tr><td><a href="#AZ-RED-002">AZ-RED-002</a></td><td>Required</td><td>Disable the non-SSL port and enforce TLS 1.2 for all connections</td></tr>
+<tr><td><a href="#AZ-RED-003">AZ-RED-003</a></td><td>Recommended</td><td>Use Microsoft Entra authentication instead of access keys</td></tr>
+<tr><td><a href="#AZ-RED-004">AZ-RED-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Redis cache metrics and connection logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Azure Cache for Redis with Premium or Enterprise SKU, TLS 1.2, and public
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-redis</span> | Private endpoint for Redis Cache with groupId 'redisCache' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.redis.cache.windows.net</span> | Private DNS zone for Redis Cache private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-redis</span> | Diagnostic settings routing Redis metrics and connection logs to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Cache/redis/accessPolicyAssignments</span> | <span style="text-wrap:nowrap;">worker-data-access</span> | Data-plane access policy assignment for managed identity (NOT standard RBAC) |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-redis</td><td>Private endpoint for Redis Cache with groupId 'redisCache'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.redis.cache.windows.net</td><td>Private DNS zone for Redis Cache private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-redis</td><td>Diagnostic settings routing Redis metrics and connection logs to Log Analytics</td></tr>
+<tr><td>Microsoft.Cache/redis/accessPolicyAssignments</td><td>worker-data-access</td><td>Data-plane access policy assignment for managed identity (NOT standard RBAC)</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -82,9 +104,14 @@ Use Microsoft Entra authentication instead of access keys
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Cache/redis/accessPolicyAssignments</span> | <span style="text-wrap:nowrap;">app-data-access</span> | Data Owner or Data Contributor access policy for managed identity (NOT standard RBAC) |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Cache/redis/accessPolicyAssignments</td><td>app-data-access</td><td>Data Owner or Data Contributor access policy for managed identity (NOT standard RBAC)</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -101,8 +128,13 @@ Enable diagnostic settings for Redis cache metrics and connection logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Redis Cache diagnostic data |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Redis Cache diagnostic data</td></tr>
+</tbody>
+</table>
 
 <hr />

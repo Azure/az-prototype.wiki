@@ -5,16 +5,26 @@ Governance policies for Backup Vault
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Backup Vault with GRS, immutability, and daily policy | Production Backup Vault with geo-redundancy, soft delete, and daily incremental backups |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Backup Vault with GRS, immutability, and daily policy</td><td>Production Backup Vault with geo-redundancy, soft delete, and daily incremental backups</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use locally redundant storage for production backup vaults | Use GeoRedundant storage for cross-region protection |
-| Do not disable soft delete on backup vaults | Keep soft delete enabled with at least 14 days retention |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use locally redundant storage for production backup vaults</td><td>Use GeoRedundant storage for cross-region protection</td></tr>
+<tr><td>Do not disable soft delete on backup vaults</td><td>Keep soft delete enabled with at least 14 days retention</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,11 +35,18 @@ Governance policies for Backup Vault
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-BKV-001](#AZ-BKV-001)</span> | Required | Deploy Backup Vault with geo-redundant storage, immutability, and soft delete enabled |
-| <span style="text-wrap:nowrap;">[AZ-BKV-002](#AZ-BKV-002)</span> | Required | Create backup policies with appropriate retention and schedule |
-| <span style="text-wrap:nowrap;">[AZ-BKV-003](#AZ-BKV-003)</span> | Recommended | Enable diagnostic settings for Backup Vault operations |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-BKV-001">AZ-BKV-001</a></td><td>Required</td><td>Deploy Backup Vault with geo-redundant storage, immutability, and soft delete enabled</td></tr>
+<tr><td><a href="#AZ-BKV-002">AZ-BKV-002</a></td><td>Required</td><td>Create backup policies with appropriate retention and schedule</td></tr>
+<tr><td><a href="#AZ-BKV-003">AZ-BKV-003</a></td><td>Recommended</td><td>Enable diagnostic settings for Backup Vault operations</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -46,12 +63,17 @@ Deploy Backup Vault with geo-redundant storage, immutability, and soft delete en
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.DataProtection/backupVaults/backupPolicies</span> | <span style="text-wrap:nowrap;">daily-retention-policy</span> | Backup policy defining retention schedule and RPO for protected resources |
-| <span style="text-wrap:nowrap;">Microsoft.DataProtection/backupVaults/backupInstances</span> | <span style="text-wrap:nowrap;">backup-instance</span> | Backup instance linking a protected resource to the vault and policy |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Backup Contributor</span> | Grants Backup Vault identity permission to access source resources for backup |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-backup-vault</span> | Diagnostic settings routing backup job and policy logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.DataProtection/backupVaults/backupPolicies</td><td>daily-retention-policy</td><td>Backup policy defining retention schedule and RPO for protected resources</td></tr>
+<tr><td>Microsoft.DataProtection/backupVaults/backupInstances</td><td>backup-instance</td><td>Backup instance linking a protected resource to the vault and policy</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Backup Contributor</td><td>Grants Backup Vault identity permission to access source resources for backup</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-backup-vault</td><td>Diagnostic settings routing backup job and policy logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -68,9 +90,14 @@ Create backup policies with appropriate retention and schedule
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.DataProtection/backupVaults</span> | <span style="text-wrap:nowrap;">backup-vault</span> | Parent Backup Vault that owns this backup policy |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.DataProtection/backupVaults</td><td>backup-vault</td><td>Parent Backup Vault that owns this backup policy</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -87,8 +114,13 @@ Enable diagnostic settings for Backup Vault operations
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Backup Vault diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Backup Vault diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

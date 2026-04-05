@@ -5,17 +5,27 @@ Governance policies for Virtual Network
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| VNet with delegated subnets and NSGs | Complete VNet deployment with purpose-specific subnets, delegations, and NSGs |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>VNet with delegated subnets and NSGs</td><td>Complete VNet deployment with purpose-specific subnets, delegations, and NSGs</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not create subnets without NSGs | Attach an NSG to every subnet |
-| Do not use a single large subnet for all services | Create purpose-specific subnets with appropriate delegations |
-| Do not use /8 or /16 address spaces for POC | Use /20 or /22 for POC; plan for future growth without waste |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not create subnets without NSGs</td><td>Attach an NSG to every subnet</td></tr>
+<tr><td>Do not use a single large subnet for all services</td><td>Create purpose-specific subnets with appropriate delegations</td></tr>
+<tr><td>Do not use /8 or /16 address spaces for POC</td><td>Use /20 or /22 for POC; plan for future growth without waste</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -27,13 +37,20 @@ Governance policies for Virtual Network
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-VNET-001](#AZ-VNET-001)</span> | Required | Create Virtual Network with planned address space and purpose-specific subnets |
-| <span style="text-wrap:nowrap;">[AZ-VNET-002](#AZ-VNET-002)</span> | Required | Create Network Security Groups with explicit rules for every subnet |
-| <span style="text-wrap:nowrap;">[AZ-VNET-003](#AZ-VNET-003)</span> | Required | Use proper subnet delegation for Azure services that require it |
-| <span style="text-wrap:nowrap;">[AZ-VNET-004](#AZ-VNET-004)</span> | Required | Plan subnet sizes according to service requirements |
-| <span style="text-wrap:nowrap;">[AZ-VNET-005](#AZ-VNET-005)</span> | Recommended | Use standard naming convention for subnets: snet-{purpose} |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-VNET-001">AZ-VNET-001</a></td><td>Required</td><td>Create Virtual Network with planned address space and purpose-specific subnets</td></tr>
+<tr><td><a href="#AZ-VNET-002">AZ-VNET-002</a></td><td>Required</td><td>Create Network Security Groups with explicit rules for every subnet</td></tr>
+<tr><td><a href="#AZ-VNET-003">AZ-VNET-003</a></td><td>Required</td><td>Use proper subnet delegation for Azure services that require it</td></tr>
+<tr><td><a href="#AZ-VNET-004">AZ-VNET-004</a></td><td>Required</td><td>Plan subnet sizes according to service requirements</td></tr>
+<tr><td><a href="#AZ-VNET-005">AZ-VNET-005</a></td><td>Recommended</td><td>Use standard naming convention for subnets: snet-{purpose}</td></tr>
+</tbody>
+</table>
 
 <hr />
 

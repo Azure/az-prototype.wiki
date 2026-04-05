@@ -5,19 +5,29 @@ Governance policies for Frontend Backend
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| SWA with linked Container App backend | Static Web App routing /api/* to Container App via linked backend with auth passthrough |
-| Front Door with split frontend/API routing | Front Door with separate origin groups for SWA frontend (cached) and API backend (uncached, private link) |
-| Easy Auth with Entra ID | Platform-level authentication via Easy Auth v2 with Entra ID OpenID Connect provider |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>SWA with linked Container App backend</td><td>Static Web App routing /api/* to Container App via linked backend with auth passthrough</td></tr>
+<tr><td>Front Door with split frontend/API routing</td><td>Front Door with separate origin groups for SWA frontend (cached) and API backend (uncached, private link)</td></tr>
+<tr><td>Easy Auth with Entra ID</td><td>Platform-level authentication via Easy Auth v2 with Entra ID OpenID Connect provider</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not serve APIs without CORS restrictions from browser-based frontends | Configure explicit allowed origins matching the frontend domain |
-| Do not expose backend services directly without CDN or gateway | Use Front Door or SWA linked backend for frontend-to-API routing |
-| Do not use default GitHub auth for enterprise applications | Configure custom Entra ID authentication via Easy Auth or MSAL |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not serve APIs without CORS restrictions from browser-based frontends</td><td>Configure explicit allowed origins matching the frontend domain</td></tr>
+<tr><td>Do not expose backend services directly without CDN or gateway</td><td>Use Front Door or SWA linked backend for frontend-to-API routing</td></tr>
+<tr><td>Do not use default GitHub auth for enterprise applications</td><td>Configure custom Entra ID authentication via Easy Auth or MSAL</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,12 +41,19 @@ Governance policies for Frontend Backend
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[CC-INT-FB-001](#CC-INT-FB-001)</span> | Required | Configure Static Web App with linked backend API for managed API routing and authentication passthrough |
-| <span style="text-wrap:nowrap;">[CC-INT-FB-002](#CC-INT-FB-002)</span> | Required | Configure CORS with explicit allowed origins on all API backends serving browser-based frontends |
-| <span style="text-wrap:nowrap;">[CC-INT-FB-003](#CC-INT-FB-003)</span> | Required | Configure Azure Front Door or CDN with origin groups for frontend + API backend routing |
-| <span style="text-wrap:nowrap;">[CC-INT-FB-004](#CC-INT-FB-004)</span> | Required | Configure authentication using Easy Auth (App Service/Functions) or MSAL (SPA) with Entra ID |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#CC-INT-FB-001">CC-INT-FB-001</a></td><td>Required</td><td>Configure Static Web App with linked backend API for managed API routing and authentication passthrough</td></tr>
+<tr><td><a href="#CC-INT-FB-002">CC-INT-FB-002</a></td><td>Required</td><td>Configure CORS with explicit allowed origins on all API backends serving browser-based frontends</td></tr>
+<tr><td><a href="#CC-INT-FB-003">CC-INT-FB-003</a></td><td>Required</td><td>Configure Azure Front Door or CDN with origin groups for frontend + API backend routing</td></tr>
+<tr><td><a href="#CC-INT-FB-004">CC-INT-FB-004</a></td><td>Required</td><td>Configure authentication using Easy Auth (App Service/Functions) or MSAL (SPA) with Entra ID</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -56,10 +73,15 @@ Configure Static Web App with linked backend API for managed API routing and aut
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Web/staticSites/linkedBackends</span> | <span style="text-wrap:nowrap;">api-backend</span> | Linked backend routing /api/* requests from SWA to Container App or Functions |
-| <span style="text-wrap:nowrap;">Microsoft.ManagedIdentity/userAssignedIdentities</span> | <span style="text-wrap:nowrap;">id-api</span> | User-assigned managed identity for the API backend |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Web/staticSites/linkedBackends</td><td>api-backend</td><td>Linked backend routing /api/* requests from SWA to Container App or Functions</td></tr>
+<tr><td>Microsoft.ManagedIdentity/userAssignedIdentities</td><td>id-api</td><td>User-assigned managed identity for the API backend</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -95,11 +117,16 @@ Configure Azure Front Door or CDN with origin groups for frontend + API backend 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/originGroups</span> | <span style="text-wrap:nowrap;">og-frontend</span> | Origin group for static frontend with health probes |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/afdEndpoints/routes</span> | <span style="text-wrap:nowrap;">route-frontend</span> | Route for /* to frontend origin group with caching enabled |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/securityPolicies</span> | <span style="text-wrap:nowrap;">waf-policy</span> | WAF security policy applied to the Front Door endpoint |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Cdn/profiles/originGroups</td><td>og-frontend</td><td>Origin group for static frontend with health probes</td></tr>
+<tr><td>Microsoft.Cdn/profiles/afdEndpoints/routes</td><td>route-frontend</td><td>Route for /* to frontend origin group with caching enabled</td></tr>
+<tr><td>Microsoft.Cdn/profiles/securityPolicies</td><td>waf-policy</td><td>WAF security policy applied to the Front Door endpoint</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -119,9 +146,14 @@ Configure authentication using Easy Auth (App Service/Functions) or MSAL (SPA) w
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Web/sites/config</span> | <span style="text-wrap:nowrap;">authsettingsV2</span> | Easy Auth v2 configuration for App Service with Entra ID provider |
-| <span style="text-wrap:nowrap;">Microsoft.Web/staticSites/config</span> | <span style="text-wrap:nowrap;">appsettings</span> | SWA app settings containing auth client ID and Key Vault-backed client secret |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Web/sites/config</td><td>authsettingsV2</td><td>Easy Auth v2 configuration for App Service with Entra ID provider</td></tr>
+<tr><td>Microsoft.Web/staticSites/config</td><td>appsettings</td><td>SWA app settings containing auth client ID and Key Vault-backed client secret</td></tr>
+</tbody>
+</table>
 
 <hr />

@@ -5,19 +5,29 @@ Governance policies for Event Driven
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Event Grid to Function App with dead-letter | System topic subscription delivering to Azure Function with managed identity and dead-letter storage |
-| Service Bus trigger with managed identity | Function App consuming Service Bus queue using managed identity connection string-free binding |
-| Event Hub to Stream Analytics pipeline | Real-time stream processing with Event Hub input, Stream Analytics windowed query, and blob output |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Event Grid to Function App with dead-letter</td><td>System topic subscription delivering to Azure Function with managed identity and dead-letter storage</td></tr>
+<tr><td>Service Bus trigger with managed identity</td><td>Function App consuming Service Bus queue using managed identity connection string-free binding</td></tr>
+<tr><td>Event Hub to Stream Analytics pipeline</td><td>Real-time stream processing with Event Hub input, Stream Analytics windowed query, and blob output</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use connection strings for event source authentication | Use managed identity with RBAC role assignments for all event source connections |
-| Do not skip dead-letter configuration on any event subscription or queue | Always configure dead-letter storage for Event Grid and ensure deadLetteringOnMessageExpiration for Service Bus |
-| Do not process events without idempotency checks | Use message deduplication (requiresDuplicateDetection) and implement idempotent event handlers |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use connection strings for event source authentication</td><td>Use managed identity with RBAC role assignments for all event source connections</td></tr>
+<tr><td>Do not skip dead-letter configuration on any event subscription or queue</td><td>Always configure dead-letter storage for Event Grid and ensure deadLetteringOnMessageExpiration for Service Bus</td></tr>
+<tr><td>Do not process events without idempotency checks</td><td>Use message deduplication (requiresDuplicateDetection) and implement idempotent event handlers</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,13 +41,20 @@ Governance policies for Event Driven
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[CC-INT-ED-001](#CC-INT-ED-001)</span> | Required | Wire Event Grid subscriptions to Function App or Container App endpoints with dead-letter storage and managed identity delivery |
-| <span style="text-wrap:nowrap;">[CC-INT-ED-002](#CC-INT-ED-002)</span> | Required | Wire Service Bus triggers to Function App or Container App using managed identity connections |
-| <span style="text-wrap:nowrap;">[CC-INT-ED-003](#CC-INT-ED-003)</span> | Required | Wire Event Hubs to Stream Analytics to Storage/SQL for real-time stream processing pipelines |
-| <span style="text-wrap:nowrap;">[CC-INT-ED-004](#CC-INT-ED-004)</span> | Required | Configure dead-letter queues for Service Bus and dead-letter storage for Event Grid |
-| <span style="text-wrap:nowrap;">[CC-INT-ED-005](#CC-INT-ED-005)</span> | Required | Implement poison message handling patterns for failed message processing |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#CC-INT-ED-001">CC-INT-ED-001</a></td><td>Required</td><td>Wire Event Grid subscriptions to Function App or Container App endpoints with dead-letter storage and managed identity delivery</td></tr>
+<tr><td><a href="#CC-INT-ED-002">CC-INT-ED-002</a></td><td>Required</td><td>Wire Service Bus triggers to Function App or Container App using managed identity connections</td></tr>
+<tr><td><a href="#CC-INT-ED-003">CC-INT-ED-003</a></td><td>Required</td><td>Wire Event Hubs to Stream Analytics to Storage/SQL for real-time stream processing pipelines</td></tr>
+<tr><td><a href="#CC-INT-ED-004">CC-INT-ED-004</a></td><td>Required</td><td>Configure dead-letter queues for Service Bus and dead-letter storage for Event Grid</td></tr>
+<tr><td><a href="#CC-INT-ED-005">CC-INT-ED-005</a></td><td>Required</td><td>Implement poison message handling patterns for failed message processing</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -59,11 +76,16 @@ Wire Event Grid subscriptions to Function App or Container App endpoints with de
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.EventGrid/systemTopics</span> | <span style="text-wrap:nowrap;">system-topic</span> | System topic with managed identity for secure event delivery |
-| <span style="text-wrap:nowrap;">Microsoft.Storage/storageAccounts</span> | <span style="text-wrap:nowrap;">dead-letter-storage</span> | Storage account with blob container for dead-letter event capture |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">eg-dlq-role</span> | Storage Blob Data Contributor role for Event Grid to write dead-letter blobs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.EventGrid/systemTopics</td><td>system-topic</td><td>System topic with managed identity for secure event delivery</td></tr>
+<tr><td>Microsoft.Storage/storageAccounts</td><td>dead-letter-storage</td><td>Storage account with blob container for dead-letter event capture</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>eg-dlq-role</td><td>Storage Blob Data Contributor role for Event Grid to write dead-letter blobs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -85,9 +107,14 @@ Wire Service Bus triggers to Function App or Container App using managed identit
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">fn-sb-data-receiver</span> | Azure Service Bus Data Receiver role (4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0) for Function App identity |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>fn-sb-data-receiver</td><td>Azure Service Bus Data Receiver role (4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0) for Function App identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -109,10 +136,15 @@ Wire Event Hubs to Stream Analytics to Storage/SQL for real-time stream processi
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.EventHub/namespaces/eventhubs/consumergroups</span> | <span style="text-wrap:nowrap;">asa-consumer-group</span> | Dedicated consumer group for Stream Analytics — never use $Default |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">asa-eh-receiver</span> | Azure Event Hubs Data Receiver role for Stream Analytics managed identity |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.EventHub/namespaces/eventhubs/consumergroups</td><td>asa-consumer-group</td><td>Dedicated consumer group for Stream Analytics — never use $Default</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>asa-eh-receiver</td><td>Azure Event Hubs Data Receiver role for Stream Analytics managed identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -152,9 +184,14 @@ Implement poison message handling patterns for failed message processing
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/metricAlerts</span> | <span style="text-wrap:nowrap;">dlq-depth-alert</span> | Alert when dead-letter queue depth exceeds threshold — triggers investigation |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/actionGroups</span> | <span style="text-wrap:nowrap;">ops-action-group</span> | Action group for dead-letter alerts — email and webhook notifications |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/metricAlerts</td><td>dlq-depth-alert</td><td>Alert when dead-letter queue depth exceeds threshold — triggers investigation</td></tr>
+<tr><td>Microsoft.Insights/actionGroups</td><td>ops-action-group</td><td>Action group for dead-letter alerts — email and webhook notifications</td></tr>
+</tbody>
+</table>
 
 <hr />

@@ -30,9 +30,16 @@ TLS version below 1.2 detected — set minimum TLS version to 1.2.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.Cache/redis</li><li>Microsoft.Web/sites</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'min_tls_version = "1.0"'</li><li>'min_tls_version = "1.1"'</li><li>'minimum_tls_version = "1.0"'</li><li>'minimum_tls_version = "1.1"'</li><li>'tls1_0'</li><li>'tls1_1'</li></ul>|<ul><li>'min_tls_version = "1.2"'</li><li>'minimum_tls_version = "1.2"'</li><li>'minimalTlsVersion = "1.2"'</li><li>'minimumTlsVersion = "TLS1_2"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.Sql/servers</li><li>Microsoft.Cache/redis</li><li>Microsoft.Web/sites</li><li>Microsoft.KeyVault/vaults</li><li>Microsoft.ServiceBus/namespaces</li><li>Microsoft.EventHub/namespaces</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul></td><td><ul><li>'min_tls_version = "1.0"'</li><li>'min_tls_version = "1.1"'</li><li>'minimum_tls_version = "1.0"'</li><li>'minimum_tls_version = "1.1"'</li><li>'tls1_0'</li><li>'tls1_1'</li></ul></td><td><ul><li>'min_tls_version = "1.2"'</li><li>'minimum_tls_version = "1.2"'</li><li>'minimalTlsVersion = "1.2"'</li><li>'minimumTlsVersion = "TLS1_2"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -44,9 +51,16 @@ HTTPS not enforced — set https_only = true.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Web/sites</li></ul>|<ul><li>'https_only = false'</li><li>'https_required = false'</li></ul>|<ul><li>'https_only = true'</li><li>'httpsOnly = true'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Web/sites</li></ul></td><td><ul><li>'https_only = false'</li><li>'https_required = false'</li></ul></td><td><ul><li>'https_only = true'</li><li>'httpsOnly = true'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -58,8 +72,15 @@ SSL enforcement disabled — enable SSL and set minimum TLS 1.2.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.DBforMySQL/flexibleServers</li><li>Microsoft.DBforPostgreSQL/flexibleServers</li></ul>|<ul><li>'ssl_enforcement_enabled = false'</li><li>'ssl_minimal_tls_version_enforced = "tldisabled"'</li></ul>|<ul><li>'ssl_enforcement_enabled = true'</li><li>'sslEnforcement = "Enabled"'</li><li>'ssl_minimal_tls_version_enforced = "TLS1_2"'</li><li>'minimalTlsVersion = "TLS1_2"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.DBforMySQL/flexibleServers</li><li>Microsoft.DBforPostgreSQL/flexibleServers</li></ul></td><td><ul><li>'ssl_enforcement_enabled = false'</li><li>'ssl_minimal_tls_version_enforced = "tldisabled"'</li></ul></td><td><ul><li>'ssl_enforcement_enabled = true'</li><li>'sslEnforcement = "Enabled"'</li><li>'ssl_minimal_tls_version_enforced = "TLS1_2"'</li><li>'minimalTlsVersion = "TLS1_2"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

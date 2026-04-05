@@ -5,17 +5,27 @@ Governance policies for Private Endpoints
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Private Endpoint with DNS Zone and VNet Link | Complete private endpoint deployment with all four required components: PE, DNS Zone, VNet Link, DNS Zone Group |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Private Endpoint with DNS Zone and VNet Link</td><td>Complete private endpoint deployment with all four required components: PE, DNS Zone, VNet Link, DNS Zone Group</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not create a private endpoint without DNS configuration | Always create DNS Zone + VNet Link + DNS Zone Group alongside every private endpoint |
-| Do not use custom DNS zone names | Use the exact Azure-defined privatelink.*.* zone name for each service |
-| Do not place private endpoints in delegated subnets | Use a dedicated PE subnet (snet-pe) without delegations |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not create a private endpoint without DNS configuration</td><td>Always create DNS Zone + VNet Link + DNS Zone Group alongside every private endpoint</td></tr>
+<tr><td>Do not use custom DNS zone names</td><td>Use the exact Azure-defined privatelink.*.* zone name for each service</td></tr>
+<tr><td>Do not place private endpoints in delegated subnets</td><td>Use a dedicated PE subnet (snet-pe) without delegations</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -27,12 +37,19 @@ Governance policies for Private Endpoints
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-PE-001](#AZ-PE-001)</span> | Required | Every private endpoint must have a Private DNS Zone, VNet Link, and DNS Zone Group |
-| <span style="text-wrap:nowrap;">[AZ-PE-002](#AZ-PE-002)</span> | Required | Use correct Private DNS Zone names for each Azure service |
-| <span style="text-wrap:nowrap;">[AZ-PE-003](#AZ-PE-003)</span> | Required | Use standard naming convention: pe-{resource-name} for private endpoints |
-| <span style="text-wrap:nowrap;">[AZ-PE-004](#AZ-PE-004)</span> | Recommended | Centralize Private DNS Zones in a shared resource group for multi-resource architectures |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-PE-001">AZ-PE-001</a></td><td>Required</td><td>Every private endpoint must have a Private DNS Zone, VNet Link, and DNS Zone Group</td></tr>
+<tr><td><a href="#AZ-PE-002">AZ-PE-002</a></td><td>Required</td><td>Use correct Private DNS Zone names for each Azure service</td></tr>
+<tr><td><a href="#AZ-PE-003">AZ-PE-003</a></td><td>Required</td><td>Use standard naming convention: pe-{resource-name} for private endpoints</td></tr>
+<tr><td><a href="#AZ-PE-004">AZ-PE-004</a></td><td>Recommended</td><td>Centralize Private DNS Zones in a shared resource group for multi-resource architectures</td></tr>
+</tbody>
+</table>
 
 <hr />
 

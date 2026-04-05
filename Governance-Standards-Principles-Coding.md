@@ -7,13 +7,20 @@ Code quality standards for generated application and infrastructure code.
 
 ### Checks (5)
 
-| Check | Description |
-| ----- | ----------- |
-| <span style="text-wrap:nowrap;">[STAN-CODE-001](#STAN-CODE-001)</span> | Meaningful Names: Use descriptive, intention-revealing names for variables, functions, resources, and modules.  Avoid abbreviations unless they are universally understood (e.g., HTTP, URL, ID). |
-| <span style="text-wrap:nowrap;">[STAN-CODE-002](#STAN-CODE-002)</span> | Small Functions: Functions should be short and focused.  If a function exceeds roughly 30 lines, it likely does too much and should be split. |
-| <span style="text-wrap:nowrap;">[STAN-CODE-003](#STAN-CODE-003)</span> | Error Handling at Boundaries: Handle errors at system boundaries (user input, external APIs, file I/O).  Internal code should trust its contracts. |
-| <span style="text-wrap:nowrap;">[STAN-CODE-004](#STAN-CODE-004)</span> | Consistent Module Structure: Terraform modules should follow a consistent file layout: main.tf, variables.tf, outputs.tf, locals.tf, providers.tf. Bicep modules should separate parameters, resources, and outputs. |
-| <span style="text-wrap:nowrap;">[STAN-CODE-005](#STAN-CODE-005)</span> | Parameterize, Don't Hard-Code: All environment-specific values (names, regions, SKUs, IP ranges) must be parameterized via variables or parameters.  Never embed environment-specific values in resource definitions. |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#STAN-CODE-001">STAN-CODE-001</a></td><td>Meaningful Names: Use descriptive, intention-revealing names for variables, functions, resources, and modules.  Avoid abbreviations unless they are universally understood (e.g., HTTP, URL, ID).</td></tr>
+<tr><td><a href="#STAN-CODE-002">STAN-CODE-002</a></td><td>Small Functions: Functions should be short and focused.  If a function exceeds roughly 30 lines, it likely does too much and should be split.</td></tr>
+<tr><td><a href="#STAN-CODE-003">STAN-CODE-003</a></td><td>Error Handling at Boundaries: Handle errors at system boundaries (user input, external APIs, file I/O).  Internal code should trust its contracts.</td></tr>
+<tr><td><a href="#STAN-CODE-004">STAN-CODE-004</a></td><td>Consistent Module Structure: Terraform modules should follow a consistent file layout: main.tf, variables.tf, outputs.tf, locals.tf, providers.tf. Bicep modules should separate parameters, resources, and outputs.</td></tr>
+<tr><td><a href="#STAN-CODE-005">STAN-CODE-005</a></td><td>Parameterize, Don't Hard-Code: All environment-specific values (names, regions, SKUs, IP ranges) must be parameterized via variables or parameters.  Never embed environment-specific values in resource definitions.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

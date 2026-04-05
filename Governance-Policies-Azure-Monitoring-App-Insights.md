@@ -5,18 +5,28 @@ Governance policies for App Insights
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Application Insights linked to Log Analytics | Workspace-based Application Insights with connection string output for app configuration |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Application Insights linked to Log Analytics</td><td>Workspace-based Application Insights with connection string output for app configuration</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not create classic Application Insights without WorkspaceResourceId | Always set WorkspaceResourceId to link to Log Analytics Workspace |
-| Do not use API version 2024-03-01 for Microsoft.Insights/components | Use API version 2020-02-02 which is the current stable version |
-| Do not include publicNetworkAccess properties on Application Insights 2020-02-02 | Control network access via the linked Log Analytics Workspace and Azure Monitor Private Link Scope |
-| Do not use InstrumentationKey for new integrations | Use ConnectionString which includes the ingestion endpoint and is forward-compatible |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not create classic Application Insights without WorkspaceResourceId</td><td>Always set WorkspaceResourceId to link to Log Analytics Workspace</td></tr>
+<tr><td>Do not use API version 2024-03-01 for Microsoft.Insights/components</td><td>Use API version 2020-02-02 which is the current stable version</td></tr>
+<tr><td>Do not include publicNetworkAccess properties on Application Insights 2020-02-02</td><td>Control network access via the linked Log Analytics Workspace and Azure Monitor Private Link Scope</td></tr>
+<tr><td>Do not use InstrumentationKey for new integrations</td><td>Use ConnectionString which includes the ingestion endpoint and is forward-compatible</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -28,12 +38,19 @@ Governance policies for App Insights
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AI-001](#AZ-AI-001)</span> | Required | Create Application Insights linked to Log Analytics Workspace with workspace-based mode |
-| <span style="text-wrap:nowrap;">[AZ-AI-002](#AZ-AI-002)</span> | Required | Link Application Insights to Log Analytics Workspace via WorkspaceResourceId |
-| <span style="text-wrap:nowrap;">[AZ-AI-003](#AZ-AI-003)</span> | Recommended | Set SamplingPercentage to 100 for POC, reduce for high-traffic production |
-| <span style="text-wrap:nowrap;">[AZ-AI-004](#AZ-AI-004)</span> | Recommended | Output ConnectionString for downstream app configuration |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AI-001">AZ-AI-001</a></td><td>Required</td><td>Create Application Insights linked to Log Analytics Workspace with workspace-based mode</td></tr>
+<tr><td><a href="#AZ-AI-002">AZ-AI-002</a></td><td>Required</td><td>Link Application Insights to Log Analytics Workspace via WorkspaceResourceId</td></tr>
+<tr><td><a href="#AZ-AI-003">AZ-AI-003</a></td><td>Recommended</td><td>Set SamplingPercentage to 100 for POC, reduce for high-traffic production</td></tr>
+<tr><td><a href="#AZ-AI-004">AZ-AI-004</a></td><td>Recommended</td><td>Output ConnectionString for downstream app configuration</td></tr>
+</tbody>
+</table>
 
 <hr />
 

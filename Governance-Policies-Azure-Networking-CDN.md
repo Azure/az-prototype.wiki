@@ -5,16 +5,26 @@ Governance policies for Cdn
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| CDN Standard with HTTPS enforcement and compression | CDN profile with HTTPS-only delivery, compression, caching rules, and diagnostic logging |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>CDN Standard with HTTPS enforcement and compression</td><td>CDN profile with HTTPS-only delivery, compression, caching rules, and diagnostic logging</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not allow HTTP content delivery | Set isHttpAllowed to false or configure HTTP-to-HTTPS redirect rule |
-| Do not cache authenticated or user-specific content | Use appropriate Cache-Control headers and bypass caching for authenticated requests |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not allow HTTP content delivery</td><td>Set isHttpAllowed to false or configure HTTP-to-HTTPS redirect rule</td></tr>
+<tr><td>Do not cache authenticated or user-specific content</td><td>Use appropriate Cache-Control headers and bypass caching for authenticated requests</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,13 +35,20 @@ Governance policies for Cdn
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-CDN-001](#AZ-CDN-001)</span> | Required | Deploy Azure CDN Standard profile with HTTPS enforcement and optimized caching |
-| <span style="text-wrap:nowrap;">[AZ-CDN-002](#AZ-CDN-002)</span> | Required | Enforce HTTPS-only delivery with HTTP-to-HTTPS redirect |
-| <span style="text-wrap:nowrap;">[AZ-CDN-003](#AZ-CDN-003)</span> | Recommended | Enable compression for text-based content types |
-| <span style="text-wrap:nowrap;">[AZ-CDN-004](#AZ-CDN-004)</span> | Recommended | Configure custom domain with managed HTTPS certificate |
-| <span style="text-wrap:nowrap;">[AZ-CDN-005](#AZ-CDN-005)</span> | Recommended | Set appropriate cache TTLs and query string caching behavior |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-CDN-001">AZ-CDN-001</a></td><td>Required</td><td>Deploy Azure CDN Standard profile with HTTPS enforcement and optimized caching</td></tr>
+<tr><td><a href="#AZ-CDN-002">AZ-CDN-002</a></td><td>Required</td><td>Enforce HTTPS-only delivery with HTTP-to-HTTPS redirect</td></tr>
+<tr><td><a href="#AZ-CDN-003">AZ-CDN-003</a></td><td>Recommended</td><td>Enable compression for text-based content types</td></tr>
+<tr><td><a href="#AZ-CDN-004">AZ-CDN-004</a></td><td>Recommended</td><td>Configure custom domain with managed HTTPS certificate</td></tr>
+<tr><td><a href="#AZ-CDN-005">AZ-CDN-005</a></td><td>Recommended</td><td>Set appropriate cache TTLs and query string caching behavior</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,11 +65,16 @@ Deploy Azure CDN Standard profile with HTTPS enforcement and optimized caching
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/endpoints</span> | <span style="text-wrap:nowrap;">cdn-endpoint</span> | CDN endpoint with HTTPS enforcement and caching rules |
-| <span style="text-wrap:nowrap;">Microsoft.Cdn/profiles/endpoints/customDomains</span> | <span style="text-wrap:nowrap;">custom-domain</span> | Custom domain with managed HTTPS certificate for branded content delivery |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-cdn</span> | Diagnostic settings for CDN access logs and core analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Cdn/profiles/endpoints</td><td>cdn-endpoint</td><td>CDN endpoint with HTTPS enforcement and caching rules</td></tr>
+<tr><td>Microsoft.Cdn/profiles/endpoints/customDomains</td><td>custom-domain</td><td>Custom domain with managed HTTPS certificate for branded content delivery</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-cdn</td><td>Diagnostic settings for CDN access logs and core analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

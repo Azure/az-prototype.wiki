@@ -5,17 +5,27 @@ Governance policies for Resource Groups
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Resource Group with tags | Standard resource group with required tags and parameterized location |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Resource Group with tags</td><td>Standard resource group with required tags and parameterized location</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not hardcode resource group location | Use a variable/parameter for location to enable multi-region deployment |
-| Do not create resource groups without tags | Always include project, environment, owner, and created_by tags |
-| Do not put all resources in a single resource group | Separate by lifecycle boundary — shared infrastructure vs application resources |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not hardcode resource group location</td><td>Use a variable/parameter for location to enable multi-region deployment</td></tr>
+<tr><td>Do not create resource groups without tags</td><td>Always include project, environment, owner, and created_by tags</td></tr>
+<tr><td>Do not put all resources in a single resource group</td><td>Separate by lifecycle boundary — shared infrastructure vs application resources</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -27,13 +37,20 @@ Governance policies for Resource Groups
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-RG-001](#AZ-RG-001)</span> | Required | Create Resource Group with required tags and location from variable |
-| <span style="text-wrap:nowrap;">[AZ-RG-002](#AZ-RG-002)</span> | Required | Include mandatory tags: project, environment, owner, created_by |
-| <span style="text-wrap:nowrap;">[AZ-RG-003](#AZ-RG-003)</span> | Required | Set Bicep targetScope to subscription when creating resource groups |
-| <span style="text-wrap:nowrap;">[AZ-RG-004](#AZ-RG-004)</span> | Recommended | Use naming convention: rg-{project}-{environment}-{location} |
-| <span style="text-wrap:nowrap;">[AZ-RG-005](#AZ-RG-005)</span> | Recommended | Create separate resource groups for different lifecycle boundaries |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-RG-001">AZ-RG-001</a></td><td>Required</td><td>Create Resource Group with required tags and location from variable</td></tr>
+<tr><td><a href="#AZ-RG-002">AZ-RG-002</a></td><td>Required</td><td>Include mandatory tags: project, environment, owner, created_by</td></tr>
+<tr><td><a href="#AZ-RG-003">AZ-RG-003</a></td><td>Required</td><td>Set Bicep targetScope to subscription when creating resource groups</td></tr>
+<tr><td><a href="#AZ-RG-004">AZ-RG-004</a></td><td>Recommended</td><td>Use naming convention: rg-{project}-{environment}-{location}</td></tr>
+<tr><td><a href="#AZ-RG-005">AZ-RG-005</a></td><td>Recommended</td><td>Create separate resource groups for different lifecycle boundaries</td></tr>
+</tbody>
+</table>
 
 <hr />
 

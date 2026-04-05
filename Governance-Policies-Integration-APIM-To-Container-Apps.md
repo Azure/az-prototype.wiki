@@ -5,15 +5,25 @@ Governance policies for Apim To Container Apps
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| APIM backend with managed identity | Configure APIM backend pointing to internal Container App |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>APIM backend with managed identity</td><td>Configure APIM backend pointing to internal Container App</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not expose Container App endpoints directly to the internet | Use APIM as the gateway; set Container App ingress to internal |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not expose Container App endpoints directly to the internet</td><td>Use APIM as the gateway; set Container App ingress to internal</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -23,12 +33,19 @@ Governance policies for Apim To Container Apps
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[CC-INT-APIM-001](#CC-INT-APIM-001)</span> | Required | Route all external API traffic through API Management |
-| <span style="text-wrap:nowrap;">[CC-INT-APIM-002](#CC-INT-APIM-002)</span> | Required | Use APIM managed identity to authenticate to Container Apps |
-| <span style="text-wrap:nowrap;">[CC-INT-APIM-003](#CC-INT-APIM-003)</span> | Recommended | Set Container App ingress to internal-only when fronted by APIM |
-| <span style="text-wrap:nowrap;">[CC-INT-APIM-004](#CC-INT-APIM-004)</span> | Recommended | Configure APIM caching policies for read-heavy endpoints |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#CC-INT-APIM-001">CC-INT-APIM-001</a></td><td>Required</td><td>Route all external API traffic through API Management</td></tr>
+<tr><td><a href="#CC-INT-APIM-002">CC-INT-APIM-002</a></td><td>Required</td><td>Use APIM managed identity to authenticate to Container Apps</td></tr>
+<tr><td><a href="#CC-INT-APIM-003">CC-INT-APIM-003</a></td><td>Recommended</td><td>Set Container App ingress to internal-only when fronted by APIM</td></tr>
+<tr><td><a href="#CC-INT-APIM-004">CC-INT-APIM-004</a></td><td>Recommended</td><td>Configure APIM caching policies for read-heavy endpoints</td></tr>
+</tbody>
+</table>
 
 <hr />
 

@@ -5,16 +5,26 @@ Governance policies for Public Ip
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Standard zone-redundant public IP with DDoS diagnostics | Production-ready public IP with zone redundancy and DDoS monitoring |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Standard zone-redundant public IP with DDoS diagnostics</td><td>Production-ready public IP with zone redundancy and DDoS monitoring</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Basic SKU public IPs | Always use Standard SKU — Basic is being retired |
-| Do not assign public IPs directly to virtual machines | Use Azure Bastion for management access and internal load balancers for application traffic |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Basic SKU public IPs</td><td>Always use Standard SKU — Basic is being retired</td></tr>
+<tr><td>Do not assign public IPs directly to virtual machines</td><td>Use Azure Bastion for management access and internal load balancers for application traffic</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Public Ip
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-PIP-001](#AZ-PIP-001)</span> | Required | Deploy public IP addresses with Standard SKU and static allocation |
-| <span style="text-wrap:nowrap;">[AZ-PIP-002](#AZ-PIP-002)</span> | Required | Deploy zone-redundant public IPs for production workloads |
-| <span style="text-wrap:nowrap;">[AZ-PIP-003](#AZ-PIP-003)</span> | Recommended | Minimize the use of public IP addresses — prefer private endpoints and internal load balancers |
-| <span style="text-wrap:nowrap;">[AZ-PIP-004](#AZ-PIP-004)</span> | Recommended | Enable diagnostic settings for public IP address DDoS and flow logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-PIP-001">AZ-PIP-001</a></td><td>Required</td><td>Deploy public IP addresses with Standard SKU and static allocation</td></tr>
+<tr><td><a href="#AZ-PIP-002">AZ-PIP-002</a></td><td>Required</td><td>Deploy zone-redundant public IPs for production workloads</td></tr>
+<tr><td><a href="#AZ-PIP-003">AZ-PIP-003</a></td><td>Recommended</td><td>Minimize the use of public IP addresses — prefer private endpoints and internal load balancers</td></tr>
+<tr><td><a href="#AZ-PIP-004">AZ-PIP-004</a></td><td>Recommended</td><td>Enable diagnostic settings for public IP address DDoS and flow logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,10 +64,15 @@ Deploy public IP addresses with Standard SKU and static allocation
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/ddosProtectionPlans</span> | <span style="text-wrap:nowrap;">ddos-plan</span> | DDoS protection for production workloads |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-udr</span> | Route logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/ddosProtectionPlans</td><td>ddos-plan</td><td>DDoS protection for production workloads</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-udr</td><td>Route logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -80,10 +102,15 @@ Minimize the use of public IP addresses — prefer private endpoints and interna
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-service</span> | Replace public endpoints |
-| <span style="text-wrap:nowrap;">Microsoft.Network/loadBalancers</span> | <span style="text-wrap:nowrap;">lb-internal</span> | Internal LB instead of public |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-service</td><td>Replace public endpoints</td></tr>
+<tr><td>Microsoft.Network/loadBalancers</td><td>lb-internal</td><td>Internal LB instead of public</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -100,8 +127,13 @@ Enable diagnostic settings for public IP address DDoS and flow logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />

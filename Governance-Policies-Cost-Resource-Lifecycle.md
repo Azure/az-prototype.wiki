@@ -5,18 +5,28 @@ Governance policies for Resource Lifecycle
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Cost-optimized resource lifecycle | Combine auto-shutdown, lifecycle policies, retention limits, mandatory tags, and budget alerts for comprehensive cost governance |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Cost-optimized resource lifecycle</td><td>Combine auto-shutdown, lifecycle policies, retention limits, mandatory tags, and budget alerts for comprehensive cost governance</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy resources without cost tracking tags | Apply Environment, CostCenter, Owner, and Project tags to every resource |
-| Do not set unlimited log retention for dev/POC | Use 30 days for dev/POC; use 90 days with archive tier for production |
-| Do not forget to configure budget alerts | Create a monthly budget with 50%, 80%, 100% actual and 120% forecasted thresholds |
-| Do not leave dev VMs running 24/7 | Configure auto-shutdown at 7 PM with 30-minute notification |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy resources without cost tracking tags</td><td>Apply Environment, CostCenter, Owner, and Project tags to every resource</td></tr>
+<tr><td>Do not set unlimited log retention for dev/POC</td><td>Use 30 days for dev/POC; use 90 days with archive tier for production</td></tr>
+<tr><td>Do not forget to configure budget alerts</td><td>Create a monthly budget with 50%, 80%, 100% actual and 120% forecasted thresholds</td></tr>
+<tr><td>Do not leave dev VMs running 24/7</td><td>Configure auto-shutdown at 7 PM with 30-minute notification</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,14 +40,21 @@ Governance policies for Resource Lifecycle
 
 ### Checks (6)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-001](#WAF-COST-LIFE-001)</span> | Required | Configure auto-shutdown schedules for dev/POC VMs — shut down at 7 PM, no auto-start |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-002](#WAF-COST-LIFE-002)</span> | Required | Configure storage lifecycle management policies — move to Cool after 30 days, Archive after 90 days, delete after 365 days |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-003](#WAF-COST-LIFE-003)</span> | Required | Set appropriate Log Analytics retention — 30 days for dev/POC, 90 days for production, with archive tier for compliance |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-004](#WAF-COST-LIFE-004)</span> | Required | Configure appropriate soft-delete retention periods — shorter for dev/POC, longer for production |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-005](#WAF-COST-LIFE-005)</span> | Required | Apply mandatory cost tracking tags to all resources — Environment, CostCenter, Owner, Project |
-| <span style="text-wrap:nowrap;">[WAF-COST-LIFE-006](#WAF-COST-LIFE-006)</span> | Required | Configure Azure budget alerts with action groups — monthly budget with 50%, 80%, 100%, and 120% thresholds |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-COST-LIFE-001">WAF-COST-LIFE-001</a></td><td>Required</td><td>Configure auto-shutdown schedules for dev/POC VMs — shut down at 7 PM, no auto-start</td></tr>
+<tr><td><a href="#WAF-COST-LIFE-002">WAF-COST-LIFE-002</a></td><td>Required</td><td>Configure storage lifecycle management policies — move to Cool after 30 days, Archive after 90 days, delete after 365 days</td></tr>
+<tr><td><a href="#WAF-COST-LIFE-003">WAF-COST-LIFE-003</a></td><td>Required</td><td>Set appropriate Log Analytics retention — 30 days for dev/POC, 90 days for production, with archive tier for compliance</td></tr>
+<tr><td><a href="#WAF-COST-LIFE-004">WAF-COST-LIFE-004</a></td><td>Required</td><td>Configure appropriate soft-delete retention periods — shorter for dev/POC, longer for production</td></tr>
+<tr><td><a href="#WAF-COST-LIFE-005">WAF-COST-LIFE-005</a></td><td>Required</td><td>Apply mandatory cost tracking tags to all resources — Environment, CostCenter, Owner, Project</td></tr>
+<tr><td><a href="#WAF-COST-LIFE-006">WAF-COST-LIFE-006</a></td><td>Required</td><td>Configure Azure budget alerts with action groups — monthly budget with 50%, 80%, 100%, and 120% thresholds</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -149,8 +166,13 @@ Configure Azure budget alerts with action groups — monthly budget with 50%, 80
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/actionGroups</span> | <span style="text-wrap:nowrap;">ag-ops</span> | Action group for budget alert notifications — required for budget alerts to trigger email/webhook notifications |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/actionGroups</td><td>ag-ops</td><td>Action group for budget alert notifications — required for budget alerts to trigger email/webhook notifications</td></tr>
+</tbody>
+</table>
 
 <hr />

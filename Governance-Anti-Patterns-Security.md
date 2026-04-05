@@ -34,9 +34,16 @@ Possible credential/secret in output — use managed identity instead of connect
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'connection_string'</li><li>'connectionstring'</li><li>'access_key'</li><li>'accesskey'</li><li>'account_key'</li><li>'accountkey'</li><li>'shared_access_key'</li><li>'client_secret'</li><li>'password ='</li><li>'password="'</li><li>'password=''</li></ul>|<ul><li>'# Use managed identity via DefaultAzureCredential'</li><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'connection_string'</li><li>'connectionstring'</li><li>'access_key'</li><li>'accesskey'</li><li>'account_key'</li><li>'accountkey'</li><li>'shared_access_key'</li><li>'client_secret'</li><li>'password ='</li><li>'password="'</li><li>'password=''</li></ul></td><td><ul><li>'# Use managed identity via DefaultAzureCredential'</li><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,9 +55,16 @@ Admin credentials detected — disable admin user and use managed identity with 
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.ContainerRegistry/registries</li></ul>|<ul><li>'admin_enabled = true'</li><li>'admin_username'</li><li>'admin_password'</li><li>'adminUserEnabled = true'</li></ul>|<ul><li>'admin_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.ContainerRegistry/registries</li></ul></td><td><ul><li>'admin_enabled = true'</li><li>'admin_username'</li><li>'admin_password'</li><li>'adminUserEnabled = true'</li></ul></td><td><ul><li>'admin_enabled = false'</li><li>'adminUserEnabled = false'</li><li>'# Use managed identity with AcrPull role assignment'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -62,9 +76,16 @@ Possible hardcoded value detected — externalize to Key Vault or use variables.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'hardcoded'</li><li>'hard-coded'</li><li>'hard coded'</li></ul>|<ul><li>'# Externalize secrets to Key Vault or use managed identity'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'hardcoded'</li><li>'hard-coded'</li><li>'hard coded'</li></ul></td><td><ul><li>'# Externalize secrets to Key Vault or use managed identity'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -76,9 +97,16 @@ Encryption at rest is disabled — enable TDE for SQL, SSE for Storage.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Sql/servers</li><li>Microsoft.Sql/servers/databases</li><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul>|<ul><li>'disable_tde'</li><li>'transparent_data_encryption = false'</li><li>'encryption_at_rest = false'</li></ul>|<ul><li>'transparent_data_encryption = true'</li><li>'transparentDataEncryption = "Enabled"'</li><li>'encryption_at_rest = true'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Sql/servers</li><li>Microsoft.Sql/servers/databases</li><li>Microsoft.Storage/storageAccounts</li><li>Microsoft.DocumentDB/databaseAccounts</li></ul></td><td><ul><li>'disable_tde'</li><li>'transparent_data_encryption = false'</li><li>'encryption_at_rest = false'</li></ul></td><td><ul><li>'transparent_data_encryption = true'</li><li>'transparentDataEncryption = "Enabled"'</li><li>'encryption_at_rest = true'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -90,9 +118,16 @@ Sensitive value in Terraform output — remove the output or add sensitive = tru
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'output "cosmos_account_primary_key"'</li><li>'output "cosmos_primary_key"'</li><li>'output "cosmos_connection_strings"'</li><li>'output "primary_key"'</li><li>'output "primary_connection_string"'</li><li>'output "secondary_key"'</li><li>'output "storage_account_key"'</li><li>'output "storage_primary_key"'</li><li>'output "sql_admin_password"'</li></ul>|<ul><li>'# Remove sensitive outputs — use managed identity for service-to-service auth'</li><li>'output "resource_id"'</li><li>'output "principal_id"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'output "cosmos_account_primary_key"'</li><li>'output "cosmos_primary_key"'</li><li>'output "cosmos_connection_strings"'</li><li>'output "primary_key"'</li><li>'output "primary_connection_string"'</li><li>'output "secondary_key"'</li><li>'output "storage_account_key"'</li><li>'output "storage_primary_key"'</li><li>'output "sql_admin_password"'</li></ul></td><td><ul><li>'# Remove sensitive outputs — use managed identity for service-to-service auth'</li><li>'output "resource_id"'</li><li>'output "principal_id"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -104,9 +139,16 @@ Deprecated sensitive output detected — remove the output entirely instead of a
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'DO NOT USE - use managed identity'</li><li>'DEPRECATED: Use managed identity'</li><li>'WARNING: Do not use'</li></ul>|<ul><li>'# Remove this output entirely — do not emit sensitive values'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'DO NOT USE - use managed identity'</li><li>'DEPRECATED: Use managed identity'</li><li>'WARNING: Do not use'</li></ul></td><td><ul><li>'# Remove this output entirely — do not emit sensitive values'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -118,8 +160,15 @@ Overprivileged role assignment detected — use the most specific built-in role 
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Authorization/roleAssignments</li></ul>|<ul><li>'"Owner"'</li><li>'"Contributor"'</li></ul>|<ul><li>'"Storage Blob Data Contributor"'</li><li>'"Key Vault Secrets User"'</li><li>'# Use the most specific built-in role at the narrowest scope'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Authorization/roleAssignments</li></ul></td><td><ul><li>'"Owner"'</li><li>'"Contributor"'</li></ul></td><td><ul><li>'"Storage Blob Data Contributor"'</li><li>'"Key Vault Secrets User"'</li><li>'# Use the most specific built-in role at the narrowest scope'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

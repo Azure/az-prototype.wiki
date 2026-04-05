@@ -5,16 +5,26 @@ Governance policies for Iot Hub
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| IoT Hub Standard with private endpoint and DPS | Production IoT Hub with Entra auth, private endpoints, and device provisioning |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>IoT Hub Standard with private endpoint and DPS</td><td>Production IoT Hub with Entra auth, private endpoints, and device provisioning</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not expose IoT Hub to the public internet | Disable public access and use private endpoints |
-| Do not use symmetric keys for large device fleets | Use X.509 certificates with Device Provisioning Service |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not expose IoT Hub to the public internet</td><td>Disable public access and use private endpoints</td></tr>
+<tr><td>Do not use symmetric keys for large device fleets</td><td>Use X.509 certificates with Device Provisioning Service</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,11 +35,18 @@ Governance policies for Iot Hub
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-IOT-001](#AZ-IOT-001)</span> | Required | Deploy IoT Hub with Standard tier, managed identity, TLS 1.2, and public access disabled |
-| <span style="text-wrap:nowrap;">[AZ-IOT-002](#AZ-IOT-002)</span> | Required | Use X.509 certificates or TPM attestation for device authentication |
-| <span style="text-wrap:nowrap;">[AZ-IOT-003](#AZ-IOT-003)</span> | Recommended | Enable diagnostic settings for IoT Hub operations and device telemetry |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-IOT-001">AZ-IOT-001</a></td><td>Required</td><td>Deploy IoT Hub with Standard tier, managed identity, TLS 1.2, and public access disabled</td></tr>
+<tr><td><a href="#AZ-IOT-002">AZ-IOT-002</a></td><td>Required</td><td>Use X.509 certificates or TPM attestation for device authentication</td></tr>
+<tr><td><a href="#AZ-IOT-003">AZ-IOT-003</a></td><td>Recommended</td><td>Enable diagnostic settings for IoT Hub operations and device telemetry</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -46,12 +63,17 @@ Deploy IoT Hub with Standard tier, managed identity, TLS 1.2, and public access 
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-iothub</span> | Private endpoint for IoT Hub with groupId 'iotHub' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azure-devices.net</span> | Private DNS zone for IoT Hub private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Devices/provisioningServices</span> | <span style="text-wrap:nowrap;">dps</span> | Device Provisioning Service for automated X.509 device enrollment |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-iothub</span> | Diagnostic settings routing connection, telemetry, and routing logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-iothub</td><td>Private endpoint for IoT Hub with groupId 'iotHub'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azure-devices.net</td><td>Private DNS zone for IoT Hub private endpoint resolution</td></tr>
+<tr><td>Microsoft.Devices/provisioningServices</td><td>dps</td><td>Device Provisioning Service for automated X.509 device enrollment</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-iothub</td><td>Diagnostic settings routing connection, telemetry, and routing logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -68,10 +90,15 @@ Use X.509 certificates or TPM attestation for device authentication
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Devices/IotHubs</span> | <span style="text-wrap:nowrap;">iot-hub</span> | Parent IoT Hub that the DPS enrollment connects to |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-certs</span> | Key Vault storing X.509 CA certificates for device authentication |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Devices/IotHubs</td><td>iot-hub</td><td>Parent IoT Hub that the DPS enrollment connects to</td></tr>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-certs</td><td>Key Vault storing X.509 CA certificates for device authentication</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -88,8 +115,13 @@ Enable diagnostic settings for IoT Hub operations and device telemetry
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for IoT Hub diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for IoT Hub diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

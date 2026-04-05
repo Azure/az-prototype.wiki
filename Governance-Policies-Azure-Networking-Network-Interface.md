@@ -5,16 +5,26 @@ Governance policies for Network Interface
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Network interface with NSG and accelerated networking | Production NIC with mandatory NSG, no public IP, and accelerated networking |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Network interface with NSG and accelerated networking</td><td>Production NIC with mandatory NSG, no public IP, and accelerated networking</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy NICs without a Network Security Group | Always associate an NSG with every NIC or its subnet |
-| Do not assign public IP addresses to NICs | Use Azure Bastion for management and internal load balancers for application access |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy NICs without a Network Security Group</td><td>Always associate an NSG with every NIC or its subnet</td></tr>
+<tr><td>Do not assign public IP addresses to NICs</td><td>Use Azure Bastion for management and internal load balancers for application access</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Network Interface
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-NIC-001](#AZ-NIC-001)</span> | Required | Associate every NIC with a Network Security Group |
-| <span style="text-wrap:nowrap;">[AZ-NIC-002](#AZ-NIC-002)</span> | Required | Do not assign public IP addresses directly to network interfaces |
-| <span style="text-wrap:nowrap;">[AZ-NIC-003](#AZ-NIC-003)</span> | Recommended | Enable accelerated networking on supported VM sizes |
-| <span style="text-wrap:nowrap;">[AZ-NIC-004](#AZ-NIC-004)</span> | Recommended | Use static private IP allocation for infrastructure VMs (domain controllers, DNS servers) |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-NIC-001">AZ-NIC-001</a></td><td>Required</td><td>Associate every NIC with a Network Security Group</td></tr>
+<tr><td><a href="#AZ-NIC-002">AZ-NIC-002</a></td><td>Required</td><td>Do not assign public IP addresses directly to network interfaces</td></tr>
+<tr><td><a href="#AZ-NIC-003">AZ-NIC-003</a></td><td>Recommended</td><td>Enable accelerated networking on supported VM sizes</td></tr>
+<tr><td><a href="#AZ-NIC-004">AZ-NIC-004</a></td><td>Recommended</td><td>Use static private IP allocation for infrastructure VMs (domain controllers, DNS servers)</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,10 +64,15 @@ Associate every NIC with a Network Security Group
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-resource</span> | NSG with least-privilege rules |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">snet-resource</span> | Target subnet |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-resource</td><td>NSG with least-privilege rules</td></tr>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>snet-resource</td><td>Target subnet</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -67,10 +89,15 @@ Do not assign public IP addresses directly to network interfaces
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/bastionHosts</span> | <span style="text-wrap:nowrap;">bas-mgmt</span> | For management access instead of public IPs |
-| <span style="text-wrap:nowrap;">Microsoft.Network/loadBalancers</span> | <span style="text-wrap:nowrap;">lb</span> | For application traffic instead of public IPs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/bastionHosts</td><td>bas-mgmt</td><td>For management access instead of public IPs</td></tr>
+<tr><td>Microsoft.Network/loadBalancers</td><td>lb</td><td>For application traffic instead of public IPs</td></tr>
+</tbody>
+</table>
 
 <hr />
 

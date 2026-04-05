@@ -5,18 +5,28 @@ Governance policies for AKS
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| AKS with Azure AD RBAC and workload identity | Complete AKS deployment with private cluster, Azure AD RBAC, workload identity, VNet integration, and container monitoring |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>AKS with Azure AD RBAC and workload identity</td><td>Complete AKS deployment with private cluster, Azure AD RBAC, workload identity, VNet integration, and container monitoring</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use service principal for AKS identity | Use user-assigned managed identity |
-| Do not expose API server publicly | Enable private cluster with enablePrivateCluster = true |
-| Do not use kubenet network plugin | Use azure CNI for full VNet integration |
-| Do not use pod identity (deprecated) | Use workload identity with OIDC issuer |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use service principal for AKS identity</td><td>Use user-assigned managed identity</td></tr>
+<tr><td>Do not expose API server publicly</td><td>Enable private cluster with enablePrivateCluster = true</td></tr>
+<tr><td>Do not use kubenet network plugin</td><td>Use azure CNI for full VNet integration</td></tr>
+<tr><td>Do not use pod identity (deprecated)</td><td>Use workload identity with OIDC issuer</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -32,19 +42,26 @@ Governance policies for AKS
 
 ### Checks (11)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AKS-001](#AZ-AKS-001)</span> | Required | Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity |
-| <span style="text-wrap:nowrap;">[AZ-AKS-002](#AZ-AKS-002)</span> | Required | Enable OMS agent addon for container monitoring |
-| <span style="text-wrap:nowrap;">[AZ-AKS-003](#AZ-AKS-003)</span> | Required | Use VNet integration with azure CNI for network policy support |
-| <span style="text-wrap:nowrap;">[AZ-AKS-004](#AZ-AKS-004)</span> | Recommended | Use Free tier for POC, Standard tier for production |
-| <span style="text-wrap:nowrap;">[AZ-AKS-005](#AZ-AKS-005)</span> | Recommended | Enable cluster autoscaler on node pools |
-| <span style="text-wrap:nowrap;">[AZ-AKS-006](#AZ-AKS-006)</span> | Required | Enable Microsoft Defender for Containers on the cluster |
-| <span style="text-wrap:nowrap;">[AZ-AKS-007](#AZ-AKS-007)</span> | Required | Enable Azure Policy addon for AKS to enforce pod security and compliance |
-| <span style="text-wrap:nowrap;">[AZ-AKS-008](#AZ-AKS-008)</span> | Recommended | Disable local accounts and enforce Microsoft Entra ID-only authentication |
-| <span style="text-wrap:nowrap;">[AZ-AKS-009](#AZ-AKS-009)</span> | Recommended | Use availability zones for AKS node pools |
-| <span style="text-wrap:nowrap;">[AZ-AKS-010](#AZ-AKS-010)</span> | Recommended | Use NAT gateway for clusters with many concurrent outbound connections |
-| <span style="text-wrap:nowrap;">[AZ-AKS-011](#AZ-AKS-011)</span> | Recommended | Use the AKS uptime SLA (Standard tier) for production-grade clusters |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AKS-001">AZ-AKS-001</a></td><td>Required</td><td>Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and managed identity</td></tr>
+<tr><td><a href="#AZ-AKS-002">AZ-AKS-002</a></td><td>Required</td><td>Enable OMS agent addon for container monitoring</td></tr>
+<tr><td><a href="#AZ-AKS-003">AZ-AKS-003</a></td><td>Required</td><td>Use VNet integration with azure CNI for network policy support</td></tr>
+<tr><td><a href="#AZ-AKS-004">AZ-AKS-004</a></td><td>Recommended</td><td>Use Free tier for POC, Standard tier for production</td></tr>
+<tr><td><a href="#AZ-AKS-005">AZ-AKS-005</a></td><td>Recommended</td><td>Enable cluster autoscaler on node pools</td></tr>
+<tr><td><a href="#AZ-AKS-006">AZ-AKS-006</a></td><td>Required</td><td>Enable Microsoft Defender for Containers on the cluster</td></tr>
+<tr><td><a href="#AZ-AKS-007">AZ-AKS-007</a></td><td>Required</td><td>Enable Azure Policy addon for AKS to enforce pod security and compliance</td></tr>
+<tr><td><a href="#AZ-AKS-008">AZ-AKS-008</a></td><td>Recommended</td><td>Disable local accounts and enforce Microsoft Entra ID-only authentication</td></tr>
+<tr><td><a href="#AZ-AKS-009">AZ-AKS-009</a></td><td>Recommended</td><td>Use availability zones for AKS node pools</td></tr>
+<tr><td><a href="#AZ-AKS-010">AZ-AKS-010</a></td><td>Recommended</td><td>Use NAT gateway for clusters with many concurrent outbound connections</td></tr>
+<tr><td><a href="#AZ-AKS-011">AZ-AKS-011</a></td><td>Recommended</td><td>Use the AKS uptime SLA (Standard tier) for production-grade clusters</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -61,10 +78,15 @@ Create AKS cluster with Azure AD RBAC, workload identity, private cluster, and m
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.{location}.azmk8s.io</span> | Private DNS zone for AKS private cluster API server resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Network Contributor</span> | Network Contributor role for AKS identity on the VNet subnet |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.{location}.azmk8s.io</td><td>Private DNS zone for AKS private cluster API server resolution</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Network Contributor</td><td>Network Contributor role for AKS identity on the VNet subnet</td></tr>
+</tbody>
+</table>
 
 <hr />
 

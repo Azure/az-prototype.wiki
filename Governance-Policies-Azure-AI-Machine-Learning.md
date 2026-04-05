@@ -5,17 +5,27 @@ Governance policies for Machine Learning
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| ML workspace with managed network and CMK | Secure ML workspace with network isolation, CMK encryption, and associated resources |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>ML workspace with managed network and CMK</td><td>Secure ML workspace with network isolation, CMK encryption, and associated resources</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy ML workspace without associated Key Vault, Storage, and App Insights | Always provision the four required dependency resources before workspace creation |
-| Do not use workspace access keys for programmatic access | Use managed identity and RBAC role assignments (AzureML Data Scientist) |
-| Do not deploy compute with public IPs | Set enableNodePublicIp=false and use managed network isolation |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy ML workspace without associated Key Vault, Storage, and App Insights</td><td>Always provision the four required dependency resources before workspace creation</td></tr>
+<tr><td>Do not use workspace access keys for programmatic access</td><td>Use managed identity and RBAC role assignments (AzureML Data Scientist)</td></tr>
+<tr><td>Do not deploy compute with public IPs</td><td>Set enableNodePublicIp=false and use managed network isolation</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,11 +36,18 @@ Governance policies for Machine Learning
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ML-001](#AZ-ML-001)</span> | Required | Deploy Azure Machine Learning workspace with managed identity, high business impact, and no public access |
-| <span style="text-wrap:nowrap;">[AZ-ML-002](#AZ-ML-002)</span> | Required | Deploy compute instances and clusters with managed identity and no public IP |
-| <span style="text-wrap:nowrap;">[AZ-ML-003](#AZ-ML-003)</span> | Recommended | Use managed online endpoints with managed identity for model serving |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ML-001">AZ-ML-001</a></td><td>Required</td><td>Deploy Azure Machine Learning workspace with managed identity, high business impact, and no public access</td></tr>
+<tr><td><a href="#AZ-ML-002">AZ-ML-002</a></td><td>Required</td><td>Deploy compute instances and clusters with managed identity and no public IP</td></tr>
+<tr><td><a href="#AZ-ML-003">AZ-ML-003</a></td><td>Recommended</td><td>Use managed online endpoints with managed identity for model serving</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy Azure Machine Learning workspace with managed identity, high business imp
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-ml-workspace</span> | Private endpoint for ML workspace to eliminate public network exposure |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.api.azureml.ms</span> | Private DNS zone for ML workspace API endpoint |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.notebooks.azure.net</span> | Private DNS zone for ML workspace notebook endpoint |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-ml-workspace</span> | Diagnostic settings to route ML workspace activity logs to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">AzureML Data Scientist / Compute Operator</span> | RBAC role assignments for data scientists and compute operators |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-ml-workspace</td><td>Private endpoint for ML workspace to eliminate public network exposure</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.api.azureml.ms</td><td>Private DNS zone for ML workspace API endpoint</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.notebooks.azure.net</td><td>Private DNS zone for ML workspace notebook endpoint</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-ml-workspace</td><td>Diagnostic settings to route ML workspace activity logs to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>AzureML Data Scientist / Compute Operator</td><td>RBAC role assignments for data scientists and compute operators</td></tr>
+</tbody>
+</table>
 
 <hr />
 

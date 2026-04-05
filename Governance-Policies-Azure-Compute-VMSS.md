@@ -5,16 +5,26 @@ Governance policies for Vmss
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| VMSS Flexible with autoscale and encryption | Zone-redundant VMSS with Flexible orchestration, CMK encryption, and autoscale |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>VMSS Flexible with autoscale and encryption</td><td>Zone-redundant VMSS with Flexible orchestration, CMK encryption, and autoscale</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Uniform orchestration for new VMSS deployments | Use Flexible orchestration mode for better availability and flexibility |
-| Do not use password authentication for Linux VMSS instances | Use SSH key authentication with disablePasswordAuthentication: true |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Uniform orchestration for new VMSS deployments</td><td>Use Flexible orchestration mode for better availability and flexibility</td></tr>
+<tr><td>Do not use password authentication for Linux VMSS instances</td><td>Use SSH key authentication with disablePasswordAuthentication: true</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Vmss
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-VMSS-001](#AZ-VMSS-001)</span> | Required | Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution |
-| <span style="text-wrap:nowrap;">[AZ-VMSS-002](#AZ-VMSS-002)</span> | Required | Enable encryption at host for VMSS instances |
-| <span style="text-wrap:nowrap;">[AZ-VMSS-003](#AZ-VMSS-003)</span> | Required | Configure autoscale rules based on relevant metrics |
-| <span style="text-wrap:nowrap;">[AZ-VMSS-004](#AZ-VMSS-004)</span> | Recommended | Enable automatic OS upgrades and automatic instance repairs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-VMSS-001">AZ-VMSS-001</a></td><td>Required</td><td>Deploy VMSS with Flexible orchestration mode, managed identity, and zone distribution</td></tr>
+<tr><td><a href="#AZ-VMSS-002">AZ-VMSS-002</a></td><td>Required</td><td>Enable encryption at host for VMSS instances</td></tr>
+<tr><td><a href="#AZ-VMSS-003">AZ-VMSS-003</a></td><td>Required</td><td>Configure autoscale rules based on relevant metrics</td></tr>
+<tr><td><a href="#AZ-VMSS-004">AZ-VMSS-004</a></td><td>Recommended</td><td>Enable automatic OS upgrades and automatic instance repairs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy VMSS with Flexible orchestration mode, managed identity, and zone distrib
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-vmss</span> | Network security group applied to VMSS network interface configurations |
-| <span style="text-wrap:nowrap;">Microsoft.Network/loadBalancers</span> | <span style="text-wrap:nowrap;">lb-vmss</span> | Standard load balancer for distributing traffic across VMSS instances |
-| <span style="text-wrap:nowrap;">Microsoft.Compute/diskEncryptionSets</span> | <span style="text-wrap:nowrap;">des-cmk</span> | Disk Encryption Set with customer-managed key for VMSS OS and data disks |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-vmss</span> | Diagnostic settings for VMSS instance metrics and boot diagnostics |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/autoscaleSettings</span> | <span style="text-wrap:nowrap;">autoscale-vmss</span> | Autoscale rules for CPU-based scale-out and scale-in of VMSS instances |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-vmss</td><td>Network security group applied to VMSS network interface configurations</td></tr>
+<tr><td>Microsoft.Network/loadBalancers</td><td>lb-vmss</td><td>Standard load balancer for distributing traffic across VMSS instances</td></tr>
+<tr><td>Microsoft.Compute/diskEncryptionSets</td><td>des-cmk</td><td>Disk Encryption Set with customer-managed key for VMSS OS and data disks</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-vmss</td><td>Diagnostic settings for VMSS instance metrics and boot diagnostics</td></tr>
+<tr><td>Microsoft.Insights/autoscaleSettings</td><td>autoscale-vmss</td><td>Autoscale rules for CPU-based scale-out and scale-in of VMSS instances</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -83,9 +105,14 @@ Configure autoscale rules based on relevant metrics
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Compute/virtualMachineScaleSets</span> | <span style="text-wrap:nowrap;">vmss-target</span> | Target VMSS that autoscale settings apply to |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Compute/virtualMachineScaleSets</td><td>vmss-target</td><td>Target VMSS that autoscale settings apply to</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -102,8 +129,13 @@ Enable automatic OS upgrades and automatic instance repairs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/loadBalancers/probes</span> | <span style="text-wrap:nowrap;">health-probe</span> | Load balancer health probe providing health signal for automatic instance repairs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/loadBalancers/probes</td><td>health-probe</td><td>Load balancer health probe providing health signal for automatic instance repairs</td></tr>
+</tbody>
+</table>
 
 <hr />

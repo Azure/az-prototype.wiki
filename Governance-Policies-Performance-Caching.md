@@ -5,19 +5,29 @@ Governance policies for Caching
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Layered caching strategy | L1 in-memory cache (per-instance, <1ms) → L2 Redis cache (distributed, 1-5ms) → L3 CDN/Front Door (edge, <10ms) → Origin database |
-| Cache key design | Use hierarchical cache keys: {service}:{entity}:{id}:{version} — enables selective invalidation by prefix |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Layered caching strategy</td><td>L1 in-memory cache (per-instance, <1ms) → L2 Redis cache (distributed, 1-5ms) → L3 CDN/Front Door (edge, <10ms) → Origin database</td></tr>
+<tr><td>Cache key design</td><td>Use hierarchical cache keys: {service}:{entity}:{id}:{version} — enables selective invalidation by prefix</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not cache everything — only cache data that is read frequently and changes infrequently | Apply cache-aside pattern selectively; monitor cache hit ratio to validate effectiveness |
-| Do not use a single global TTL for all cache entries | Set TTL based on data freshness requirements: 30 days for static assets, 5-15 minutes for API data, 30 minutes for sessions |
-| Do not cache without monitoring cache hit ratio | Track cache hit/miss ratio via Redis INFO command or Application Insights custom metrics; target >80% hit ratio |
-| Do not serve stale data without a revalidation strategy | Use stale-while-revalidate pattern: serve stale data while fetching fresh data in background |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not cache everything — only cache data that is read frequently and changes infrequently</td><td>Apply cache-aside pattern selectively; monitor cache hit ratio to validate effectiveness</td></tr>
+<tr><td>Do not use a single global TTL for all cache entries</td><td>Set TTL based on data freshness requirements: 30 days for static assets, 5-15 minutes for API data, 30 minutes for sessions</td></tr>
+<tr><td>Do not cache without monitoring cache hit ratio</td><td>Track cache hit/miss ratio via Redis INFO command or Application Insights custom metrics; target >80% hit ratio</td></tr>
+<tr><td>Do not serve stale data without a revalidation strategy</td><td>Use stale-while-revalidate pattern: serve stale data while fetching fresh data in background</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,13 +41,20 @@ Governance policies for Caching
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-PERF-CACHE-001](#WAF-PERF-CACHE-001)</span> | Required | Configure Azure Cache for Redis with managed identity authentication, connection multiplexing, and appropriate eviction policy |
-| <span style="text-wrap:nowrap;">[WAF-PERF-CACHE-002](#WAF-PERF-CACHE-002)</span> | Required | Configure Front Door or CDN caching with appropriate TTL, cache key customization, and compression |
-| <span style="text-wrap:nowrap;">[WAF-PERF-CACHE-003](#WAF-PERF-CACHE-003)</span> | Recommended | Implement application-level cache-aside pattern with distributed cache and local memory fallback |
-| <span style="text-wrap:nowrap;">[WAF-PERF-CACHE-004](#WAF-PERF-CACHE-004)</span> | Recommended | Configure API Management caching policies for frequently accessed API responses |
-| <span style="text-wrap:nowrap;">[WAF-PERF-CACHE-005](#WAF-PERF-CACHE-005)</span> | Recommended | Enable Cosmos DB integrated cache for read-heavy workloads to reduce RU consumption |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-PERF-CACHE-001">WAF-PERF-CACHE-001</a></td><td>Required</td><td>Configure Azure Cache for Redis with managed identity authentication, connection multiplexing, and appropriate eviction policy</td></tr>
+<tr><td><a href="#WAF-PERF-CACHE-002">WAF-PERF-CACHE-002</a></td><td>Required</td><td>Configure Front Door or CDN caching with appropriate TTL, cache key customization, and compression</td></tr>
+<tr><td><a href="#WAF-PERF-CACHE-003">WAF-PERF-CACHE-003</a></td><td>Recommended</td><td>Implement application-level cache-aside pattern with distributed cache and local memory fallback</td></tr>
+<tr><td><a href="#WAF-PERF-CACHE-004">WAF-PERF-CACHE-004</a></td><td>Recommended</td><td>Configure API Management caching policies for frequently accessed API responses</td></tr>
+<tr><td><a href="#WAF-PERF-CACHE-005">WAF-PERF-CACHE-005</a></td><td>Recommended</td><td>Enable Cosmos DB integrated cache for read-heavy workloads to reduce RU consumption</td></tr>
+</tbody>
+</table>
 
 <hr />
 

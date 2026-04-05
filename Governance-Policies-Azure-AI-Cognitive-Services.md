@@ -5,16 +5,26 @@ Governance policies for Cognitive Services
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Cognitive Services with private endpoint and RBAC | Secure Cognitive Services deployment with no public access, managed identity, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Cognitive Services with private endpoint and RBAC</td><td>Secure Cognitive Services deployment with no public access, managed identity, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use API key authentication for Cognitive Services | Set disableLocalAuth=true and use managed identity with Cognitive Services User role |
-| Do not deploy without a customSubDomainName | Always set customSubDomainName — it is required for Entra auth and private endpoints |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use API key authentication for Cognitive Services</td><td>Set disableLocalAuth=true and use managed identity with Cognitive Services User role</td></tr>
+<tr><td>Do not deploy without a customSubDomainName</td><td>Always set customSubDomainName — it is required for Entra auth and private endpoints</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,11 +35,18 @@ Governance policies for Cognitive Services
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-CS-001](#AZ-CS-001)</span> | Required | Deploy Cognitive Services with managed identity, disabled local auth, and no public access |
-| <span style="text-wrap:nowrap;">[AZ-CS-002](#AZ-CS-002)</span> | Required | Set customSubDomainName on all Cognitive Services accounts |
-| <span style="text-wrap:nowrap;">[AZ-CS-003](#AZ-CS-003)</span> | Recommended | Enable customer-managed key encryption for accounts processing sensitive data |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-CS-001">AZ-CS-001</a></td><td>Required</td><td>Deploy Cognitive Services with managed identity, disabled local auth, and no public access</td></tr>
+<tr><td><a href="#AZ-CS-002">AZ-CS-002</a></td><td>Required</td><td>Set customSubDomainName on all Cognitive Services accounts</td></tr>
+<tr><td><a href="#AZ-CS-003">AZ-CS-003</a></td><td>Recommended</td><td>Enable customer-managed key encryption for accounts processing sensitive data</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -46,12 +63,17 @@ Deploy Cognitive Services with managed identity, disabled local auth, and no pub
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-cognitive</span> | Private endpoint for Cognitive Services to eliminate public network exposure |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.cognitiveservices.azure.com</span> | Private DNS zone for Cognitive Services private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-cognitive</span> | Diagnostic settings to route audit and request logs to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Cognitive Services User</span> | RBAC role assignment granting consuming identity the Cognitive Services User role |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-cognitive</td><td>Private endpoint for Cognitive Services to eliminate public network exposure</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.cognitiveservices.azure.com</td><td>Private DNS zone for Cognitive Services private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-cognitive</td><td>Diagnostic settings to route audit and request logs to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Cognitive Services User</td><td>RBAC role assignment granting consuming identity the Cognitive Services User role</td></tr>
+</tbody>
+</table>
 
 <hr />
 

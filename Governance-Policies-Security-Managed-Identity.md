@@ -5,15 +5,25 @@ Governance policies for Managed Identity
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| System-assigned identity with role | Enable system identity and assign a specific role |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>System-assigned identity with role</td><td>Enable system identity and assign a specific role</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not store client secrets or certificates in application config | Use managed identity; the Azure SDK handles token acquisition automatically |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not store client secrets or certificates in application config</td><td>Use managed identity; the Azure SDK handles token acquisition automatically</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -23,12 +33,19 @@ Governance policies for Managed Identity
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-SEC-MI-001](#WAF-SEC-MI-001)</span> | Required | Use system-assigned managed identity for single-service resources |
-| <span style="text-wrap:nowrap;">[WAF-SEC-MI-002](#WAF-SEC-MI-002)</span> | Required | Use user-assigned managed identity when identity is shared across resources |
-| <span style="text-wrap:nowrap;">[WAF-SEC-MI-003](#WAF-SEC-MI-003)</span> | Required | Never use service principal client secrets for service-to-service auth |
-| <span style="text-wrap:nowrap;">[WAF-SEC-MI-004](#WAF-SEC-MI-004)</span> | Recommended | Assign least-privilege RBAC roles, never Owner or Contributor at resource group scope |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-SEC-MI-001">WAF-SEC-MI-001</a></td><td>Required</td><td>Use system-assigned managed identity for single-service resources</td></tr>
+<tr><td><a href="#WAF-SEC-MI-002">WAF-SEC-MI-002</a></td><td>Required</td><td>Use user-assigned managed identity when identity is shared across resources</td></tr>
+<tr><td><a href="#WAF-SEC-MI-003">WAF-SEC-MI-003</a></td><td>Required</td><td>Never use service principal client secrets for service-to-service auth</td></tr>
+<tr><td><a href="#WAF-SEC-MI-004">WAF-SEC-MI-004</a></td><td>Recommended</td><td>Assign least-privilege RBAC roles, never Owner or Contributor at resource group scope</td></tr>
+</tbody>
+</table>
 
 <hr />
 

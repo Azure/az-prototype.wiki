@@ -5,19 +5,29 @@ Governance policies for Microservices
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Service-to-service auth via managed identity | Container Apps calling each other using user-assigned managed identities and DefaultAzureCredential |
-| Dapr-enabled microservices | Container Apps with Dapr sidecar for service invocation, pub/sub, state, and resiliency |
-| Observable microservices | All services emit OpenTelemetry traces to shared Application Insights with service.name attribution |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Service-to-service auth via managed identity</td><td>Container Apps calling each other using user-assigned managed identities and DefaultAzureCredential</td></tr>
+<tr><td>Dapr-enabled microservices</td><td>Container Apps with Dapr sidecar for service invocation, pub/sub, state, and resiliency</td></tr>
+<tr><td>Observable microservices</td><td>All services emit OpenTelemetry traces to shared Application Insights with service.name attribution</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not hardcode service URLs in container images | Use environment variables, Dapr service invocation, or internal DNS for service discovery |
-| Do not skip health probes on any microservice | Configure startup, liveness, and readiness probes with appropriate thresholds |
-| Do not use synchronous calls without circuit breakers | Configure Dapr resiliency policies or application-level circuit breakers with timeouts |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not hardcode service URLs in container images</td><td>Use environment variables, Dapr service invocation, or internal DNS for service discovery</td></tr>
+<tr><td>Do not skip health probes on any microservice</td><td>Configure startup, liveness, and readiness probes with appropriate thresholds</td></tr>
+<tr><td>Do not use synchronous calls without circuit breakers</td><td>Configure Dapr resiliency policies or application-level circuit breakers with timeouts</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,13 +41,20 @@ Governance policies for Microservices
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[CC-INT-MS-001](#CC-INT-MS-001)</span> | Required | Authenticate service-to-service calls via managed identity and RBAC — never shared keys or hardcoded tokens |
-| <span style="text-wrap:nowrap;">[CC-INT-MS-002](#CC-INT-MS-002)</span> | Recommended | Enable Dapr sidecar for service invocation, pub/sub, and state management in Container Apps |
-| <span style="text-wrap:nowrap;">[CC-INT-MS-003](#CC-INT-MS-003)</span> | Required | Configure distributed tracing with Application Insights and OpenTelemetry for all microservices |
-| <span style="text-wrap:nowrap;">[CC-INT-MS-004](#CC-INT-MS-004)</span> | Required | Configure health checks (liveness and readiness probes) on all Container Apps and App Service instances |
-| <span style="text-wrap:nowrap;">[CC-INT-MS-005](#CC-INT-MS-005)</span> | Recommended | Configure circuit breaker and retry patterns using Dapr resiliency policies |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#CC-INT-MS-001">CC-INT-MS-001</a></td><td>Required</td><td>Authenticate service-to-service calls via managed identity and RBAC — never shared keys or hardcoded tokens</td></tr>
+<tr><td><a href="#CC-INT-MS-002">CC-INT-MS-002</a></td><td>Recommended</td><td>Enable Dapr sidecar for service invocation, pub/sub, and state management in Container Apps</td></tr>
+<tr><td><a href="#CC-INT-MS-003">CC-INT-MS-003</a></td><td>Required</td><td>Configure distributed tracing with Application Insights and OpenTelemetry for all microservices</td></tr>
+<tr><td><a href="#CC-INT-MS-004">CC-INT-MS-004</a></td><td>Required</td><td>Configure health checks (liveness and readiness probes) on all Container Apps and App Service instances</td></tr>
+<tr><td><a href="#CC-INT-MS-005">CC-INT-MS-005</a></td><td>Recommended</td><td>Configure circuit breaker and retry patterns using Dapr resiliency policies</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -56,9 +73,14 @@ Authenticate service-to-service calls via managed identity and RBAC — never sh
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ManagedIdentity/userAssignedIdentities</span> | <span style="text-wrap:nowrap;">id-svc-*</span> | User-assigned managed identity per microservice for cross-service authentication |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.ManagedIdentity/userAssignedIdentities</td><td>id-svc-*</td><td>User-assigned managed identity per microservice for cross-service authentication</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -77,9 +99,14 @@ Enable Dapr sidecar for service invocation, pub/sub, and state management in Con
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.App/managedEnvironments/daprComponents</span> | <span style="text-wrap:nowrap;">pubsub-servicebus</span> | Dapr pub/sub component backed by Azure Service Bus with managed identity |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.App/managedEnvironments/daprComponents</td><td>pubsub-servicebus</td><td>Dapr pub/sub component backed by Azure Service Bus with managed identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -98,10 +125,15 @@ Configure distributed tracing with Application Insights and OpenTelemetry for al
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/components</span> | <span style="text-wrap:nowrap;">app-insights</span> | Workspace-based Application Insights for distributed tracing and metrics |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace backing Application Insights |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/components</td><td>app-insights</td><td>Workspace-based Application Insights for distributed tracing and metrics</td></tr>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace backing Application Insights</td></tr>
+</tbody>
+</table>
 
 <hr />
 

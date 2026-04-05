@@ -5,16 +5,26 @@ Governance policies for Network Isolation
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Private endpoint for Key Vault | Create private endpoint and disable public access |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Private endpoint for Key Vault</td><td>Create private endpoint and disable public access</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not allow 0.0.0.0/0 in any NSG or firewall rule | Use specific IP ranges or service tags |
-| Do not rely solely on service firewalls without VNET integration | Use private endpoints + VNET integration for defense in depth |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not allow 0.0.0.0/0 in any NSG or firewall rule</td><td>Use specific IP ranges or service tags</td></tr>
+<tr><td>Do not rely solely on service firewalls without VNET integration</td><td>Use private endpoints + VNET integration for defense in depth</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -24,13 +34,20 @@ Governance policies for Network Isolation
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-SEC-NET-001](#WAF-SEC-NET-001)</span> | Required | Disable public network access AND use private endpoints for all PaaS data services.  Set publicNetworkAccess to Disabled (or public_network_access_enabled to false) on every PaaS resource. NEVER generate public_network_access_enabled = true or publicNetworkAccess = Enabled. |
-| <span style="text-wrap:nowrap;">[WAF-SEC-NET-002](#WAF-SEC-NET-002)</span> | Required | Deploy workloads in a dedicated subnet within the landing zone VNET |
-| <span style="text-wrap:nowrap;">[WAF-SEC-NET-005](#WAF-SEC-NET-005)</span> | Required | Every Azure PaaS resource that supports publicNetworkAccess MUST explicitly set it to Disabled — including publicNetworkAccessForIngestion and publicNetworkAccessForQuery on Log Analytics and Application Insights. This applies to ALL environments including POC and development. There are NO exceptions — POC environments MUST be secure. In Terraform azapi_resource body blocks, set publicNetworkAccess = "Disabled". In Bicep, set properties.publicNetworkAccess = 'Disabled'. |
-| <span style="text-wrap:nowrap;">[WAF-SEC-NET-003](#WAF-SEC-NET-003)</span> | Recommended | Use NSGs to restrict traffic between subnets to only required ports |
-| <span style="text-wrap:nowrap;">[WAF-SEC-NET-004](#WAF-SEC-NET-004)</span> | Recommended | Enable diagnostic logging on NSGs for traffic auditing |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-SEC-NET-001">WAF-SEC-NET-001</a></td><td>Required</td><td>Disable public network access AND use private endpoints for all PaaS data services.  Set publicNetworkAccess to Disabled (or public_network_access_enabled to false) on every PaaS resource. NEVER generate public_network_access_enabled = true or publicNetworkAccess = Enabled.</td></tr>
+<tr><td><a href="#WAF-SEC-NET-002">WAF-SEC-NET-002</a></td><td>Required</td><td>Deploy workloads in a dedicated subnet within the landing zone VNET</td></tr>
+<tr><td><a href="#WAF-SEC-NET-005">WAF-SEC-NET-005</a></td><td>Required</td><td>Every Azure PaaS resource that supports publicNetworkAccess MUST explicitly set it to Disabled — including publicNetworkAccessForIngestion and publicNetworkAccessForQuery on Log Analytics and Application Insights. This applies to ALL environments including POC and development. There are NO exceptions — POC environments MUST be secure. In Terraform azapi_resource body blocks, set publicNetworkAccess = "Disabled". In Bicep, set properties.publicNetworkAccess = 'Disabled'.</td></tr>
+<tr><td><a href="#WAF-SEC-NET-003">WAF-SEC-NET-003</a></td><td>Recommended</td><td>Use NSGs to restrict traffic between subnets to only required ports</td></tr>
+<tr><td><a href="#WAF-SEC-NET-004">WAF-SEC-NET-004</a></td><td>Recommended</td><td>Enable diagnostic logging on NSGs for traffic auditing</td></tr>
+</tbody>
+</table>
 
 <hr />
 

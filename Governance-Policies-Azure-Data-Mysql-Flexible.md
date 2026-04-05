@@ -5,16 +5,26 @@ Governance policies for Mysql Flexible
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| MySQL Flexible Server with VNet integration and HA | Production MySQL with zone-redundant HA, VNet integration, and audit logging |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>MySQL Flexible Server with VNet integration and HA</td><td>Production MySQL with zone-redundant HA, VNet integration, and audit logging</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not expose MySQL to the public internet | Use VNet integration with delegated subnet or private endpoints |
-| Do not store database passwords in plain text | Use Key Vault references for administratorLoginPassword |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not expose MySQL to the public internet</td><td>Use VNet integration with delegated subnet or private endpoints</td></tr>
+<tr><td>Do not store database passwords in plain text</td><td>Use Key Vault references for administratorLoginPassword</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Mysql Flexible
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-MYSQL-001](#AZ-MYSQL-001)</span> | Required | Deploy MySQL Flexible Server with Microsoft Entra authentication and TLS 1.2 enforcement |
-| <span style="text-wrap:nowrap;">[AZ-MYSQL-002](#AZ-MYSQL-002)</span> | Required | Enforce TLS 1.2 via server configuration parameters |
-| <span style="text-wrap:nowrap;">[AZ-MYSQL-003](#AZ-MYSQL-003)</span> | Required | Enable audit logging for MySQL Flexible Server |
-| <span style="text-wrap:nowrap;">[AZ-MYSQL-004](#AZ-MYSQL-004)</span> | Recommended | Enable zone-redundant high availability for production |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-MYSQL-001">AZ-MYSQL-001</a></td><td>Required</td><td>Deploy MySQL Flexible Server with Microsoft Entra authentication and TLS 1.2 enforcement</td></tr>
+<tr><td><a href="#AZ-MYSQL-002">AZ-MYSQL-002</a></td><td>Required</td><td>Enforce TLS 1.2 via server configuration parameters</td></tr>
+<tr><td><a href="#AZ-MYSQL-003">AZ-MYSQL-003</a></td><td>Required</td><td>Enable audit logging for MySQL Flexible Server</td></tr>
+<tr><td><a href="#AZ-MYSQL-004">AZ-MYSQL-004</a></td><td>Recommended</td><td>Enable zone-redundant high availability for production</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy MySQL Flexible Server with Microsoft Entra authentication and TLS 1.2 enf
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">snet-mysql</span> | Delegated subnet with Microsoft.DBforMySQL/flexibleServers service delegation |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.mysql.database.azure.com</span> | Private DNS zone for MySQL Flexible Server VNet-integrated name resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones/virtualNetworkLinks</span> | <span style="text-wrap:nowrap;">link-mysql-dns</span> | VNet link connecting the MySQL private DNS zone to the virtual network |
-| <span style="text-wrap:nowrap;">Microsoft.DBforMySQL/flexibleServers/configurations</span> | <span style="text-wrap:nowrap;">tls_version</span> | Server configuration enforcing TLS 1.2 and audit log settings |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-mysql</span> | Diagnostic settings routing MySQL audit and slow query logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>snet-mysql</td><td>Delegated subnet with Microsoft.DBforMySQL/flexibleServers service delegation</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.mysql.database.azure.com</td><td>Private DNS zone for MySQL Flexible Server VNet-integrated name resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones/virtualNetworkLinks</td><td>link-mysql-dns</td><td>VNet link connecting the MySQL private DNS zone to the virtual network</td></tr>
+<tr><td>Microsoft.DBforMySQL/flexibleServers/configurations</td><td>tls_version</td><td>Server configuration enforcing TLS 1.2 and audit log settings</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-mysql</td><td>Diagnostic settings routing MySQL audit and slow query logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -83,9 +105,14 @@ Enable audit logging for MySQL Flexible Server
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for MySQL audit logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for MySQL audit logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 

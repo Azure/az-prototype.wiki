@@ -5,16 +5,26 @@ Governance policies for Bastion
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Azure Bastion Standard with full security | Standard SKU Bastion with dedicated subnet, NSG, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Azure Bastion Standard with full security</td><td>Standard SKU Bastion with dedicated subnet, NSG, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not expose VM RDP/SSH ports directly to the internet | Use Azure Bastion as a managed jump host for all remote access |
-| Do not deploy Bastion without an NSG on AzureBastionSubnet | Apply NSG with mandatory Bastion rules per Microsoft documentation |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not expose VM RDP/SSH ports directly to the internet</td><td>Use Azure Bastion as a managed jump host for all remote access</td></tr>
+<tr><td>Do not deploy Bastion without an NSG on AzureBastionSubnet</td><td>Apply NSG with mandatory Bastion rules per Microsoft documentation</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Bastion
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-BAS-001](#AZ-BAS-001)</span> | Required | Deploy Azure Bastion with Standard SKU for production workloads |
-| <span style="text-wrap:nowrap;">[AZ-BAS-002](#AZ-BAS-002)</span> | Required | Create a dedicated AzureBastionSubnet with minimum /26 prefix and required NSG |
-| <span style="text-wrap:nowrap;">[AZ-BAS-003](#AZ-BAS-003)</span> | Required | Configure NSG on AzureBastionSubnet with mandatory inbound and outbound rules |
-| <span style="text-wrap:nowrap;">[AZ-BAS-004](#AZ-BAS-004)</span> | Recommended | Enable diagnostic settings for Bastion audit and session logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-BAS-001">AZ-BAS-001</a></td><td>Required</td><td>Deploy Azure Bastion with Standard SKU for production workloads</td></tr>
+<tr><td><a href="#AZ-BAS-002">AZ-BAS-002</a></td><td>Required</td><td>Create a dedicated AzureBastionSubnet with minimum /26 prefix and required NSG</td></tr>
+<tr><td><a href="#AZ-BAS-003">AZ-BAS-003</a></td><td>Required</td><td>Configure NSG on AzureBastionSubnet with mandatory inbound and outbound rules</td></tr>
+<tr><td><a href="#AZ-BAS-004">AZ-BAS-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Bastion audit and session logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Azure Bastion with Standard SKU for production workloads
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-bastion</span> | Standard SKU static public IP for Bastion frontend |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">AzureBastionSubnet</span> | Dedicated AzureBastionSubnet with /26 or larger CIDR |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-bastion</span> | NSG on AzureBastionSubnet with required Bastion inbound/outbound rules |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-bastion</span> | Diagnostic settings routing Bastion session logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-bastion</td><td>Standard SKU static public IP for Bastion frontend</td></tr>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>AzureBastionSubnet</td><td>Dedicated AzureBastionSubnet with /26 or larger CIDR</td></tr>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-bastion</td><td>NSG on AzureBastionSubnet with required Bastion inbound/outbound rules</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-bastion</td><td>Diagnostic settings routing Bastion session logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -69,9 +91,14 @@ Create a dedicated AzureBastionSubnet with minimum /26 prefix and required NSG
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-bastion</span> | NSG with required inbound/outbound rules for AzureBastionSubnet |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-bastion</td><td>NSG with required inbound/outbound rules for AzureBastionSubnet</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -101,8 +128,13 @@ Enable diagnostic settings for Bastion audit and session logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Bastion diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Bastion diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

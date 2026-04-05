@@ -5,16 +5,26 @@ Governance policies for Data Protection
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Key Vault reference in Container Apps | Reference a Key Vault secret from Container App environment variable |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Key Vault reference in Container Apps</td><td>Reference a Key Vault secret from Container App environment variable</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not hardcode secrets, API keys, or connection strings in application code or config files | Use Key Vault references or managed identity for credential-free access |
-| Do not disable TDE or encryption at rest on any data service | Leave default encryption settings enabled; use customer-managed keys only if required |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not hardcode secrets, API keys, or connection strings in application code or config files</td><td>Use Key Vault references or managed identity for credential-free access</td></tr>
+<tr><td>Do not disable TDE or encryption at rest on any data service</td><td>Leave default encryption settings enabled; use customer-managed keys only if required</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Data Protection
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-001](#WAF-SEC-DP-001)</span> | Required | Enable encryption at rest for all data services (TDE, SSE, or service-managed keys) |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-002](#WAF-SEC-DP-002)</span> | Required | Enforce TLS 1.2+ for all data-in-transit connections |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-003](#WAF-SEC-DP-003)</span> | Recommended | Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables |
-| <span style="text-wrap:nowrap;">[WAF-SEC-DP-004](#WAF-SEC-DP-004)</span> | Recommended | Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-SEC-DP-001">WAF-SEC-DP-001</a></td><td>Required</td><td>Enable encryption at rest for all data services (TDE, SSE, or service-managed keys)</td></tr>
+<tr><td><a href="#WAF-SEC-DP-002">WAF-SEC-DP-002</a></td><td>Required</td><td>Enforce TLS 1.2+ for all data-in-transit connections</td></tr>
+<tr><td><a href="#WAF-SEC-DP-003">WAF-SEC-DP-003</a></td><td>Recommended</td><td>Store application secrets and connection configuration in Azure Key Vault, not in code or environment variables</td></tr>
+<tr><td><a href="#WAF-SEC-DP-004">WAF-SEC-DP-004</a></td><td>Recommended</td><td>Use Azure Key Vault references in App Service and Container Apps configuration instead of plaintext secrets</td></tr>
+</tbody>
+</table>
 
 <hr />
 

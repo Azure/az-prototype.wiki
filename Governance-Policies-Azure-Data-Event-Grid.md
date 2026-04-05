@@ -5,16 +5,26 @@ Governance policies for Event Grid
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Event Grid topic with private endpoint and dead-letter | Production Event Grid with Entra auth, private endpoint, and dead-letter storage |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Event Grid topic with private endpoint and dead-letter</td><td>Production Event Grid with Entra auth, private endpoint, and dead-letter storage</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use SAS keys for Event Grid authentication | Disable local auth and use Entra RBAC with managed identity |
-| Do not create event subscriptions without dead-letter configuration | Always configure a dead-letter destination for undeliverable events |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use SAS keys for Event Grid authentication</td><td>Disable local auth and use Entra RBAC with managed identity</td></tr>
+<tr><td>Do not create event subscriptions without dead-letter configuration</td><td>Always configure a dead-letter destination for undeliverable events</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Event Grid
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-EG-001](#AZ-EG-001)</span> | Required | Deploy Event Grid topic with managed identity, TLS 1.2, local auth disabled, and public access off |
-| <span style="text-wrap:nowrap;">[AZ-EG-002](#AZ-EG-002)</span> | Required | Configure event subscriptions with dead-letter destination and retry policy |
-| <span style="text-wrap:nowrap;">[AZ-EG-003](#AZ-EG-003)</span> | Recommended | Use managed identity for event delivery to Azure destinations |
-| <span style="text-wrap:nowrap;">[AZ-EG-004](#AZ-EG-004)</span> | Recommended | Enable diagnostic settings for Event Grid topic |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-EG-001">AZ-EG-001</a></td><td>Required</td><td>Deploy Event Grid topic with managed identity, TLS 1.2, local auth disabled, and public access off</td></tr>
+<tr><td><a href="#AZ-EG-002">AZ-EG-002</a></td><td>Required</td><td>Configure event subscriptions with dead-letter destination and retry policy</td></tr>
+<tr><td><a href="#AZ-EG-003">AZ-EG-003</a></td><td>Recommended</td><td>Use managed identity for event delivery to Azure destinations</td></tr>
+<tr><td><a href="#AZ-EG-004">AZ-EG-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Event Grid topic</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Event Grid topic with managed identity, TLS 1.2, local auth disabled, and
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-eventgrid</span> | Private endpoint for Event Grid topic with groupId 'topic' |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.eventgrid.azure.net</span> | Private DNS zone for Event Grid private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.EventGrid/topics/eventSubscriptions</span> | <span style="text-wrap:nowrap;">eg-subscription</span> | Event subscription defining delivery destination and filtering rules |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-eventgrid</span> | Diagnostic settings routing delivery and publish failure logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-eventgrid</td><td>Private endpoint for Event Grid topic with groupId 'topic'</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.eventgrid.azure.net</td><td>Private DNS zone for Event Grid private endpoint resolution</td></tr>
+<tr><td>Microsoft.EventGrid/topics/eventSubscriptions</td><td>eg-subscription</td><td>Event subscription defining delivery destination and filtering rules</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-eventgrid</td><td>Diagnostic settings routing delivery and publish failure logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -69,9 +91,14 @@ Configure event subscriptions with dead-letter destination and retry policy
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Storage/storageAccounts</span> | <span style="text-wrap:nowrap;">st-deadletter</span> | Storage account hosting the dead-letter blob container for undeliverable events |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Storage/storageAccounts</td><td>st-deadletter</td><td>Storage account hosting the dead-letter blob container for undeliverable events</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -88,9 +115,14 @@ Use managed identity for event delivery to Azure destinations
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Event Grid Data Sender</span> | Grants Event Grid identity permission to send events to the destination resource |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Event Grid Data Sender</td><td>Grants Event Grid identity permission to send events to the destination resource</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -107,8 +139,13 @@ Enable diagnostic settings for Event Grid topic
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for Event Grid diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for Event Grid diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />

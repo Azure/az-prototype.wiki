@@ -30,9 +30,16 @@ Log retention set to 0 days — set retention_in_days to at least 30 for POC.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Insights/diagnosticSettings</li><li>Microsoft.OperationalInsights/workspaces</li></ul>|<ul><li>'retention_in_days = 0'</li><li>'retention_days = 0'</li></ul>|<ul><li>'retention_in_days = 30'</li><li>'retentionInDays = 30'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Insights/diagnosticSettings</li><li>Microsoft.OperationalInsights/workspaces</li></ul></td><td><ul><li>'retention_in_days = 0'</li><li>'retention_days = 0'</li></ul></td><td><ul><li>'retention_in_days = 30'</li><li>'retentionInDays = 30'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -44,9 +51,16 @@ Logging or metrics disabled in diagnostic settings — enable both for observabi
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Insights/diagnosticSettings</li></ul>|<ul><li>'enabled_log_category = []'</li><li>'logs_enabled = false'</li><li>'metrics_enabled = false'</li></ul>|<ul><li>'logs_enabled = true'</li><li>'metrics_enabled = true'</li><li>'# Enable diagnostic settings for all PaaS resources'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Insights/diagnosticSettings</li></ul></td><td><ul><li>'enabled_log_category = []'</li><li>'logs_enabled = false'</li><li>'metrics_enabled = false'</li></ul></td><td><ul><li>'logs_enabled = true'</li><li>'metrics_enabled = true'</li><li>'# Enable diagnostic settings for all PaaS resources'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -58,8 +72,15 @@ InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNEC
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Insights/components</li><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul>|<ul><li>'instrumentation_key'</li><li>'instrumentationkey'</li></ul>|<ul><li>'connection_string'</li><li>'APPLICATIONINSIGHTS_CONNECTION_STRING'</li><li>'# Use connection_string instead of InstrumentationKey'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Insights/components</li><li>Microsoft.App/containerApps</li><li>Microsoft.Web/sites</li></ul></td><td><ul><li>'instrumentation_key'</li><li>'instrumentationkey'</li></ul></td><td><ul><li>'connection_string'</li><li>'APPLICATIONINSIGHTS_CONNECTION_STRING'</li><li>'# Use connection_string instead of InstrumentationKey'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

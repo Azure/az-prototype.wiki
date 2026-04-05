@@ -5,16 +5,26 @@ Governance policies for Load Balancer
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Internal Standard Load Balancer with health probes | Standard internal LB with TCP health probes and explicit outbound rules |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Internal Standard Load Balancer with health probes</td><td>Standard internal LB with TCP health probes and explicit outbound rules</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Basic Load Balancer for new deployments | Always use Standard SKU — Basic is being retired |
-| Do not rely on implicit SNAT for production outbound connectivity | Use explicit outbound rules or NAT Gateway for deterministic SNAT |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Basic Load Balancer for new deployments</td><td>Always use Standard SKU — Basic is being retired</td></tr>
+<tr><td>Do not rely on implicit SNAT for production outbound connectivity</td><td>Use explicit outbound rules or NAT Gateway for deterministic SNAT</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Load Balancer
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-LB-001](#AZ-LB-001)</span> | Required | Deploy Load Balancer with Standard SKU — Basic SKU is being retired |
-| <span style="text-wrap:nowrap;">[AZ-LB-002](#AZ-LB-002)</span> | Required | Enable TCP reset on idle timeout for all load balancing rules |
-| <span style="text-wrap:nowrap;">[AZ-LB-003](#AZ-LB-003)</span> | Recommended | Use explicit outbound rules instead of implicit SNAT for outbound connectivity |
-| <span style="text-wrap:nowrap;">[AZ-LB-004](#AZ-LB-004)</span> | Recommended | Enable diagnostic settings for Load Balancer health probe and SNAT metrics |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-LB-001">AZ-LB-001</a></td><td>Required</td><td>Deploy Load Balancer with Standard SKU — Basic SKU is being retired</td></tr>
+<tr><td><a href="#AZ-LB-002">AZ-LB-002</a></td><td>Required</td><td>Enable TCP reset on idle timeout for all load balancing rules</td></tr>
+<tr><td><a href="#AZ-LB-003">AZ-LB-003</a></td><td>Recommended</td><td>Use explicit outbound rules instead of implicit SNAT for outbound connectivity</td></tr>
+<tr><td><a href="#AZ-LB-004">AZ-LB-004</a></td><td>Recommended</td><td>Enable diagnostic settings for Load Balancer health probe and SNAT metrics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Load Balancer with Standard SKU — Basic SKU is being retired
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-lb</span> | Standard SKU static for public LB, omit for internal LB |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-resource</span> | Required for Standard LB backends — no default allow |
-| <span style="text-wrap:nowrap;">Microsoft.Network/loadBalancers/outboundRules</span> | <span style="text-wrap:nowrap;">outbound-rule</span> | Explicit outbound if disableOutboundSnat is true |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-metrics</span> | Route metrics to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-lb</td><td>Standard SKU static for public LB, omit for internal LB</td></tr>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-resource</td><td>Required for Standard LB backends — no default allow</td></tr>
+<tr><td>Microsoft.Network/loadBalancers/outboundRules</td><td>outbound-rule</td><td>Explicit outbound if disableOutboundSnat is true</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-metrics</td><td>Route metrics to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -82,10 +104,15 @@ Use explicit outbound rules instead of implicit SNAT for outbound connectivity
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-outbound</span> | Dedicated outbound public IP |
-| <span style="text-wrap:nowrap;">Microsoft.Network/natGateways</span> | <span style="text-wrap:nowrap;">nat-gw</span> | Alternative — use NAT Gateway instead of outbound rules |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-outbound</td><td>Dedicated outbound public IP</td></tr>
+<tr><td>Microsoft.Network/natGateways</td><td>nat-gw</td><td>Alternative — use NAT Gateway instead of outbound rules</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -102,8 +129,13 @@ Enable diagnostic settings for Load Balancer health probe and SNAT metrics
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />

@@ -5,16 +5,26 @@ Governance policies for Vpn Gateway
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Active-active VPN Gateway with custom IPsec | Zone-redundant VPN Gateway with BGP, active-active, and strong IPsec policy |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Active-active VPN Gateway with custom IPsec</td><td>Zone-redundant VPN Gateway with BGP, active-active, and strong IPsec policy</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy a single-instance VPN Gateway for production | Use active-active configuration with two public IPs for high availability |
-| Do not store VPN shared keys in plain text in source control | Use Key Vault references or secure parameters for shared keys |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy a single-instance VPN Gateway for production</td><td>Use active-active configuration with two public IPs for high availability</td></tr>
+<tr><td>Do not store VPN shared keys in plain text in source control</td><td>Use Key Vault references or secure parameters for shared keys</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Vpn Gateway
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-VPN-001](#AZ-VPN-001)</span> | Required | Deploy VPN Gateway with VpnGw2AZ or higher SKU for zone redundancy |
-| <span style="text-wrap:nowrap;">[AZ-VPN-002](#AZ-VPN-002)</span> | Required | Use IKEv2 with custom IPsec/IKE policy for site-to-site connections |
-| <span style="text-wrap:nowrap;">[AZ-VPN-003](#AZ-VPN-003)</span> | Required | Deploy GatewaySubnet with /27 or larger prefix for VPN Gateway |
-| <span style="text-wrap:nowrap;">[AZ-VPN-004](#AZ-VPN-004)</span> | Recommended | Enable diagnostic settings for VPN Gateway tunnel and route logs |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-VPN-001">AZ-VPN-001</a></td><td>Required</td><td>Deploy VPN Gateway with VpnGw2AZ or higher SKU for zone redundancy</td></tr>
+<tr><td><a href="#AZ-VPN-002">AZ-VPN-002</a></td><td>Required</td><td>Use IKEv2 with custom IPsec/IKE policy for site-to-site connections</td></tr>
+<tr><td><a href="#AZ-VPN-003">AZ-VPN-003</a></td><td>Required</td><td>Deploy GatewaySubnet with /27 or larger prefix for VPN Gateway</td></tr>
+<tr><td><a href="#AZ-VPN-004">AZ-VPN-004</a></td><td>Recommended</td><td>Enable diagnostic settings for VPN Gateway tunnel and route logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy VPN Gateway with VpnGw2AZ or higher SKU for zone redundancy
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-resource</span> | Two Standard SKU static IPs for active-active |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">GatewaySubnet</span> | GatewaySubnet with /27 or larger |
-| <span style="text-wrap:nowrap;">Microsoft.Network/localNetworkGateways</span> | <span style="text-wrap:nowrap;">lgw-onprem</span> | On-premises network definition |
-| <span style="text-wrap:nowrap;">Microsoft.Network/connections</span> | <span style="text-wrap:nowrap;">s2s-connection</span> | Site-to-site connection resource |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-udr</span> | Route logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-resource</td><td>Two Standard SKU static IPs for active-active</td></tr>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>GatewaySubnet</td><td>GatewaySubnet with /27 or larger</td></tr>
+<tr><td>Microsoft.Network/localNetworkGateways</td><td>lgw-onprem</td><td>On-premises network definition</td></tr>
+<tr><td>Microsoft.Network/connections</td><td>s2s-connection</td><td>Site-to-site connection resource</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-udr</td><td>Route logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -70,10 +92,15 @@ Use IKEv2 with custom IPsec/IKE policy for site-to-site connections
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworkGateways</span> | <span style="text-wrap:nowrap;">vpngw</span> | VPN gateway |
-| <span style="text-wrap:nowrap;">Microsoft.Network/localNetworkGateways</span> | <span style="text-wrap:nowrap;">lgw-onprem</span> | On-premises gateway |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworkGateways</td><td>vpngw</td><td>VPN gateway</td></tr>
+<tr><td>Microsoft.Network/localNetworkGateways</td><td>lgw-onprem</td><td>On-premises gateway</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -103,8 +130,13 @@ Enable diagnostic settings for VPN Gateway tunnel and route logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />

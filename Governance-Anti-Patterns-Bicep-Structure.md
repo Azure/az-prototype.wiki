@@ -34,9 +34,16 @@ Inline resource detected — use module references (module <name> './modules/<se
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'resource '</li></ul>|<ul><li>'module identity './modules/identity.bicep''</li><li>'module monitoring './modules/monitoring.bicep''</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'resource '</li></ul></td><td><ul><li>'module identity './modules/identity.bicep''</li><li>'module monitoring './modules/monitoring.bicep''</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,9 +55,16 @@ listKeys()/listSas() detected — use managed identity with RBAC role assignment
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'listKeys('</li><li>'listAccountSas('</li><li>'listServiceSas('</li></ul>|<ul><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li><li>'identity: { type: 'UserAssigned' }'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'listKeys('</li><li>'listAccountSas('</li><li>'listServiceSas('</li></ul></td><td><ul><li>'Microsoft.ManagedIdentity/userAssignedIdentities'</li><li>'identity: { type: 'UserAssigned' }'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -62,9 +76,16 @@ Hardcoded resource name detected — use variables or parameters for resource na
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'name: ''</li></ul>|<ul><li>'var storageAccountName = '${prefix}-st-${suffix}''</li><li>'name: storageAccountName'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'name: ''</li></ul></td><td><ul><li>'var storageAccountName = '${prefix}-st-${suffix}''</li><li>'name: storageAccountName'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -76,9 +97,16 @@ Bicep parameter missing @description decorator — add @description() to all par
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'param '</li></ul>|<ul><li>'@description('The Azure region for all resources')'</li><li>'param location string'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'param '</li></ul></td><td><ul><li>'@description('The Azure region for all resources')'</li><li>'param location string'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -90,9 +118,16 @@ Bicep module missing output declarations — add outputs for resources consumed 
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'module '</li></ul>|<ul><li>'output storageAccountId string = storage.outputs.id'</li><li>'output identityPrincipalId string = identity.outputs.principalId'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'module '</li></ul></td><td><ul><li>'output storageAccountId string = storage.outputs.id'</li><li>'output identityPrincipalId string = identity.outputs.principalId'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -104,9 +139,16 @@ Deployment script missing error handling — add set -euo pipefail.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'az deployment group create'</li></ul>|<ul><li>'set -euo pipefail'</li><li>'#!/bin/bash'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'az deployment group create'</li></ul></td><td><ul><li>'set -euo pipefail'</li><li>'#!/bin/bash'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -118,8 +160,15 @@ Outdated API version detected — use 2023 or 2024 API versions.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'@2021-'</li><li>'@2020-'</li><li>'@2019-'</li></ul>|<ul><li>'@2023-'</li><li>'@2024-'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'@2021-'</li><li>'@2020-'</li><li>'@2019-'</li></ul></td><td><ul><li>'@2023-'</li><li>'@2024-'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

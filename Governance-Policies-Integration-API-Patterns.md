@@ -5,20 +5,30 @@ Governance policies for Api Patterns
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Versioned API with APIM version sets | URL path-segmented API versioning with sunset headers on deprecated versions |
-| JWT-validated API with Entra ID | APIM inbound JWT validation using Entra ID OpenID Connect discovery |
-| OpenAPI-driven API with request validation | API imported from OpenAPI spec with inbound content and parameter validation |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Versioned API with APIM version sets</td><td>URL path-segmented API versioning with sunset headers on deprecated versions</td></tr>
+<tr><td>JWT-validated API with Entra ID</td><td>APIM inbound JWT validation using Entra ID OpenID Connect discovery</td></tr>
+<tr><td>OpenAPI-driven API with request validation</td><td>API imported from OpenAPI spec with inbound content and parameter validation</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy APIs without versioning | Use APIM API version sets with URL segment versioning (v1, v2) |
-| Do not deploy APIs without authentication | Configure validate-jwt policy with Entra ID OpenID Connect discovery |
-| Do not skip request validation | Use validate-content and validate-parameters policies with OpenAPI schema enforcement |
-| Do not expose internal error details in API responses | Use on-error policy to return RFC 9457 Problem Details format |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy APIs without versioning</td><td>Use APIM API version sets with URL segment versioning (v1, v2)</td></tr>
+<tr><td>Do not deploy APIs without authentication</td><td>Configure validate-jwt policy with Entra ID OpenID Connect discovery</td></tr>
+<tr><td>Do not skip request validation</td><td>Use validate-content and validate-parameters policies with OpenAPI schema enforcement</td></tr>
+<tr><td>Do not expose internal error details in API responses</td><td>Use on-error policy to return RFC 9457 Problem Details format</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -32,12 +42,19 @@ Governance policies for Api Patterns
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[CC-INT-API-001](#CC-INT-API-001)</span> | Required | Implement API versioning using URL path segments in APIM with version sets |
-| <span style="text-wrap:nowrap;">[CC-INT-API-002](#CC-INT-API-002)</span> | Required | Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints |
-| <span style="text-wrap:nowrap;">[CC-INT-API-003](#CC-INT-API-003)</span> | Required | Configure request and response validation policies in APIM to enforce API contracts |
-| <span style="text-wrap:nowrap;">[CC-INT-API-004](#CC-INT-API-004)</span> | Recommended | Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#CC-INT-API-001">CC-INT-API-001</a></td><td>Required</td><td>Implement API versioning using URL path segments in APIM with version sets</td></tr>
+<tr><td><a href="#CC-INT-API-002">CC-INT-API-002</a></td><td>Required</td><td>Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoints</td></tr>
+<tr><td><a href="#CC-INT-API-003">CC-INT-API-003</a></td><td>Required</td><td>Configure request and response validation policies in APIM to enforce API contracts</td></tr>
+<tr><td><a href="#CC-INT-API-004">CC-INT-API-004</a></td><td>Recommended</td><td>Integrate OpenAPI specification with APIM for auto-generated documentation and developer portal</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -56,10 +73,15 @@ Implement API versioning using URL path segments in APIM with version sets
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apiVersionSets</span> | <span style="text-wrap:nowrap;">api-version-set</span> | API version set grouping related API versions under a single path |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/apis/policies</span> | <span style="text-wrap:nowrap;">deprecation-policy</span> | Outbound policy adding Sunset and Deprecation headers to deprecated API versions |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.ApiManagement/service/apiVersionSets</td><td>api-version-set</td><td>API version set grouping related API versions under a single path</td></tr>
+<tr><td>Microsoft.ApiManagement/service/apis/policies</td><td>deprecation-policy</td><td>Outbound policy adding Sunset and Deprecation headers to deprecated API versions</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -78,9 +100,14 @@ Configure OAuth 2.0 / JWT validation in APIM inbound policies for all API endpoi
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ApiManagement/service/authorizationServers</span> | <span style="text-wrap:nowrap;">entra-id-oauth</span> | OAuth 2.0 authorization server for Entra ID integration in developer portal |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.ApiManagement/service/authorizationServers</td><td>entra-id-oauth</td><td>OAuth 2.0 authorization server for Entra ID integration in developer portal</td></tr>
+</tbody>
+</table>
 
 <hr />
 

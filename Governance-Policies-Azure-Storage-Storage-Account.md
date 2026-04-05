@@ -5,17 +5,27 @@ Governance policies for Storage Account
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Storage account with security baseline | Complete storage deployment with RBAC, private endpoint, blob versioning, diagnostics, and role assignment |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Storage account with security baseline</td><td>Complete storage deployment with RBAC, private endpoint, blob versioning, diagnostics, and role assignment</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use shared key or account key for application access | Use managed identity with Storage Blob Data Contributor role |
-| Do not enable public blob access for internal data | Disable public access and use private endpoints with managed identity |
-| Do not use SAS tokens for long-lived access | Use managed identity RBAC for application access; use user delegation SAS only for short-lived anonymous access |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use shared key or account key for application access</td><td>Use managed identity with Storage Blob Data Contributor role</td></tr>
+<tr><td>Do not enable public blob access for internal data</td><td>Disable public access and use private endpoints with managed identity</td></tr>
+<tr><td>Do not use SAS tokens for long-lived access</td><td>Use managed identity RBAC for application access; use user delegation SAS only for short-lived anonymous access</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,16 +40,23 @@ Governance policies for Storage Account
 
 ### Checks (8)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ST-001](#AZ-ST-001)</span> | Required | Create Storage Account with shared key disabled, public blob access disabled, TLS 1.2, HTTPS-only, and public network access disabled |
-| <span style="text-wrap:nowrap;">[AZ-ST-002](#AZ-ST-002)</span> | Recommended | Enable blob versioning and soft delete for data protection |
-| <span style="text-wrap:nowrap;">[AZ-ST-003](#AZ-ST-003)</span> | Recommended | Enable diagnostic settings to Log Analytics workspace |
-| <span style="text-wrap:nowrap;">[AZ-ST-004](#AZ-ST-004)</span> | Recommended | Configure lifecycle management policies for cost optimization |
-| <span style="text-wrap:nowrap;">[AZ-ST-005](#AZ-ST-005)</span> | Recommended | Configure zone-redundant or geo-zone-redundant storage replication |
-| <span style="text-wrap:nowrap;">[AZ-ST-006](#AZ-ST-006)</span> | Recommended | Enable point-in-time restore for block blob data protection |
-| <span style="text-wrap:nowrap;">[AZ-ST-007](#AZ-ST-007)</span> | Recommended | Apply an Azure Resource Manager lock on the storage account |
-| <span style="text-wrap:nowrap;">[AZ-ST-008](#AZ-ST-008)</span> | Recommended | Enable immutability policies for compliance-critical blob data |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ST-001">AZ-ST-001</a></td><td>Required</td><td>Create Storage Account with shared key disabled, public blob access disabled, TLS 1.2, HTTPS-only, and public network access disabled</td></tr>
+<tr><td><a href="#AZ-ST-002">AZ-ST-002</a></td><td>Recommended</td><td>Enable blob versioning and soft delete for data protection</td></tr>
+<tr><td><a href="#AZ-ST-003">AZ-ST-003</a></td><td>Recommended</td><td>Enable diagnostic settings to Log Analytics workspace</td></tr>
+<tr><td><a href="#AZ-ST-004">AZ-ST-004</a></td><td>Recommended</td><td>Configure lifecycle management policies for cost optimization</td></tr>
+<tr><td><a href="#AZ-ST-005">AZ-ST-005</a></td><td>Recommended</td><td>Configure zone-redundant or geo-zone-redundant storage replication</td></tr>
+<tr><td><a href="#AZ-ST-006">AZ-ST-006</a></td><td>Recommended</td><td>Enable point-in-time restore for block blob data protection</td></tr>
+<tr><td><a href="#AZ-ST-007">AZ-ST-007</a></td><td>Recommended</td><td>Apply an Azure Resource Manager lock on the storage account</td></tr>
+<tr><td><a href="#AZ-ST-008">AZ-ST-008</a></td><td>Recommended</td><td>Enable immutability policies for compliance-critical blob data</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -56,11 +73,16 @@ Create Storage Account with shared key disabled, public blob access disabled, TL
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-storage-blob</span> | Private endpoint for blob storage — required when publicNetworkAccess is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.blob.core.windows.net</span> | Private DNS zone for blob storage private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Storage Blob Data Contributor</span> | Storage Blob Data Contributor role (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for application identity |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-storage-blob</td><td>Private endpoint for blob storage — required when publicNetworkAccess is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.blob.core.windows.net</td><td>Private DNS zone for blob storage private endpoint resolution</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Storage Blob Data Contributor</td><td>Storage Blob Data Contributor role (ba92f5b4-2d11-453d-a403-e96b0029c9fe) for application identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -90,9 +112,14 @@ Enable diagnostic settings to Log Analytics workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-storage</span> | Diagnostic settings for blob storage to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-storage</td><td>Diagnostic settings for blob storage to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

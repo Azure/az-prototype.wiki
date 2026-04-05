@@ -5,16 +5,26 @@ Governance policies for Firewall
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Azure Firewall Premium with IDPS and TLS inspection | Hub firewall with Premium policy, threat intelligence in Deny mode, and zone-redundant deployment |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Azure Firewall Premium with IDPS and TLS inspection</td><td>Hub firewall with Premium policy, threat intelligence in Deny mode, and zone-redundant deployment</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not deploy firewall without a dedicated firewall policy | Always create a firewallPolicy resource and reference it from the firewall |
-| Do not set threat intelligence to Off | Set threatIntelMode to Deny for maximum protection |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not deploy firewall without a dedicated firewall policy</td><td>Always create a firewallPolicy resource and reference it from the firewall</td></tr>
+<tr><td>Do not set threat intelligence to Off</td><td>Set threatIntelMode to Deny for maximum protection</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -28,17 +38,24 @@ Governance policies for Firewall
 
 ### Checks (9)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-FW-001](#AZ-FW-001)</span> | Required | Deploy Azure Firewall Premium with threat intelligence, IDPS, and TLS inspection |
-| <span style="text-wrap:nowrap;">[AZ-FW-002](#AZ-FW-002)</span> | Required | Deploy in zone-redundant configuration across all three availability zones |
-| <span style="text-wrap:nowrap;">[AZ-FW-003](#AZ-FW-003)</span> | Required | Enable DNS proxy on the firewall policy for FQDN-based network rules |
-| <span style="text-wrap:nowrap;">[AZ-FW-004](#AZ-FW-004)</span> | Recommended | Organize rules into rule collection groups by function (infra, app, network) |
-| <span style="text-wrap:nowrap;">[AZ-FW-005](#AZ-FW-005)</span> | Recommended | Use structured firewall log format and send to Log Analytics |
-| <span style="text-wrap:nowrap;">[AZ-FW-006](#AZ-FW-006)</span> | Recommended | Monitor SNAT port utilization, firewall health state, throughput, and latency probe metrics |
-| <span style="text-wrap:nowrap;">[AZ-FW-007](#AZ-FW-007)</span> | Recommended | Configure at least 5 public IP addresses for deployments susceptible to SNAT port exhaustion |
-| <span style="text-wrap:nowrap;">[AZ-FW-008](#AZ-FW-008)</span> | Recommended | Use policy analytics dashboard to identify and optimize firewall policies |
-| <span style="text-wrap:nowrap;">[AZ-FW-009](#AZ-FW-009)</span> | Recommended | Place frequently used rules early in rule collection groups to optimize latency |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-FW-001">AZ-FW-001</a></td><td>Required</td><td>Deploy Azure Firewall Premium with threat intelligence, IDPS, and TLS inspection</td></tr>
+<tr><td><a href="#AZ-FW-002">AZ-FW-002</a></td><td>Required</td><td>Deploy in zone-redundant configuration across all three availability zones</td></tr>
+<tr><td><a href="#AZ-FW-003">AZ-FW-003</a></td><td>Required</td><td>Enable DNS proxy on the firewall policy for FQDN-based network rules</td></tr>
+<tr><td><a href="#AZ-FW-004">AZ-FW-004</a></td><td>Recommended</td><td>Organize rules into rule collection groups by function (infra, app, network)</td></tr>
+<tr><td><a href="#AZ-FW-005">AZ-FW-005</a></td><td>Recommended</td><td>Use structured firewall log format and send to Log Analytics</td></tr>
+<tr><td><a href="#AZ-FW-006">AZ-FW-006</a></td><td>Recommended</td><td>Monitor SNAT port utilization, firewall health state, throughput, and latency probe metrics</td></tr>
+<tr><td><a href="#AZ-FW-007">AZ-FW-007</a></td><td>Recommended</td><td>Configure at least 5 public IP addresses for deployments susceptible to SNAT port exhaustion</td></tr>
+<tr><td><a href="#AZ-FW-008">AZ-FW-008</a></td><td>Recommended</td><td>Use policy analytics dashboard to identify and optimize firewall policies</td></tr>
+<tr><td><a href="#AZ-FW-009">AZ-FW-009</a></td><td>Recommended</td><td>Place frequently used rules early in rule collection groups to optimize latency</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -55,11 +72,16 @@ Deploy Azure Firewall Premium with threat intelligence, IDPS, and TLS inspection
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/firewallPolicies</span> | <span style="text-wrap:nowrap;">fw-policy</span> | Firewall policy with IDPS, TLS inspection, and threat intelligence enabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-fw</span> | Zone-redundant public IP for Azure Firewall |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-fw</span> | Diagnostic settings for firewall logs including network rules, application rules, and threat intelligence |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/firewallPolicies</td><td>fw-policy</td><td>Firewall policy with IDPS, TLS inspection, and threat intelligence enabled</td></tr>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-fw</td><td>Zone-redundant public IP for Azure Firewall</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-fw</td><td>Diagnostic settings for firewall logs including network rules, application rules, and threat intelligence</td></tr>
+</tbody>
+</table>
 
 <hr />
 

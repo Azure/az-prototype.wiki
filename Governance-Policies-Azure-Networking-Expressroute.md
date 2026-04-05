@@ -5,16 +5,26 @@ Governance policies for Expressroute
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| ExpressRoute circuit with private peering and gateway | Premium ExpressRoute circuit with private peering and zone-redundant gateway |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>ExpressRoute circuit with private peering and gateway</td><td>Premium ExpressRoute circuit with private peering and zone-redundant gateway</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use ExpressRoute without a redundant circuit or VPN failover | Configure a secondary ExpressRoute circuit or S2S VPN as backup |
-| Do not expose ExpressRoute service keys in source control | Store service keys in Key Vault and reference via secure parameters |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use ExpressRoute without a redundant circuit or VPN failover</td><td>Configure a secondary ExpressRoute circuit or S2S VPN as backup</td></tr>
+<tr><td>Do not expose ExpressRoute service keys in source control</td><td>Store service keys in Key Vault and reference via secure parameters</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Expressroute
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ER-001](#AZ-ER-001)</span> | Required | Deploy ExpressRoute circuit with Premium tier for cross-region connectivity or large route tables |
-| <span style="text-wrap:nowrap;">[AZ-ER-002](#AZ-ER-002)</span> | Required | Deploy ExpressRoute Gateway with ErGw2AZ or higher SKU for zone redundancy |
-| <span style="text-wrap:nowrap;">[AZ-ER-003](#AZ-ER-003)</span> | Required | Configure private peering with BFD enabled for fast failover |
-| <span style="text-wrap:nowrap;">[AZ-ER-004](#AZ-ER-004)</span> | Recommended | Enable diagnostic settings for ExpressRoute circuit and gateway |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ER-001">AZ-ER-001</a></td><td>Required</td><td>Deploy ExpressRoute circuit with Premium tier for cross-region connectivity or large route tables</td></tr>
+<tr><td><a href="#AZ-ER-002">AZ-ER-002</a></td><td>Required</td><td>Deploy ExpressRoute Gateway with ErGw2AZ or higher SKU for zone redundancy</td></tr>
+<tr><td><a href="#AZ-ER-003">AZ-ER-003</a></td><td>Required</td><td>Configure private peering with BFD enabled for fast failover</td></tr>
+<tr><td><a href="#AZ-ER-004">AZ-ER-004</a></td><td>Recommended</td><td>Enable diagnostic settings for ExpressRoute circuit and gateway</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy ExpressRoute circuit with Premium tier for cross-region connectivity or l
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworkGateways</span> | <span style="text-wrap:nowrap;">ergw</span> | ExpressRoute gateway with ErGw2AZ or higher |
-| <span style="text-wrap:nowrap;">Microsoft.Network/connections</span> | <span style="text-wrap:nowrap;">erc-connection</span> | ExpressRoute connection to gateway |
-| <span style="text-wrap:nowrap;">Microsoft.Network/expressRouteCircuits/peerings</span> | <span style="text-wrap:nowrap;">private-peering</span> | Private peering configuration |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-udr</span> | Route logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworkGateways</td><td>ergw</td><td>ExpressRoute gateway with ErGw2AZ or higher</td></tr>
+<tr><td>Microsoft.Network/connections</td><td>erc-connection</td><td>ExpressRoute connection to gateway</td></tr>
+<tr><td>Microsoft.Network/expressRouteCircuits/peerings</td><td>private-peering</td><td>Private peering configuration</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-udr</td><td>Route logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -69,10 +91,15 @@ Deploy ExpressRoute Gateway with ErGw2AZ or higher SKU for zone redundancy
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/publicIPAddresses</span> | <span style="text-wrap:nowrap;">pip-gw</span> | Standard SKU static for ER gateway |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">GatewaySubnet</span> | GatewaySubnet with /27 or larger |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/publicIPAddresses</td><td>pip-gw</td><td>Standard SKU static for ER gateway</td></tr>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>GatewaySubnet</td><td>GatewaySubnet with /27 or larger</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,9 +116,14 @@ Configure private peering with BFD enabled for fast failover
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/expressRouteCircuits</span> | <span style="text-wrap:nowrap;">erc</span> | Parent circuit |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/expressRouteCircuits</td><td>erc</td><td>Parent circuit</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -108,8 +140,13 @@ Enable diagnostic settings for ExpressRoute circuit and gateway
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />

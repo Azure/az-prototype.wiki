@@ -36,9 +36,16 @@ azurerm provider detected — use hashicorp/azapi provider with azapi_resource f
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'source  = "hashicorp/azurerm"'</li><li>'source = "hashicorp/azurerm"'</li><li>'provider "azurerm"'</li></ul>|<ul><li>'source = "hashicorp/azapi"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'source  = "hashicorp/azurerm"'</li><li>'source = "hashicorp/azurerm"'</li><li>'provider "azurerm"'</li></ul></td><td><ul><li>'source = "hashicorp/azapi"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -50,9 +57,16 @@ azurerm resource detected — use azapi_resource with the ARM resource type inst
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'azurerm_role_assignment'</li><li>'azurerm_monitor_metric_alert'</li><li>'azurerm_storage_management_policy'</li><li>'azurerm_key_vault_secret'</li><li>'azurerm_monitor_diagnostic_setting'</li></ul>|<ul><li>'Microsoft.Authorization/roleAssignments@'</li><li>'Microsoft.Insights/diagnosticSettings@'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'azurerm_role_assignment'</li><li>'azurerm_monitor_metric_alert'</li><li>'azurerm_storage_management_policy'</li><li>'azurerm_key_vault_secret'</li><li>'azurerm_monitor_diagnostic_setting'</li></ul></td><td><ul><li>'Microsoft.Authorization/roleAssignments@'</li><li>'Microsoft.Insights/diagnosticSettings@'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -64,9 +78,16 @@ Random provider detected — use deterministic alternatives like substr(md5(...)
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'source  = "hashicorp/random"'</li><li>'source = "hashicorp/random"'</li><li>'provider "random"'</li><li>'random_string'</li><li>'random_id'</li><li>'random_pet'</li></ul>|<ul><li>'substr(md5("deterministic-seed"), 0, 8)'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'source  = "hashicorp/random"'</li><li>'source = "hashicorp/random"'</li><li>'provider "random"'</li><li>'random_string'</li><li>'random_id'</li><li>'random_pet'</li></ul></td><td><ul><li>'substr(md5("deterministic-seed"), 0, 8)'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -78,9 +99,16 @@ Outdated azapi provider version detected — use ~> 2.x.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'~> 1.15'</li><li>'~> 1.14'</li><li>'~> 1.13'</li><li>'~> 1.12'</li><li>'~> 1.11'</li><li>'~> 1.10'</li></ul>|<ul><li>'~> 2.8'</li><li>'~> 2.'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'~> 1.15'</li><li>'~> 1.14'</li><li>'~> 1.13'</li><li>'~> 1.12'</li><li>'~> 1.11'</li><li>'~> 1.10'</li></ul></td><td><ul><li>'~> 2.8'</li><li>'~> 2.'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -92,9 +120,16 @@ uuid() detected — use uuidv5() with a deterministic seed for reproducible GUID
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'uuid()'</li></ul>|<ul><li>'uuidv5("6ba7b811-9dad-11d1-80b4-00c04fd430c8", "deterministic-seed")'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'uuid()'</li></ul></td><td><ul><li>'uuidv5("6ba7b811-9dad-11d1-80b4-00c04fd430c8", "deterministic-seed")'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -106,9 +141,16 @@ jsondecode() on azapi resource output — use .output.properties.* directly (aza
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'jsondecode(azapi_resource.'</li><li>'jsondecode( azapi_resource.'</li></ul>|<ul><li>'.output.properties.'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'jsondecode(azapi_resource.'</li><li>'jsondecode( azapi_resource.'</li></ul></td><td><ul><li>'.output.properties.'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -120,9 +162,16 @@ Accessing .output.properties.* without response_export_values — add response_e
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'.output.properties.'</li></ul>|<ul><li>'response_export_values = ["*"]'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'.output.properties.'</li></ul></td><td><ul><li>'response_export_values = ["*"]'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -134,9 +183,16 @@ data.azurerm_client_config detected — use var.subscription_id and var.tenant_i
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'data.azurerm_client_config'</li><li>'data "azurerm_client_config"'</li></ul>|<ul><li>'var.subscription_id'</li><li>'var.tenant_id'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'data.azurerm_client_config'</li><li>'data "azurerm_client_config"'</li></ul></td><td><ul><li>'var.subscription_id'</li><li>'var.tenant_id'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -148,8 +204,15 @@ data.azurerm_subscription detected — use var.subscription_id instead.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| *All*|<ul><li>'data.azurerm_subscription'</li><li>'data "azurerm_subscription"'</li></ul>|<ul><li>'var.subscription_id'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>*All*</td><td><ul><li>'data.azurerm_subscription'</li><li>'data "azurerm_subscription"'</li></ul></td><td><ul><li>'var.subscription_id'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

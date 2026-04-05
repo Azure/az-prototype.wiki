@@ -5,17 +5,27 @@ Governance policies for Container Registry
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Container Registry with private endpoint and RBAC | Complete Container Registry deployment with admin disabled, Premium SKU, private endpoint, DNS, and AcrPull/AcrPush role assignments |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Container Registry with private endpoint and RBAC</td><td>Complete Container Registry deployment with admin disabled, Premium SKU, private endpoint, DNS, and AcrPull/AcrPush role assignments</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use admin credentials for container registry access | Use managed identity with AcrPull role for pulling and AcrPush role for pushing |
-| Do not use Basic or Standard SKU when private endpoints are needed | Use Premium SKU which supports private link, retention policies, and geo-replication |
-| Do not store ACR admin password in application configuration | Use identity-based authentication — no credentials needed |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use admin credentials for container registry access</td><td>Use managed identity with AcrPull role for pulling and AcrPush role for pushing</td></tr>
+<tr><td>Do not use Basic or Standard SKU when private endpoints are needed</td><td>Use Premium SKU which supports private link, retention policies, and geo-replication</td></tr>
+<tr><td>Do not store ACR admin password in application configuration</td><td>Use identity-based authentication — no credentials needed</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -27,12 +37,19 @@ Governance policies for Container Registry
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-ACR-001](#AZ-ACR-001)</span> | Required | Create Container Registry with Premium SKU, admin user disabled, and public access disabled. ALWAYS use Premium SKU — it is required for private endpoints, retention policies, and geo-replication. NEVER use Basic or Standard SKU. |
-| <span style="text-wrap:nowrap;">[AZ-ACR-002](#AZ-ACR-002)</span> | Required | Use Premium SKU when private endpoints are required |
-| <span style="text-wrap:nowrap;">[AZ-ACR-003](#AZ-ACR-003)</span> | Recommended | Enable retention policy for untagged manifests |
-| <span style="text-wrap:nowrap;">[AZ-ACR-004](#AZ-ACR-004)</span> | Recommended | Enable diagnostic settings to Log Analytics workspace |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-ACR-001">AZ-ACR-001</a></td><td>Required</td><td>Create Container Registry with Premium SKU, admin user disabled, and public access disabled. ALWAYS use Premium SKU — it is required for private endpoints, retention policies, and geo-replication. NEVER use Basic or Standard SKU.</td></tr>
+<tr><td><a href="#AZ-ACR-002">AZ-ACR-002</a></td><td>Required</td><td>Use Premium SKU when private endpoints are required</td></tr>
+<tr><td><a href="#AZ-ACR-003">AZ-ACR-003</a></td><td>Recommended</td><td>Enable retention policy for untagged manifests</td></tr>
+<tr><td><a href="#AZ-ACR-004">AZ-ACR-004</a></td><td>Recommended</td><td>Enable diagnostic settings to Log Analytics workspace</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -49,12 +66,17 @@ Create Container Registry with Premium SKU, admin user disabled, and public acce
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-acr</span> | Private endpoint for Container Registry — required when publicNetworkAccess is Disabled (requires Premium SKU) |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azurecr.io</span> | Private DNS zone for Container Registry private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">AcrPull</span> | AcrPull role (7f951dda-4ed3-4680-a7ca-43fe172d538d) for pulling images — assign to compute identity |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">AcrPush</span> | AcrPush role (8311e382-0749-4cb8-b61a-304f252e45ec) for pushing images — assign to CI/CD identity |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-acr</td><td>Private endpoint for Container Registry — required when publicNetworkAccess is Disabled (requires Premium SKU)</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azurecr.io</td><td>Private DNS zone for Container Registry private endpoint resolution</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>AcrPull</td><td>AcrPull role (7f951dda-4ed3-4680-a7ca-43fe172d538d) for pulling images — assign to compute identity</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>AcrPush</td><td>AcrPush role (8311e382-0749-4cb8-b61a-304f252e45ec) for pushing images — assign to CI/CD identity</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -97,8 +119,13 @@ Enable diagnostic settings to Log Analytics workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-acr</span> | Diagnostic settings for Container Registry to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-acr</td><td>Diagnostic settings for Container Registry to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />

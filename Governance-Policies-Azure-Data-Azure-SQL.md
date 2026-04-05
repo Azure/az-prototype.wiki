@@ -5,18 +5,28 @@ Governance policies for Azure Sql
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| SQL Server with AAD-only auth and private endpoint | Complete SQL Server deployment with Entra-only authentication, TDE, threat protection, private endpoint, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>SQL Server with AAD-only auth and private endpoint</td><td>Complete SQL Server deployment with Entra-only authentication, TDE, threat protection, private endpoint, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use SQL authentication with username/password | Use Microsoft Entra (Azure AD) authentication with managed identity |
-| Do not set firewall rule 0.0.0.0-255.255.255.255 | Use private endpoints for all connectivity |
-| Do not put administrators inline in the server body | Create Microsoft.Sql/servers/administrators and Microsoft.Sql/servers/azureADOnlyAuthentications as separate child resources |
-| Do not use SQL DB Contributor role for application data access | Use T-SQL contained users: CREATE USER [app-identity] FROM EXTERNAL PROVIDER |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use SQL authentication with username/password</td><td>Use Microsoft Entra (Azure AD) authentication with managed identity</td></tr>
+<tr><td>Do not set firewall rule 0.0.0.0-255.255.255.255</td><td>Use private endpoints for all connectivity</td></tr>
+<tr><td>Do not put administrators inline in the server body</td><td>Create Microsoft.Sql/servers/administrators and Microsoft.Sql/servers/azureADOnlyAuthentications as separate child resources</td></tr>
+<tr><td>Do not use SQL DB Contributor role for application data access</td><td>Use T-SQL contained users: CREATE USER [app-identity] FROM EXTERNAL PROVIDER</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -32,19 +42,26 @@ Governance policies for Azure Sql
 
 ### Checks (11)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-SQL-001](#AZ-SQL-001)</span> | Required | Create SQL Server with AAD-only authentication via separate child resources |
-| <span style="text-wrap:nowrap;">[AZ-SQL-002](#AZ-SQL-002)</span> | Required | Create SQL Database with appropriate SKU and settings |
-| <span style="text-wrap:nowrap;">[AZ-SQL-003](#AZ-SQL-003)</span> | Required | Enable Transparent Data Encryption (TDE) on every database |
-| <span style="text-wrap:nowrap;">[AZ-SQL-004](#AZ-SQL-004)</span> | Required | Enable Advanced Threat Protection on the SQL Server |
-| <span style="text-wrap:nowrap;">[AZ-SQL-005](#AZ-SQL-005)</span> | Required | Disable public network access and enforce TLS 1.2 minimum |
-| <span style="text-wrap:nowrap;">[AZ-SQL-006](#AZ-SQL-006)</span> | Required | Enable diagnostic settings to Log Analytics workspace |
-| <span style="text-wrap:nowrap;">[AZ-SQL-007](#AZ-SQL-007)</span> | Recommended | Use serverless tier (GP_S_Gen5) for POC and dev/test workloads |
-| <span style="text-wrap:nowrap;">[AZ-SQL-008](#AZ-SQL-008)</span> | Required | Enable SQL Database auditing on the logical server |
-| <span style="text-wrap:nowrap;">[AZ-SQL-009](#AZ-SQL-009)</span> | Recommended | Enable SQL Vulnerability Assessment on the SQL Server |
-| <span style="text-wrap:nowrap;">[AZ-SQL-010](#AZ-SQL-010)</span> | Recommended | Configure zone redundancy for Business Critical or Premium tier databases |
-| <span style="text-wrap:nowrap;">[AZ-SQL-011](#AZ-SQL-011)</span> | Recommended | Use failover groups for automatic geo-failover of critical databases |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-SQL-001">AZ-SQL-001</a></td><td>Required</td><td>Create SQL Server with AAD-only authentication via separate child resources</td></tr>
+<tr><td><a href="#AZ-SQL-002">AZ-SQL-002</a></td><td>Required</td><td>Create SQL Database with appropriate SKU and settings</td></tr>
+<tr><td><a href="#AZ-SQL-003">AZ-SQL-003</a></td><td>Required</td><td>Enable Transparent Data Encryption (TDE) on every database</td></tr>
+<tr><td><a href="#AZ-SQL-004">AZ-SQL-004</a></td><td>Required</td><td>Enable Advanced Threat Protection on the SQL Server</td></tr>
+<tr><td><a href="#AZ-SQL-005">AZ-SQL-005</a></td><td>Required</td><td>Disable public network access and enforce TLS 1.2 minimum</td></tr>
+<tr><td><a href="#AZ-SQL-006">AZ-SQL-006</a></td><td>Required</td><td>Enable diagnostic settings to Log Analytics workspace</td></tr>
+<tr><td><a href="#AZ-SQL-007">AZ-SQL-007</a></td><td>Recommended</td><td>Use serverless tier (GP_S_Gen5) for POC and dev/test workloads</td></tr>
+<tr><td><a href="#AZ-SQL-008">AZ-SQL-008</a></td><td>Required</td><td>Enable SQL Database auditing on the logical server</td></tr>
+<tr><td><a href="#AZ-SQL-009">AZ-SQL-009</a></td><td>Recommended</td><td>Enable SQL Vulnerability Assessment on the SQL Server</td></tr>
+<tr><td><a href="#AZ-SQL-010">AZ-SQL-010</a></td><td>Recommended</td><td>Configure zone redundancy for Business Critical or Premium tier databases</td></tr>
+<tr><td><a href="#AZ-SQL-011">AZ-SQL-011</a></td><td>Recommended</td><td>Use failover groups for automatic geo-failover of critical databases</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -113,10 +130,15 @@ Disable public network access and enforce TLS 1.2 minimum
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-sql</span> | Private endpoint for SQL Server — required when publicNetworkAccess is Disabled |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones/virtualNetworkLinks</span> | <span style="text-wrap:nowrap;">privatelink.database.windows.net</span> | Private DNS zone for SQL Server private endpoint resolution |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-sql</td><td>Private endpoint for SQL Server — required when publicNetworkAccess is Disabled</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones/virtualNetworkLinks</td><td>privatelink.database.windows.net</td><td>Private DNS zone for SQL Server private endpoint resolution</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -133,9 +155,14 @@ Enable diagnostic settings to Log Analytics workspace
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-sql</span> | Diagnostic settings for SQL Database to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-sql</td><td>Diagnostic settings for SQL Database to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

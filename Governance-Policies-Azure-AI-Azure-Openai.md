@@ -5,17 +5,27 @@ Governance policies for Azure Openai
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Azure OpenAI with private endpoint and RBAC | Secure Azure OpenAI deployment with no public access, managed identity, and private connectivity |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Azure OpenAI with private endpoint and RBAC</td><td>Secure Azure OpenAI deployment with no public access, managed identity, and private connectivity</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use API key authentication for Azure OpenAI | Set disableLocalAuth=true and use managed identity with Cognitive Services OpenAI User role |
-| Do not deploy models without version pinning | Always specify model.version and set versionUpgradeOption to NoAutoUpgrade |
-| Do not leave publicNetworkAccess as Enabled | Set publicNetworkAccess to Disabled and use private endpoints |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use API key authentication for Azure OpenAI</td><td>Set disableLocalAuth=true and use managed identity with Cognitive Services OpenAI User role</td></tr>
+<tr><td>Do not deploy models without version pinning</td><td>Always specify model.version and set versionUpgradeOption to NoAutoUpgrade</td></tr>
+<tr><td>Do not leave publicNetworkAccess as Enabled</td><td>Set publicNetworkAccess to Disabled and use private endpoints</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -26,12 +36,19 @@ Governance policies for Azure Openai
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AOI-001](#AZ-AOI-001)</span> | Required | Deploy Azure OpenAI with managed identity and disable API key authentication |
-| <span style="text-wrap:nowrap;">[AZ-AOI-002](#AZ-AOI-002)</span> | Required | Deploy model instances with explicit capacity and version pinning |
-| <span style="text-wrap:nowrap;">[AZ-AOI-003](#AZ-AOI-003)</span> | Recommended | Implement content filtering policies on all deployments |
-| <span style="text-wrap:nowrap;">[AZ-AOI-004](#AZ-AOI-004)</span> | Recommended | Configure rate limiting and retry logic in consuming applications |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AOI-001">AZ-AOI-001</a></td><td>Required</td><td>Deploy Azure OpenAI with managed identity and disable API key authentication</td></tr>
+<tr><td><a href="#AZ-AOI-002">AZ-AOI-002</a></td><td>Required</td><td>Deploy model instances with explicit capacity and version pinning</td></tr>
+<tr><td><a href="#AZ-AOI-003">AZ-AOI-003</a></td><td>Recommended</td><td>Implement content filtering policies on all deployments</td></tr>
+<tr><td><a href="#AZ-AOI-004">AZ-AOI-004</a></td><td>Recommended</td><td>Configure rate limiting and retry logic in consuming applications</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -48,12 +65,17 @@ Deploy Azure OpenAI with managed identity and disable API key authentication
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-openai</span> | Private endpoint for Azure OpenAI to eliminate public network exposure |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.openai.azure.com</span> | Private DNS zone for Azure OpenAI private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-openai</span> | Diagnostic settings to route audit and request logs to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Cognitive Services OpenAI User</span> | RBAC role assignment granting consuming identity the Cognitive Services OpenAI User role |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-openai</td><td>Private endpoint for Azure OpenAI to eliminate public network exposure</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.openai.azure.com</td><td>Private DNS zone for Azure OpenAI private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-openai</td><td>Diagnostic settings to route audit and request logs to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Cognitive Services OpenAI User</td><td>RBAC role assignment granting consuming identity the Cognitive Services OpenAI User role</td></tr>
+</tbody>
+</table>
 
 <hr />
 

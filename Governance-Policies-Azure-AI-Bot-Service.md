@@ -5,16 +5,26 @@ Governance policies for Bot Service
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Bot Service with managed identity and secure Direct Line | Azure Bot with user-assigned identity, enhanced auth, and trusted origins |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Bot Service with managed identity and secure Direct Line</td><td>Azure Bot with user-assigned identity, enhanced auth, and trusted origins</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use MSA app passwords for bot authentication | Use msaAppType=UserAssignedMSI with a user-assigned managed identity |
-| Do not enable Direct Line V1 protocol | Use V3 with isSecureSiteEnabled=true and configure trustedOrigins |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use MSA app passwords for bot authentication</td><td>Use msaAppType=UserAssignedMSI with a user-assigned managed identity</td></tr>
+<tr><td>Do not enable Direct Line V1 protocol</td><td>Use V3 with isSecureSiteEnabled=true and configure trustedOrigins</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,11 +35,18 @@ Governance policies for Bot Service
 
 ### Checks (3)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-BOT-001](#AZ-BOT-001)</span> | Required | Deploy Azure Bot Service with managed identity and isolated network configuration |
-| <span style="text-wrap:nowrap;">[AZ-BOT-002](#AZ-BOT-002)</span> | Required | Configure Direct Line channels with enhanced authentication and trusted origins |
-| <span style="text-wrap:nowrap;">[AZ-BOT-003](#AZ-BOT-003)</span> | Recommended | Enable Application Insights for bot telemetry and conversation analytics |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-BOT-001">AZ-BOT-001</a></td><td>Required</td><td>Deploy Azure Bot Service with managed identity and isolated network configuration</td></tr>
+<tr><td><a href="#AZ-BOT-002">AZ-BOT-002</a></td><td>Required</td><td>Configure Direct Line channels with enhanced authentication and trusted origins</td></tr>
+<tr><td><a href="#AZ-BOT-003">AZ-BOT-003</a></td><td>Recommended</td><td>Enable Application Insights for bot telemetry and conversation analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -46,11 +63,16 @@ Deploy Azure Bot Service with managed identity and isolated network configuratio
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.ManagedIdentity/userAssignedIdentities</span> | <span style="text-wrap:nowrap;">id-bot</span> | User-assigned managed identity for Bot Service MSA authentication |
-| <span style="text-wrap:nowrap;">Microsoft.BotService/botServices/channels</span> | <span style="text-wrap:nowrap;">DirectLineChannel</span> | Direct Line channel with enhanced authentication for secure client communication |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-bot</span> | Diagnostic settings to route bot activity logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.ManagedIdentity/userAssignedIdentities</td><td>id-bot</td><td>User-assigned managed identity for Bot Service MSA authentication</td></tr>
+<tr><td>Microsoft.BotService/botServices/channels</td><td>DirectLineChannel</td><td>Direct Line channel with enhanced authentication for secure client communication</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-bot</td><td>Diagnostic settings to route bot activity logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

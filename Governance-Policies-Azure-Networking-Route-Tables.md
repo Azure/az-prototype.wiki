@@ -5,16 +5,26 @@ Governance policies for Route Tables
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Forced tunneling via Azure Firewall | Route table with 0.0.0.0/0 route to Azure Firewall private IP |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Forced tunneling via Azure Firewall</td><td>Route table with 0.0.0.0/0 route to Azure Firewall private IP</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not create overlapping routes with different next-hops | Use most-specific prefix matching and validate route precedence |
-| Do not use the None next-hop type to silently drop traffic without logging | Route to a firewall that logs dropped traffic for audit purposes |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not create overlapping routes with different next-hops</td><td>Use most-specific prefix matching and validate route precedence</td></tr>
+<tr><td>Do not use the None next-hop type to silently drop traffic without logging</td><td>Route to a firewall that logs dropped traffic for audit purposes</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Route Tables
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-UDR-001](#AZ-UDR-001)</span> | Required | Disable BGP route propagation on subnets with forced tunneling to an NVA or firewall |
-| <span style="text-wrap:nowrap;">[AZ-UDR-002](#AZ-UDR-002)</span> | Required | Define explicit routes with valid next-hop types and addresses |
-| <span style="text-wrap:nowrap;">[AZ-UDR-003](#AZ-UDR-003)</span> | Recommended | Associate route tables with subnets explicitly in the subnet resource |
-| <span style="text-wrap:nowrap;">[AZ-UDR-004](#AZ-UDR-004)</span> | Recommended | Document all custom routes and their purpose with tags |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-UDR-001">AZ-UDR-001</a></td><td>Required</td><td>Disable BGP route propagation on subnets with forced tunneling to an NVA or firewall</td></tr>
+<tr><td><a href="#AZ-UDR-002">AZ-UDR-002</a></td><td>Required</td><td>Define explicit routes with valid next-hop types and addresses</td></tr>
+<tr><td><a href="#AZ-UDR-003">AZ-UDR-003</a></td><td>Recommended</td><td>Associate route tables with subnets explicitly in the subnet resource</td></tr>
+<tr><td><a href="#AZ-UDR-004">AZ-UDR-004</a></td><td>Recommended</td><td>Document all custom routes and their purpose with tags</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,10 +64,15 @@ Disable BGP route propagation on subnets with forced tunneling to an NVA or fire
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">snet-workload</span> | Associate route table with target subnets |
-| <span style="text-wrap:nowrap;">Microsoft.Network/azureFirewalls</span> | <span style="text-wrap:nowrap;">azurefirewalls</span> | Next-hop target for forced tunneling |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>snet-workload</td><td>Associate route table with target subnets</td></tr>
+<tr><td>Microsoft.Network/azureFirewalls</td><td>azurefirewalls</td><td>Next-hop target for forced tunneling</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -67,9 +89,14 @@ Define explicit routes with valid next-hop types and addresses
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/routeTables</span> | <span style="text-wrap:nowrap;">rt-default</span> | Parent route table |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/routeTables</td><td>rt-default</td><td>Parent route table</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -86,9 +113,14 @@ Associate route tables with subnets explicitly in the subnet resource
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/networkSecurityGroups</span> | <span style="text-wrap:nowrap;">nsg-resource</span> | Always pair UDR with NSG |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/networkSecurityGroups</td><td>nsg-resource</td><td>Always pair UDR with NSG</td></tr>
+</tbody>
+</table>
 
 <hr />
 

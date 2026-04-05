@@ -29,9 +29,16 @@ Storage account shared key access enabled — disable shared key and use Entra I
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'account-level keys'</li><li>'account_key_enabled'</li><li>'shared_key_access = true'</li></ul>|<ul><li>'shared_access_key_enabled = false'</li><li>'allowSharedKeyAccess = false'</li><li>'# Use Microsoft Entra RBAC with managed identity'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Storage/storageAccounts</li></ul></td><td><ul><li>'account-level keys'</li><li>'account_key_enabled'</li><li>'shared_key_access = true'</li></ul></td><td><ul><li>'shared_access_key_enabled = false'</li><li>'allowSharedKeyAccess = false'</li><li>'# Use Microsoft Entra RBAC with managed identity'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -43,8 +50,15 @@ Blob public access enabled — set allowBlobPublicAccess = false.
 
 ### Targets
 
-| Services  | Triggers On | Correct Patterns |
-| --------- | ----------- | ---------------- |
-| <ul><li>Microsoft.Storage/storageAccounts</li></ul>|<ul><li>'allow_blob_public_access = true'</li><li>'public_access = "blob"'</li><li>'public_access = "container"'</li></ul>|<ul><li>'allow_blob_public_access = false'</li><li>'allowBlobPublicAccess = false'</li><li>'public_access = "none"'</li></ul>|
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Storage/storageAccounts</li></ul></td><td><ul><li>'allow_blob_public_access = true'</li><li>'public_access = "blob"'</li><li>'public_access = "container"'</li></ul></td><td><ul><li>'allow_blob_public_access = false'</li><li>'allowBlobPublicAccess = false'</li><li>'public_access = "none"'</li></ul></td></tr>
+</tbody>
+</table>
 
 <hr />

@@ -5,18 +5,28 @@ Governance policies for Database Optimization
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Database performance baseline | Enable diagnostics on all databases, create indexes for primary queries in deploy.sh, configure connection pooling, and set up read replicas for production |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Database performance baseline</td><td>Enable diagnostics on all databases, create indexes for primary queries in deploy.sh, configure connection pooling, and set up read replicas for production</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use SELECT * in application queries | Select only required columns and use covering indexes with INCLUDE |
-| Do not use cross-partition queries in Cosmos DB for common operations | Design partition keys to align with primary query patterns; use point reads where possible |
-| Do not create database connections in a loop | Use connection pooling with Min/Max Pool Size configured in the connection string |
-| Do not skip indexing for known query patterns | Create nonclustered indexes with INCLUDE columns for all primary query patterns in deploy.sh |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use SELECT * in application queries</td><td>Select only required columns and use covering indexes with INCLUDE</td></tr>
+<tr><td>Do not use cross-partition queries in Cosmos DB for common operations</td><td>Design partition keys to align with primary query patterns; use point reads where possible</td></tr>
+<tr><td>Do not create database connections in a loop</td><td>Use connection pooling with Min/Max Pool Size configured in the connection string</td></tr>
+<tr><td>Do not skip indexing for known query patterns</td><td>Create nonclustered indexes with INCLUDE columns for all primary query patterns in deploy.sh</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -30,13 +40,20 @@ Governance policies for Database Optimization
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-PERF-DB-001](#WAF-PERF-DB-001)</span> | Required | Define SQL indexing strategy — create indexes in deploy.sh post-deployment script for primary query patterns |
-| <span style="text-wrap:nowrap;">[WAF-PERF-DB-002](#WAF-PERF-DB-002)</span> | Required | Design Cosmos DB partition keys based on query patterns — use high-cardinality fields that align with read and write access patterns |
-| <span style="text-wrap:nowrap;">[WAF-PERF-DB-003](#WAF-PERF-DB-003)</span> | Required | Configure connection pooling for all database connections — exact connection string patterns for SQL, Cosmos, and PostgreSQL |
-| <span style="text-wrap:nowrap;">[WAF-PERF-DB-004](#WAF-PERF-DB-004)</span> | Recommended | Configure read replicas for SQL and PostgreSQL to offload read traffic from the primary |
-| <span style="text-wrap:nowrap;">[WAF-PERF-DB-005](#WAF-PERF-DB-005)</span> | Required | Enable Query Performance Insight and diagnostic settings for database performance monitoring |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-PERF-DB-001">WAF-PERF-DB-001</a></td><td>Required</td><td>Define SQL indexing strategy — create indexes in deploy.sh post-deployment script for primary query patterns</td></tr>
+<tr><td><a href="#WAF-PERF-DB-002">WAF-PERF-DB-002</a></td><td>Required</td><td>Design Cosmos DB partition keys based on query patterns — use high-cardinality fields that align with read and write access patterns</td></tr>
+<tr><td><a href="#WAF-PERF-DB-003">WAF-PERF-DB-003</a></td><td>Required</td><td>Configure connection pooling for all database connections — exact connection string patterns for SQL, Cosmos, and PostgreSQL</td></tr>
+<tr><td><a href="#WAF-PERF-DB-004">WAF-PERF-DB-004</a></td><td>Recommended</td><td>Configure read replicas for SQL and PostgreSQL to offload read traffic from the primary</td></tr>
+<tr><td><a href="#WAF-PERF-DB-005">WAF-PERF-DB-005</a></td><td>Required</td><td>Enable Query Performance Insight and diagnostic settings for database performance monitoring</td></tr>
+</tbody>
+</table>
 
 <hr />
 

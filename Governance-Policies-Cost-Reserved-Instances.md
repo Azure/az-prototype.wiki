@@ -5,19 +5,29 @@ Governance policies for Reserved Instances
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Reservation strategy for production workloads | After 1-2 months of production data, analyze Azure Advisor recommendations and purchase 1-year reservations for stable baseline compute. Use savings plans for flexible workloads |
-| Tag-based reservation tracking | Tag reservation-eligible resources with ReservationEligible, ReservationTerm, and service-specific metadata for cost tracking |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Reservation strategy for production workloads</td><td>After 1-2 months of production data, analyze Azure Advisor recommendations and purchase 1-year reservations for stable baseline compute. Use savings plans for flexible workloads</td></tr>
+<tr><td>Tag-based reservation tracking</td><td>Tag reservation-eligible resources with ReservationEligible, ReservationTerm, and service-specific metadata for cost tracking</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not purchase reservations before production workloads are stable | Wait 1-2 months for usage data; use Azure Advisor reservation recommendations |
-| Do not purchase 3-year reservations for new workloads | Start with 1-year reservations; upgrade to 3-year after confirming workload stability |
-| Do not reserve compute for dev/POC environments | Use pay-as-you-go, serverless, burstable, and spot instances for dev/POC |
-| Do not reserve more capacity than your measured baseline | Reserve the stable baseline; let autoscale/pay-as-you-go handle spikes |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not purchase reservations before production workloads are stable</td><td>Wait 1-2 months for usage data; use Azure Advisor reservation recommendations</td></tr>
+<tr><td>Do not purchase 3-year reservations for new workloads</td><td>Start with 1-year reservations; upgrade to 3-year after confirming workload stability</td></tr>
+<tr><td>Do not reserve compute for dev/POC environments</td><td>Use pay-as-you-go, serverless, burstable, and spot instances for dev/POC</td></tr>
+<tr><td>Do not reserve more capacity than your measured baseline</td><td>Reserve the stable baseline; let autoscale/pay-as-you-go handle spikes</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -31,12 +41,19 @@ Governance policies for Reserved Instances
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[WAF-COST-RI-001](#WAF-COST-RI-001)</span> | Recommended | Recommend Azure Reserved VM Instances for production workloads with stable, predictable compute usage over 12+ months |
-| <span style="text-wrap:nowrap;">[WAF-COST-RI-002](#WAF-COST-RI-002)</span> | Recommended | Recommend Azure Savings Plans for compute when workloads may change VM size, region, or service type |
-| <span style="text-wrap:nowrap;">[WAF-COST-RI-003](#WAF-COST-RI-003)</span> | Recommended | Recommend Cosmos DB reserved capacity for production workloads with predictable RU/s consumption |
-| <span style="text-wrap:nowrap;">[WAF-COST-RI-004](#WAF-COST-RI-004)</span> | Recommended | Recommend SQL Database reserved capacity for production vCore databases with stable utilization |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#WAF-COST-RI-001">WAF-COST-RI-001</a></td><td>Recommended</td><td>Recommend Azure Reserved VM Instances for production workloads with stable, predictable compute usage over 12+ months</td></tr>
+<tr><td><a href="#WAF-COST-RI-002">WAF-COST-RI-002</a></td><td>Recommended</td><td>Recommend Azure Savings Plans for compute when workloads may change VM size, region, or service type</td></tr>
+<tr><td><a href="#WAF-COST-RI-003">WAF-COST-RI-003</a></td><td>Recommended</td><td>Recommend Cosmos DB reserved capacity for production workloads with predictable RU/s consumption</td></tr>
+<tr><td><a href="#WAF-COST-RI-004">WAF-COST-RI-004</a></td><td>Recommended</td><td>Recommend SQL Database reserved capacity for production vCore databases with stable utilization</td></tr>
+</tbody>
+</table>
 
 <hr />
 

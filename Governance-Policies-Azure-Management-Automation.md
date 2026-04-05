@@ -5,16 +5,26 @@ Governance policies for Automation
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Automation account with managed identity and private endpoint | Secure Automation account with no public access, managed identity, and Log Analytics integration |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Automation account with managed identity and private endpoint</td><td>Secure Automation account with no public access, managed identity, and Log Analytics integration</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Run As accounts for runbook authentication | Use system-assigned managed identity with RBAC role assignments |
-| Do not store secrets in plain-text Automation variables | Use encrypted variables or Key Vault references accessed via managed identity |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Run As accounts for runbook authentication</td><td>Use system-assigned managed identity with RBAC role assignments</td></tr>
+<tr><td>Do not store secrets in plain-text Automation variables</td><td>Use encrypted variables or Key Vault references accessed via managed identity</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Automation
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-AUTO-001](#AZ-AUTO-001)</span> | Required | Deploy Azure Automation account with managed identity, disabled public access, and encryption |
-| <span style="text-wrap:nowrap;">[AZ-AUTO-002](#AZ-AUTO-002)</span> | Required | Use managed identity for all runbook authentication instead of Run As accounts |
-| <span style="text-wrap:nowrap;">[AZ-AUTO-003](#AZ-AUTO-003)</span> | Recommended | Link Automation account to Log Analytics workspace for job log aggregation |
-| <span style="text-wrap:nowrap;">[AZ-AUTO-004](#AZ-AUTO-004)</span> | Recommended | Use encrypted Automation variables or Key Vault references for sensitive configuration |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-AUTO-001">AZ-AUTO-001</a></td><td>Required</td><td>Deploy Azure Automation account with managed identity, disabled public access, and encryption</td></tr>
+<tr><td><a href="#AZ-AUTO-002">AZ-AUTO-002</a></td><td>Required</td><td>Use managed identity for all runbook authentication instead of Run As accounts</td></tr>
+<tr><td><a href="#AZ-AUTO-003">AZ-AUTO-003</a></td><td>Recommended</td><td>Link Automation account to Log Analytics workspace for job log aggregation</td></tr>
+<tr><td><a href="#AZ-AUTO-004">AZ-AUTO-004</a></td><td>Recommended</td><td>Use encrypted Automation variables or Key Vault references for sensitive configuration</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,12 +64,17 @@ Deploy Azure Automation account with managed identity, disabled public access, a
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateEndpoints</span> | <span style="text-wrap:nowrap;">pe-automation</span> | Private endpoint for Automation account to secure webhook and DSC endpoints |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.azure-automation.net</span> | Private DNS zone for Automation account private endpoint resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-automation</span> | Diagnostic settings to route job logs, DSC logs, and runbook output to Log Analytics |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Automation Contributor</span> | RBAC role assignment for automation account management |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/privateEndpoints</td><td>pe-automation</td><td>Private endpoint for Automation account to secure webhook and DSC endpoints</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.azure-automation.net</td><td>Private DNS zone for Automation account private endpoint resolution</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-automation</td><td>Diagnostic settings to route job logs, DSC logs, and runbook output to Log Analytics</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Automation Contributor</td><td>RBAC role assignment for automation account management</td></tr>
+</tbody>
+</table>
 
 <hr />
 

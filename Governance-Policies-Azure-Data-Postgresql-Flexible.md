@@ -5,16 +5,26 @@ Governance policies for Postgresql Flexible
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| PostgreSQL Flexible Server with Entra auth and VNet integration | Production PostgreSQL with Entra-only auth, VNet integration, HA, and diagnostics |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>PostgreSQL Flexible Server with Entra auth and VNet integration</td><td>Production PostgreSQL with Entra-only auth, VNet integration, HA, and diagnostics</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not expose PostgreSQL to the public internet | Use VNet integration with delegated subnet or private endpoints |
-| Do not use password authentication when Entra auth is available | Set passwordAuth to Disabled and use Entra authentication |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not expose PostgreSQL to the public internet</td><td>Use VNet integration with delegated subnet or private endpoints</td></tr>
+<tr><td>Do not use password authentication when Entra auth is available</td><td>Set passwordAuth to Disabled and use Entra authentication</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Postgresql Flexible
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-PG-001](#AZ-PG-001)</span> | Required | Deploy PostgreSQL Flexible Server with Microsoft Entra authentication, VNet integration, and TLS 1.2 |
-| <span style="text-wrap:nowrap;">[AZ-PG-002](#AZ-PG-002)</span> | Required | Configure Entra admin for PostgreSQL Flexible Server |
-| <span style="text-wrap:nowrap;">[AZ-PG-003](#AZ-PG-003)</span> | Required | Enable diagnostic settings for PostgreSQL audit and slow query logs |
-| <span style="text-wrap:nowrap;">[AZ-PG-004](#AZ-PG-004)</span> | Recommended | Enable zone-redundant high availability for production databases |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-PG-001">AZ-PG-001</a></td><td>Required</td><td>Deploy PostgreSQL Flexible Server with Microsoft Entra authentication, VNet integration, and TLS 1.2</td></tr>
+<tr><td><a href="#AZ-PG-002">AZ-PG-002</a></td><td>Required</td><td>Configure Entra admin for PostgreSQL Flexible Server</td></tr>
+<tr><td><a href="#AZ-PG-003">AZ-PG-003</a></td><td>Required</td><td>Enable diagnostic settings for PostgreSQL audit and slow query logs</td></tr>
+<tr><td><a href="#AZ-PG-004">AZ-PG-004</a></td><td>Recommended</td><td>Enable zone-redundant high availability for production databases</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,13 +64,18 @@ Deploy PostgreSQL Flexible Server with Microsoft Entra authentication, VNet inte
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Network/virtualNetworks/subnets</span> | <span style="text-wrap:nowrap;">snet-postgresql</span> | Delegated subnet with Microsoft.DBforPostgreSQL/flexibleServers service delegation |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones</span> | <span style="text-wrap:nowrap;">privatelink.postgres.database.azure.com</span> | Private DNS zone for PostgreSQL Flexible Server VNet-integrated name resolution |
-| <span style="text-wrap:nowrap;">Microsoft.Network/privateDnsZones/virtualNetworkLinks</span> | <span style="text-wrap:nowrap;">link-pg-dns</span> | VNet link connecting the PostgreSQL private DNS zone to the virtual network |
-| <span style="text-wrap:nowrap;">Microsoft.DBforPostgreSQL/flexibleServers/administrators</span> | <span style="text-wrap:nowrap;">entra-admin</span> | Entra ID admin assignment enabling Azure AD authentication on the server |
-| <span style="text-wrap:nowrap;">Microsoft.Insights/diagnosticSettings</span> | <span style="text-wrap:nowrap;">diag-postgresql</span> | Diagnostic settings routing PostgreSQL logs to Log Analytics |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Network/virtualNetworks/subnets</td><td>snet-postgresql</td><td>Delegated subnet with Microsoft.DBforPostgreSQL/flexibleServers service delegation</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones</td><td>privatelink.postgres.database.azure.com</td><td>Private DNS zone for PostgreSQL Flexible Server VNet-integrated name resolution</td></tr>
+<tr><td>Microsoft.Network/privateDnsZones/virtualNetworkLinks</td><td>link-pg-dns</td><td>VNet link connecting the PostgreSQL private DNS zone to the virtual network</td></tr>
+<tr><td>Microsoft.DBforPostgreSQL/flexibleServers/administrators</td><td>entra-admin</td><td>Entra ID admin assignment enabling Azure AD authentication on the server</td></tr>
+<tr><td>Microsoft.Insights/diagnosticSettings</td><td>diag-postgresql</td><td>Diagnostic settings routing PostgreSQL logs to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -70,9 +92,14 @@ Configure Entra admin for PostgreSQL Flexible Server
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.DBforPostgreSQL/flexibleServers</span> | <span style="text-wrap:nowrap;">pg-server</span> | Parent PostgreSQL server with activeDirectoryAuth enabled in authConfig |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.DBforPostgreSQL/flexibleServers</td><td>pg-server</td><td>Parent PostgreSQL server with activeDirectoryAuth enabled in authConfig</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -89,9 +116,14 @@ Enable diagnostic settings for PostgreSQL audit and slow query logs
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.OperationalInsights/workspaces</span> | <span style="text-wrap:nowrap;">log-analytics</span> | Log Analytics workspace as destination for PostgreSQL diagnostic logs |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.OperationalInsights/workspaces</td><td>log-analytics</td><td>Log Analytics workspace as destination for PostgreSQL diagnostic logs</td></tr>
+</tbody>
+</table>
 
 <hr />
 

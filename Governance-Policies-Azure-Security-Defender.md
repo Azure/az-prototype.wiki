@@ -5,16 +5,26 @@ Governance policies for Defender
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Defender for Cloud with full coverage | Enable Defender Standard tier on all resource types with auto-provisioning and alert routing |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Defender for Cloud with full coverage</td><td>Enable Defender Standard tier on all resource types with auto-provisioning and alert routing</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not use Free tier Defender in production | Enable Standard tier on all resource types used in the deployment |
-| Do not skip security contact configuration | Configure security contact email with alert notifications enabled |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not use Free tier Defender in production</td><td>Enable Standard tier on all resource types used in the deployment</td></tr>
+<tr><td>Do not skip security contact configuration</td><td>Configure security contact email with alert notifications enabled</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Defender
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-DEF-001](#AZ-DEF-001)</span> | Required | Enable Microsoft Defender for Cloud on all resource types used in the deployment |
-| <span style="text-wrap:nowrap;">[AZ-DEF-002](#AZ-DEF-002)</span> | Required | Enable auto-provisioning of security agents and vulnerability assessment |
-| <span style="text-wrap:nowrap;">[AZ-DEF-003](#AZ-DEF-003)</span> | Required | Configure security contact for alert notifications |
-| <span style="text-wrap:nowrap;">[AZ-DEF-004](#AZ-DEF-004)</span> | Recommended | Enable continuous export of Defender alerts to Log Analytics |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-DEF-001">AZ-DEF-001</a></td><td>Required</td><td>Enable Microsoft Defender for Cloud on all resource types used in the deployment</td></tr>
+<tr><td><a href="#AZ-DEF-002">AZ-DEF-002</a></td><td>Required</td><td>Enable auto-provisioning of security agents and vulnerability assessment</td></tr>
+<tr><td><a href="#AZ-DEF-003">AZ-DEF-003</a></td><td>Required</td><td>Configure security contact for alert notifications</td></tr>
+<tr><td><a href="#AZ-DEF-004">AZ-DEF-004</a></td><td>Recommended</td><td>Enable continuous export of Defender alerts to Log Analytics</td></tr>
+</tbody>
+</table>
 
 <hr />
 

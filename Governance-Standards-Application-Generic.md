@@ -7,13 +7,20 @@ Language-agnostic application standards for the generic app-developer agent, cov
 
 ### Checks (5)
 
-| Check | Description |
-| ----- | ----------- |
-| <span style="text-wrap:nowrap;">[STAN-APP-001](#STAN-APP-001)</span> | Use Azure SDK with DefaultAzureCredential: Always use the platform-appropriate DefaultAzureCredential for authenticating to Azure services. This works with managed identity in Azure and developer credentials locally. Never pass connection strings or access keys when managed identity is available. |
-| <span style="text-wrap:nowrap;">[STAN-APP-002](#STAN-APP-002)</span> | Complete Project Structure: Every generated application must include a dependency manifest (package.json, build.gradle, go.mod, Cargo.toml, etc.), an entry point file, and all model/DTO classes referenced by services. No file may reference a type that is not defined in the generated output. |
-| <span style="text-wrap:nowrap;">[STAN-APP-003](#STAN-APP-003)</span> | Configuration via Environment Variables: Use environment variables for all configuration. Never hardcode service URLs, ports, connection strings, or feature flags. Include a .env.example file listing all required environment variables with descriptions. |
-| <span style="text-wrap:nowrap;">[STAN-APP-004](#STAN-APP-004)</span> | Health Check Endpoints: All web applications and APIs must expose a /healthz endpoint that returns HTTP 200 when the service is ready. Background workers should implement health monitoring appropriate to their platform (e.g., liveness probes for Kubernetes). |
-| <span style="text-wrap:nowrap;">[STAN-APP-005](#STAN-APP-005)</span> | Structured Logging: Use structured logging with key-value pairs instead of string interpolation. Log levels must be used consistently: ERROR for failures requiring attention, WARN for degraded conditions, INFO for operational events, DEBUG for troubleshooting. |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#STAN-APP-001">STAN-APP-001</a></td><td>Use Azure SDK with DefaultAzureCredential: Always use the platform-appropriate DefaultAzureCredential for authenticating to Azure services. This works with managed identity in Azure and developer credentials locally. Never pass connection strings or access keys when managed identity is available.</td></tr>
+<tr><td><a href="#STAN-APP-002">STAN-APP-002</a></td><td>Complete Project Structure: Every generated application must include a dependency manifest (package.json, build.gradle, go.mod, Cargo.toml, etc.), an entry point file, and all model/DTO classes referenced by services. No file may reference a type that is not defined in the generated output.</td></tr>
+<tr><td><a href="#STAN-APP-003">STAN-APP-003</a></td><td>Configuration via Environment Variables: Use environment variables for all configuration. Never hardcode service URLs, ports, connection strings, or feature flags. Include a .env.example file listing all required environment variables with descriptions.</td></tr>
+<tr><td><a href="#STAN-APP-004">STAN-APP-004</a></td><td>Health Check Endpoints: All web applications and APIs must expose a /healthz endpoint that returns HTTP 200 when the service is ready. Background workers should implement health monitoring appropriate to their platform (e.g., liveness probes for Kubernetes).</td></tr>
+<tr><td><a href="#STAN-APP-005">STAN-APP-005</a></td><td>Structured Logging: Use structured logging with key-value pairs instead of string interpolation. Log levels must be used consistently: ERROR for failures requiring attention, WARN for degraded conditions, INFO for operational events, DEBUG for troubleshooting.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

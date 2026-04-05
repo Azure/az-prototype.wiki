@@ -5,18 +5,28 @@ Governance policies for Container Apps
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Container App with Key Vault references | Use Key Vault references for secrets instead of environment variables |
-| Container App with health probes | Always configure liveness and readiness probes for reliability |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Container App with Key Vault references</td><td>Use Key Vault references for secrets instead of environment variables</td></tr>
+<tr><td>Container App with health probes</td><td>Always configure liveness and readiness probes for reliability</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not store secrets in environment variables or app settings | Use Key Vault references with managed identity via the secrets array |
-| Do not use admin credentials for container registry | Use managed identity with AcrPull role assignment |
-| Do not deploy Container Apps without VNet integration | Always deploy in a VNet-integrated managed environment |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not store secrets in environment variables or app settings</td><td>Use Key Vault references with managed identity via the secrets array</td></tr>
+<tr><td>Do not use admin credentials for container registry</td><td>Use managed identity with AcrPull role assignment</td></tr>
+<tr><td>Do not deploy Container Apps without VNet integration</td><td>Always deploy in a VNet-integrated managed environment</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -28,13 +38,20 @@ Governance policies for Container Apps
 
 ### Checks (5)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-CA-001](#AZ-CA-001)</span> | Required | Create Container Apps Environment with VNet integration and Log Analytics |
-| <span style="text-wrap:nowrap;">[AZ-CA-002](#AZ-CA-002)</span> | Required | Create Container App with user-assigned managed identity, health probes, and Key Vault secret references |
-| <span style="text-wrap:nowrap;">[AZ-CA-003](#AZ-CA-003)</span> | Recommended | Use consumption plan for dev/test, dedicated for production |
-| <span style="text-wrap:nowrap;">[AZ-CA-004](#AZ-CA-004)</span> | Recommended | Set min replicas to 0 for non-critical services in dev |
-| <span style="text-wrap:nowrap;">[AZ-CA-005](#AZ-CA-005)</span> | Recommended | Enable Container Apps system logs and console logs via environment logging |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-CA-001">AZ-CA-001</a></td><td>Required</td><td>Create Container Apps Environment with VNet integration and Log Analytics</td></tr>
+<tr><td><a href="#AZ-CA-002">AZ-CA-002</a></td><td>Required</td><td>Create Container App with user-assigned managed identity, health probes, and Key Vault secret references</td></tr>
+<tr><td><a href="#AZ-CA-003">AZ-CA-003</a></td><td>Recommended</td><td>Use consumption plan for dev/test, dedicated for production</td></tr>
+<tr><td><a href="#AZ-CA-004">AZ-CA-004</a></td><td>Recommended</td><td>Set min replicas to 0 for non-critical services in dev</td></tr>
+<tr><td><a href="#AZ-CA-005">AZ-CA-005</a></td><td>Recommended</td><td>Enable Container Apps system logs and console logs via environment logging</td></tr>
+</tbody>
+</table>
 
 <hr />
 

@@ -5,16 +5,26 @@ Governance policies for Disk Encryption Set
 
 ### Patterns
 
-| Name | Description |
-| ---- | ----------- |
-| Disk Encryption Set with CMK and auto-rotation | Customer-managed key encryption with automatic key rotation |
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Disk Encryption Set with CMK and auto-rotation</td><td>Customer-managed key encryption with automatic key rotation</td></tr>
+</tbody>
+</table>
 
 ### Anti-Patterns
 
-| Description | Instead |
-| ----------- | ------- |
-| Do not rely solely on platform-managed encryption when compliance requires CMK | Deploy a Disk Encryption Set with customer-managed keys from Key Vault |
-| Do not store encryption keys in the same Key Vault as application secrets | Use a dedicated Key Vault for disk encryption keys with restricted access |
+<table>
+<thead>
+<tr><th>Description</th><th>Instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Do not rely solely on platform-managed encryption when compliance requires CMK</td><td>Deploy a Disk Encryption Set with customer-managed keys from Key Vault</td></tr>
+<tr><td>Do not store encryption keys in the same Key Vault as application secrets</td><td>Use a dedicated Key Vault for disk encryption keys with restricted access</td></tr>
+</tbody>
+</table>
 
 ### References
 
@@ -25,12 +35,19 @@ Governance policies for Disk Encryption Set
 
 ### Checks (4)
 
-| Check | Severity | Description |
-| ----- | -------- | ----------- |
-| <span style="text-wrap:nowrap;">[AZ-DES-001](#AZ-DES-001)</span> | Required | Create Disk Encryption Set with customer-managed key from Key Vault |
-| <span style="text-wrap:nowrap;">[AZ-DES-002](#AZ-DES-002)</span> | Required | Grant the Disk Encryption Set identity access to the Key Vault |
-| <span style="text-wrap:nowrap;">[AZ-DES-003](#AZ-DES-003)</span> | Required | Enable automatic key rotation to latest key version |
-| <span style="text-wrap:nowrap;">[AZ-DES-004](#AZ-DES-004)</span> | Recommended | Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption |
+<table>
+<thead>
+<tr>
+<th width="185">Check</th><th>Severity</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="#AZ-DES-001">AZ-DES-001</a></td><td>Required</td><td>Create Disk Encryption Set with customer-managed key from Key Vault</td></tr>
+<tr><td><a href="#AZ-DES-002">AZ-DES-002</a></td><td>Required</td><td>Grant the Disk Encryption Set identity access to the Key Vault</td></tr>
+<tr><td><a href="#AZ-DES-003">AZ-DES-003</a></td><td>Required</td><td>Enable automatic key rotation to latest key version</td></tr>
+<tr><td><a href="#AZ-DES-004">AZ-DES-004</a></td><td>Recommended</td><td>Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -47,11 +64,16 @@ Create Disk Encryption Set with customer-managed key from Key Vault
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-cmk</span> | Key Vault with purge protection enabled for storing CMK encryption keys |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults/keys</span> | <span style="text-wrap:nowrap;">des-cmk-key</span> | RSA 2048-bit or higher encryption key for Disk Encryption Set |
-| <span style="text-wrap:nowrap;">Microsoft.Authorization/roleAssignments</span> | <span style="text-wrap:nowrap;">Key Vault Crypto Service Encryption User</span> | Grants DES identity permission to use Key Vault encryption keys |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-cmk</td><td>Key Vault with purge protection enabled for storing CMK encryption keys</td></tr>
+<tr><td>Microsoft.KeyVault/vaults/keys</td><td>des-cmk-key</td><td>RSA 2048-bit or higher encryption key for Disk Encryption Set</td></tr>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>Key Vault Crypto Service Encryption User</td><td>Grants DES identity permission to use Key Vault encryption keys</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -68,10 +90,15 @@ Grant the Disk Encryption Set identity access to the Key Vault
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.Compute/diskEncryptionSets</span> | <span style="text-wrap:nowrap;">des-cmk</span> | Disk Encryption Set with system-assigned identity for Key Vault access |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-cmk</span> | Key Vault with RBAC authorization for DES key access |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Compute/diskEncryptionSets</td><td>des-cmk</td><td>Disk Encryption Set with system-assigned identity for Key Vault access</td></tr>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-cmk</td><td>Key Vault with RBAC authorization for DES key access</td></tr>
+</tbody>
+</table>
 
 <hr />
 
@@ -101,9 +128,14 @@ Use EncryptionAtRestWithPlatformAndCustomerKeys for double encryption
 
 ### Companion Resources
 
-| Resource | Name | Purpose |
-| -------- | ---- | ------- |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults</span> | <span style="text-wrap:nowrap;">kv-cmk</span> | Key Vault with purge protection for double-encryption keys |
-| <span style="text-wrap:nowrap;">Microsoft.KeyVault/vaults/keys</span> | <span style="text-wrap:nowrap;">des-double-enc-key</span> | RSA encryption key for platform-and-customer double encryption |
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.KeyVault/vaults</td><td>kv-cmk</td><td>Key Vault with purge protection for double-encryption keys</td></tr>
+<tr><td>Microsoft.KeyVault/vaults/keys</td><td>des-double-enc-key</td><td>RSA encryption key for platform-and-customer double encryption</td></tr>
+</tbody>
+</table>
 
 <hr />
