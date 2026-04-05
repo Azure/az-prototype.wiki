@@ -34,13 +34,6 @@
 - [Knowledge System](Knowledge-System)
 - [Escalation](Escalation)
 
-**Quality**
-- [Benchmarks](Benchmarks)
-
-**Help**
-- [Troubleshooting](Troubleshooting)
-- [Debug Logging](Debug-Logging)
-
 <!-- GOVERNANCE START -->
 
 **Governance**
@@ -262,3 +255,10 @@
 </details>
 
 <!-- GOVERNANCE END -->
+
+**Quality**
+- [Benchmarks](Benchmarks)
+
+**Help**
+- [Troubleshooting](Troubleshooting)
+- [Debug Logging](Debug-Logging)
