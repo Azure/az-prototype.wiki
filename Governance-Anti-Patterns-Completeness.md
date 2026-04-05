@@ -7,18 +7,25 @@ Structural gaps, incomplete scripts, and missing companion resources
 
 ### Checks (10)
 
-| Check | Description |
-| ----- | ----------- |
-| [ANTI-COMP-001](#ANTI-COMP-001) | Local auth disabled but no managed identity or role assignment detected — include both when disabling local auth. |
-| [ANTI-COMP-002](#ANTI-COMP-002) | Deploy script uses lowercase color variables — use UPPERCASE (YELLOW, RED, GREEN, NC). |
-| [ANTI-COMP-003](#ANTI-COMP-003) | azurerm data source detected — use terraform_remote_state or input variables to reference prior-stage resources. |
-| [ANTI-COMP-004](#ANTI-COMP-004) | versions.tf detected — consolidate terraform {}, required_providers, and backend into providers.tf only. |
-| [ANTI-COMP-005](#ANTI-COMP-005) | Variable reference in backend block — backend blocks only support literal values, not variables. |
-| [ANTI-COMP-006](#ANTI-COMP-006) | Empty backend configuration values detected — provide literal values or use local backend. |
-| [ANTI-COMP-007](#ANTI-COMP-007) | Hardcoded resource name with naming convention prefix detected — use variables or remote state outputs. |
-| [ANTI-COMP-008](#ANTI-COMP-008) | Storage Blob Delegator role detected — use Storage Blob Data Contributor (ba92f5b4) for blob data access. |
-| [ANTI-COMP-009](#ANTI-COMP-009) | capacityMode does not exist in Cosmos DB ARM schema — use capabilities = [{ name = "EnableServerless" }] instead. |
-| [ANTI-COMP-010](#ANTI-COMP-010) | Use an azapi_resource for blobServices/default and reference its .id for diagnostic settings parent_id. |
+<table>
+<thead>
+<tr>
+<th style="width:185px;">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>[ANTI-COMP-001](#ANTI-COMP-001)</td><td>Local auth disabled but no managed identity or role assignment detected — include both when disabling local auth.</td></tr>
+<tr><td>[ANTI-COMP-002](#ANTI-COMP-002)</td><td>Deploy script uses lowercase color variables — use UPPERCASE (YELLOW, RED, GREEN, NC).</td></tr>
+<tr><td>[ANTI-COMP-003](#ANTI-COMP-003)</td><td>azurerm data source detected — use terraform_remote_state or input variables to reference prior-stage resources.</td></tr>
+<tr><td>[ANTI-COMP-004](#ANTI-COMP-004)</td><td>versions.tf detected — consolidate terraform {}, required_providers, and backend into providers.tf only.</td></tr>
+<tr><td>[ANTI-COMP-005](#ANTI-COMP-005)</td><td>Variable reference in backend block — backend blocks only support literal values, not variables.</td></tr>
+<tr><td>[ANTI-COMP-006](#ANTI-COMP-006)</td><td>Empty backend configuration values detected — provide literal values or use local backend.</td></tr>
+<tr><td>[ANTI-COMP-007](#ANTI-COMP-007)</td><td>Hardcoded resource name with naming convention prefix detected — use variables or remote state outputs.</td></tr>
+<tr><td>[ANTI-COMP-008](#ANTI-COMP-008)</td><td>Storage Blob Delegator role detected — use Storage Blob Data Contributor (ba92f5b4) for blob data access.</td></tr>
+<tr><td>[ANTI-COMP-009](#ANTI-COMP-009)</td><td>capacityMode does not exist in Cosmos DB ARM schema — use capabilities = [{ name = "EnableServerless" }] instead.</td></tr>
+<tr><td>[ANTI-COMP-010](#ANTI-COMP-010)</td><td>Use an azapi_resource for blobServices/default and reference its .id for diagnostic settings parent_id.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

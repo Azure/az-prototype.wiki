@@ -7,11 +7,18 @@ TLS enforcement, encryption at rest, and transport security detection
 
 ### Checks (3)
 
-| Check | Description |
-| ----- | ----------- |
-| [ANTI-ENC-001](#ANTI-ENC-001) | TLS version below 1.2 detected — set minimum TLS version to 1.2. |
-| [ANTI-ENC-002](#ANTI-ENC-002) | HTTPS not enforced — set https_only = true. |
-| [ANTI-ENC-003](#ANTI-ENC-003) | SSL enforcement disabled — enable SSL and set minimum TLS 1.2. |
+<table>
+<thead>
+<tr>
+<th style="width:185px;">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>[ANTI-ENC-001](#ANTI-ENC-001)</td><td>TLS version below 1.2 detected — set minimum TLS version to 1.2.</td></tr>
+<tr><td>[ANTI-ENC-002](#ANTI-ENC-002)</td><td>HTTPS not enforced — set https_only = true.</td></tr>
+<tr><td>[ANTI-ENC-003](#ANTI-ENC-003)</td><td>SSL enforcement disabled — enable SSL and set minimum TLS 1.2.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

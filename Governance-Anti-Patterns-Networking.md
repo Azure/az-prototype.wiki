@@ -7,18 +7,25 @@ Network isolation, firewall rules, and public exposure detection
 
 ### Checks (10)
 
-| Check | Description |
-| ----- | ----------- |
-| [ANTI-NET-001](#ANTI-NET-001) | Public network access is enabled — disable public access and use private endpoints. This applies to ALL environments including POC. |
-| [ANTI-NET-002](#ANTI-NET-002) | Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags instead. |
-| [ANTI-NET-003](#ANTI-NET-003) | Direct external ingress detected — consider using API Management or Front Door as a gateway for production. |
-| [ANTI-NET-004](#ANTI-NET-004) | VNet integration disabled or missing — enable VNet integration for backend connectivity to private resources. |
-| [ANTI-NET-005](#ANTI-NET-005) | Empty IP restrictions — configure IP restrictions or use VNet integration to limit access. |
-| [ANTI-NET-006](#ANTI-NET-006) | Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400. |
-| [ANTI-NET-007](#ANTI-NET-007) | VNet/NSG diagnostic settings must use category = "AllMetrics" only — log categories are not supported and cause ARM errors. |
-| [ANTI-NET-008](#ANTI-NET-008) | NSGs do NOT support diagnostic settings — remove the diagnostic settings resource entirely. |
-| [ANTI-NET-009](#ANTI-NET-009) | Oversized address space detected — use /22 to /24 for POC subnets, /20 to /22 for VNets. |
-| [ANTI-NET-010](#ANTI-NET-010) | NSG rule uses wildcard (*) for source or destination — use specific IP ranges, CIDR blocks, or service tags. |
+<table>
+<thead>
+<tr>
+<th style="width:185px;">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>[ANTI-NET-001](#ANTI-NET-001)</td><td>Public network access is enabled — disable public access and use private endpoints. This applies to ALL environments including POC.</td></tr>
+<tr><td>[ANTI-NET-002](#ANTI-NET-002)</td><td>Overly permissive network rule detected (0.0.0.0/0) — use specific IP ranges or service tags instead.</td></tr>
+<tr><td>[ANTI-NET-003](#ANTI-NET-003)</td><td>Direct external ingress detected — consider using API Management or Front Door as a gateway for production.</td></tr>
+<tr><td>[ANTI-NET-004](#ANTI-NET-004)</td><td>VNet integration disabled or missing — enable VNet integration for backend connectivity to private resources.</td></tr>
+<tr><td>[ANTI-NET-005](#ANTI-NET-005)</td><td>Empty IP restrictions — configure IP restrictions or use VNet integration to limit access.</td></tr>
+<tr><td>[ANTI-NET-006](#ANTI-NET-006)</td><td>Private endpoint references a VNet as its privateLinkServiceId — VNets are not valid Private Link targets. ARM will reject this with HTTP 400.</td></tr>
+<tr><td>[ANTI-NET-007](#ANTI-NET-007)</td><td>VNet/NSG diagnostic settings must use category = "AllMetrics" only — log categories are not supported and cause ARM errors.</td></tr>
+<tr><td>[ANTI-NET-008](#ANTI-NET-008)</td><td>NSGs do NOT support diagnostic settings — remove the diagnostic settings resource entirely.</td></tr>
+<tr><td>[ANTI-NET-009](#ANTI-NET-009)</td><td>Oversized address space detected — use /22 to /24 for POC subnets, /20 to /22 for VNets.</td></tr>
+<tr><td>[ANTI-NET-010](#ANTI-NET-010)</td><td>NSG rule uses wildcard (*) for source or destination — use specific IP ranges, CIDR blocks, or service tags.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

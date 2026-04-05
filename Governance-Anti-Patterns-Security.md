@@ -7,15 +7,22 @@ Credentials, secrets, and insecure configuration detection
 
 ### Checks (7)
 
-| Check | Description |
-| ----- | ----------- |
-| [ANTI-SEC-001](#ANTI-SEC-001) | Possible credential/secret in output — use managed identity instead of connection strings or keys. |
-| [ANTI-SEC-002](#ANTI-SEC-002) | Admin credentials detected — disable admin user and use managed identity with AcrPull role assignment. |
-| [ANTI-SEC-003](#ANTI-SEC-003) | Possible hardcoded value detected — externalize to Key Vault or use variables. |
-| [ANTI-SEC-004](#ANTI-SEC-004) | Encryption at rest is disabled — enable TDE for SQL, SSE for Storage. |
-| [ANTI-SEC-005](#ANTI-SEC-005) | Sensitive value in Terraform output — remove the output or add sensitive = true. |
-| [ANTI-SEC-006](#ANTI-SEC-006) | Deprecated sensitive output detected — remove the output entirely instead of adding a warning comment. |
-| [ANTI-SEC-007](#ANTI-SEC-007) | Overprivileged role assignment detected — use the most specific built-in role at the narrowest scope. |
+<table>
+<thead>
+<tr>
+<th style="width:185px;">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>[ANTI-SEC-001](#ANTI-SEC-001)</td><td>Possible credential/secret in output — use managed identity instead of connection strings or keys.</td></tr>
+<tr><td>[ANTI-SEC-002](#ANTI-SEC-002)</td><td>Admin credentials detected — disable admin user and use managed identity with AcrPull role assignment.</td></tr>
+<tr><td>[ANTI-SEC-003](#ANTI-SEC-003)</td><td>Possible hardcoded value detected — externalize to Key Vault or use variables.</td></tr>
+<tr><td>[ANTI-SEC-004](#ANTI-SEC-004)</td><td>Encryption at rest is disabled — enable TDE for SQL, SSE for Storage.</td></tr>
+<tr><td>[ANTI-SEC-005](#ANTI-SEC-005)</td><td>Sensitive value in Terraform output — remove the output or add sensitive = true.</td></tr>
+<tr><td>[ANTI-SEC-006](#ANTI-SEC-006)</td><td>Deprecated sensitive output detected — remove the output entirely instead of adding a warning comment.</td></tr>
+<tr><td>[ANTI-SEC-007](#ANTI-SEC-007)</td><td>Overprivileged role assignment detected — use the most specific built-in role at the narrowest scope.</td></tr>
+</tbody>
+</table>
 
 <hr />
 

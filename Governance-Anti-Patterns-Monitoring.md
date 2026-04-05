@@ -7,11 +7,18 @@ Logging, diagnostics, and observability gap detection
 
 ### Checks (3)
 
-| Check | Description |
-| ----- | ----------- |
-| [ANTI-MON-001](#ANTI-MON-001) | Log retention set to 0 days — set retention_in_days to at least 30 for POC. |
-| [ANTI-MON-002](#ANTI-MON-002) | Logging or metrics disabled in diagnostic settings — enable both for observability. |
-| [ANTI-MON-003](#ANTI-MON-003) | InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNECTION_STRING) instead. |
+<table>
+<thead>
+<tr>
+<th style="width:185px;">Check</th><th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>[ANTI-MON-001](#ANTI-MON-001)</td><td>Log retention set to 0 days — set retention_in_days to at least 30 for POC.</td></tr>
+<tr><td>[ANTI-MON-002](#ANTI-MON-002)</td><td>Logging or metrics disabled in diagnostic settings — enable both for observability.</td></tr>
+<tr><td>[ANTI-MON-003](#ANTI-MON-003)</td><td>InstrumentationKey detected — use ConnectionString (APPLICATIONINSIGHTS_CONNECTION_STRING) instead.</td></tr>
+</tbody>
+</table>
 
 <hr />
 
