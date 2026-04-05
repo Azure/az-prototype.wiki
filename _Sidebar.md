@@ -45,7 +45,9 @@
 
 ### Governance
 
-<details><summary>Policies — Azure AI Services</summary>
+<details><summary>Policies</summary>
+
+<details><summary>Azure AI Services</summary>
 
 - [Azure AI Search](Governance-Policies-Azure-AI-Azure-AI-Search)
 - [Azure Openai](Governance-Policies-Azure-AI-Azure-Openai)
@@ -55,7 +57,7 @@
 
 </details>
 
-<details><summary>Policies — Azure Compute</summary>
+<details><summary>Azure Compute</summary>
 
 - [AKS](Governance-Policies-Azure-Compute-AKS)
 - [Batch](Governance-Policies-Azure-Compute-Batch)
@@ -66,7 +68,7 @@
 
 </details>
 
-<details><summary>Policies — Azure Data Services</summary>
+<details><summary>Azure Data Services</summary>
 
 - [Azure SQL](Governance-Policies-Azure-Data-Azure-SQL)
 - [Backup Vault](Governance-Policies-Azure-Data-Backup-Vault)
@@ -87,14 +89,14 @@
 
 </details>
 
-<details><summary>Policies — Azure Identity</summary>
+<details><summary>Azure Identity</summary>
 
 - [Managed Identity](Governance-Policies-Azure-Identity-Managed-Identity)
 - [Resource Groups](Governance-Policies-Azure-Identity-Resource-Groups)
 
 </details>
 
-<details><summary>Policies — Azure Management</summary>
+<details><summary>Azure Management</summary>
 
 - [Automation](Governance-Policies-Azure-Management-Automation)
 - [Communication Services](Governance-Policies-Azure-Management-Communication-Services)
@@ -103,14 +105,14 @@
 
 </details>
 
-<details><summary>Policies — Azure Messaging</summary>
+<details><summary>Azure Messaging</summary>
 
 - [Notification Hubs](Governance-Policies-Azure-Messaging-Notification-Hubs)
 - [Signalr](Governance-Policies-Azure-Messaging-Signalr)
 
 </details>
 
-<details><summary>Policies — Azure Monitoring</summary>
+<details><summary>Azure Monitoring</summary>
 
 - [Action Groups](Governance-Policies-Azure-Monitoring-Action-Groups)
 - [App Insights](Governance-Policies-Azure-Monitoring-App-Insights)
@@ -118,7 +120,7 @@
 
 </details>
 
-<details><summary>Policies — Azure Networking</summary>
+<details><summary>Azure Networking</summary>
 
 - [Application Gateway](Governance-Policies-Azure-Networking-Application-Gateway)
 - [Bastion](Governance-Policies-Azure-Networking-Bastion)
@@ -140,7 +142,7 @@
 
 </details>
 
-<details><summary>Policies — Azure Security</summary>
+<details><summary>Azure Security</summary>
 
 - [Defender](Governance-Policies-Azure-Security-Defender)
 - [Key Vault](Governance-Policies-Azure-Security-Key-Vault)
@@ -149,13 +151,13 @@
 
 </details>
 
-<details><summary>Policies — Azure Storage</summary>
+<details><summary>Azure Storage</summary>
 
 - [Storage Account](Governance-Policies-Azure-Storage-Storage-Account)
 
 </details>
 
-<details><summary>Policies — Azure Web & App</summary>
+<details><summary>Azure Web & App</summary>
 
 - [API Management](Governance-Policies-Azure-Web-API-Management)
 - [App Service](Governance-Policies-Azure-Web-App-Service)
@@ -167,7 +169,7 @@
 
 </details>
 
-<details><summary>Policies — Cost Optimization</summary>
+<details><summary>Cost Optimization</summary>
 
 - [Reserved Instances](Governance-Policies-Cost-Reserved-Instances)
 - [Resource Lifecycle](Governance-Policies-Cost-Resource-Lifecycle)
@@ -176,7 +178,7 @@
 
 </details>
 
-<details><summary>Policies — Integration</summary>
+<details><summary>Integration</summary>
 
 - [API Patterns](Governance-Policies-Integration-API-Patterns)
 - [APIM To Container Apps](Governance-Policies-Integration-APIM-To-Container-Apps)
@@ -187,7 +189,7 @@
 
 </details>
 
-<details><summary>Policies — Performance</summary>
+<details><summary>Performance</summary>
 
 - [Caching](Governance-Policies-Performance-Caching)
 - [Compute Optimization](Governance-Policies-Performance-Compute-Optimization)
@@ -197,7 +199,7 @@
 
 </details>
 
-<details><summary>Policies — Reliability</summary>
+<details><summary>Reliability</summary>
 
 - [Backup Recovery](Governance-Policies-Reliability-Backup-Recovery)
 - [Deployment Safety](Governance-Policies-Reliability-Deployment-Safety)
@@ -206,12 +208,14 @@
 
 </details>
 
-<details><summary>Policies — Security Principles</summary>
+<details><summary>Security Principles</summary>
 
 - [Authentication](Governance-Policies-Security-Authentication)
 - [Data Protection](Governance-Policies-Security-Data-Protection)
 - [Managed Identity](Governance-Policies-Security-Managed-Identity)
 - [Network Isolation](Governance-Policies-Security-Network-Isolation)
+
+</details>
 
 </details>
 
@@ -231,7 +235,9 @@
 
 </details>
 
-<details><summary>Standards — Application</summary>
+<details><summary>Standards</summary>
+
+<details><summary>Application</summary>
 
 - [Dotnet](Governance-Standards-Application-Dotnet)
 - [Generic](Governance-Standards-Application-Generic)
@@ -239,17 +245,19 @@
 
 </details>
 
-<details><summary>Standards — IaC</summary>
+<details><summary>IaC</summary>
 
 - [Bicep](Governance-Standards-Iac-Bicep)
 - [Terraform](Governance-Standards-Iac-Terraform)
 
 </details>
 
-<details><summary>Standards — Principles</summary>
+<details><summary>Principles</summary>
 
 - [Coding](Governance-Standards-Principles-Coding)
 - [Design](Governance-Standards-Principles-Design)
+
+</details>
 
 </details>
 
