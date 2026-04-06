@@ -33,7 +33,8 @@ Replace capacityMode with EnableServerless capability
 
 **Type:** Regex  
 **Search:** `'capacityMode\s*=\s*"[Ss]erverless"'`  
-**Replace:** `'capabilities = [{ name = "EnableServerless" }]'`
+**Replace:** `'capabilities = [{ name = "EnableServerless" }]'`  
+
 
 <hr />
 
@@ -56,6 +57,7 @@ backupPolicy = {
     tier = "Continuous7Days"
   }
 }
-'`
+'`  
+
 
 <hr />
