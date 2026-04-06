@@ -5,7 +5,7 @@ Standards for Terraform module layout, variable naming, and resource organizatio
 
 <hr />
 
-### Checks (10)
+### Checks (11)
 
 <table>
 <thead>
@@ -24,6 +24,7 @@ Standards for Terraform module layout, variable naming, and resource organizatio
 <tr><td><a href="#STAN-TF-008">STAN-TF-008</a></td><td>Complete Stage Outputs: Every stage's outputs.tf MUST export all resource names, IDs, and endpoints that ANY downstream stage or application needs. At minimum: resource group name(s), managed identity client_id/principal_id, service endpoints, workspace IDs. NEVER output sensitive values (keys, connection strings) — if local auth is disabled, omit keys entirely.</td></tr>
 <tr><td><a href="#STAN-TF-009">STAN-TF-009</a></td><td>Complete and Robust deploy.sh: Every stage MUST include a deploy.sh that is syntactically complete and runnable. It must use set -euo pipefail, include Azure login verification, run terraform init/plan/apply, export outputs to JSON, and include error handling via trap. NEVER truncate the script or leave strings unclosed.</td></tr>
 <tr><td><a href="#STAN-TF-010">STAN-TF-010</a></td><td>Companion Resources for Disabled Auth: When disabling local/key-based authentication on any service (local_authentication_disabled = true, shared_access_key_enabled = false), the SAME stage MUST also create: (1) a user-assigned managed identity, (2) RBAC role assignments granting that identity access, (3) outputs for the identity's client_id and principal_id. Without these companion resources, applications cannot authenticate and the deployment is broken.</td></tr>
+<tr><td><a href="#STAN-TF-011">STAN-TF-011</a></td><td>State File Naming: The backend local block must specify an explicit path using the pattern stage-N-slug.tfstate (e.g., stage-1-managed-identity.tfstate). Never use the default terraform.tfstate. Downstream stages reference upstream state via terraform_remote_state with these paths — a mismatch silently reads empty state.</td></tr>
 </tbody>
 </table>
 
@@ -162,5 +163,19 @@ Companion Resources for Disabled Auth: When disabling local/key-based authentica
 
 - resource "azapi_resource" "managed_identity" { type = "Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31"; ... }
 - resource "azapi_resource" "cosmosdb_role_assignment" { type = "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-05-15"; body = { properties = { principalId = azapi_resource.managed_identity.output.properties.principalId } } }
+
+<hr />
+
+## STAN-TF-011
+State File Naming: The backend local block must specify an explicit path using the pattern stage-N-slug.tfstate (e.g., stage-1-managed-identity.tfstate). Never use the default terraform.tfstate. Downstream stages reference upstream state via terraform_remote_state with these paths — a mismatch silently reads empty state.
+
+**Rationale:** Consistent state file naming enables cross-stage references via terraform_remote_state without path guessing.  
+**Agents:** `terraform-agent`
+
+### Examples
+
+- backend "local" { path = "stage-1-managed-identity.tfstate" }
+- backend "local" { path = "stage-4-networking.tfstate" }
+- WRONG: backend "local" {} — defaults to terraform.tfstate
 
 <hr />

@@ -5,7 +5,7 @@ Structural gaps, incomplete scripts, and missing companion resources
 
 <hr />
 
-### Checks (10)
+### Checks (11)
 
 <table>
 <thead>
@@ -24,6 +24,7 @@ Structural gaps, incomplete scripts, and missing companion resources
 <tr><td><a href="#ANTI-COMP-008">ANTI-COMP-008</a></td><td>Storage Blob Delegator role detected — use Storage Blob Data Contributor (ba92f5b4) for blob data access.</td></tr>
 <tr><td><a href="#ANTI-COMP-009">ANTI-COMP-009</a></td><td>capacityMode does not exist in Cosmos DB ARM schema — use capabilities = [{ name = "EnableServerless" }] instead.</td></tr>
 <tr><td><a href="#ANTI-COMP-010">ANTI-COMP-010</a></td><td>Use an azapi_resource for blobServices/default and reference its .id for diagnostic settings parent_id.</td></tr>
+<tr><td><a href="#ANTI-COMP-011">ANTI-COMP-011</a></td><td>azapi_resource may be missing parent_id — every azapi_resource MUST have parent_id set.</td></tr>
 </tbody>
 </table>
 
@@ -234,6 +235,27 @@ Use an azapi_resource for blobServices/default and reference its .id for diagnos
 </thead>
 <tbody>
 <tr><td><ul><li>Microsoft.Storage/storageAccounts</li></ul></td><td><ul><li>'/blobservices/default'</li></ul></td><td><ul><li>'parent_id = azapi_resource.blob_service.id'</li></ul></td></tr>
+</tbody>
+</table>
+
+<hr />
+
+## ANTI-COMP-011
+azapi_resource may be missing parent_id — every azapi_resource MUST have parent_id set.
+
+**Rationale:** The azapi provider requires parent_id on all resources. Omitting it causes terraform plan failure. For resource groups, parent_id is /subscriptions/${var.subscription_id}. For child resources, parent_id is the parent resource ID.  
+**Agents:** `terraform-agent`
+
+### Targets
+
+<table>
+<thead>
+<tr>
+<th>Services</th><th>Triggers On</th><th>Correct Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><ul><li>Microsoft.Resources/resourceGroups</li></ul></td><td><ul><li>'!parent_id'</li></ul></td><td><ul><li>'parent_id = "/subscriptions/${var.subscription_id}"'</li></ul></td></tr>
 </tbody>
 </table>
 
