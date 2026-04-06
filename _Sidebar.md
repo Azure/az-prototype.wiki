@@ -213,8 +213,10 @@
 <details><summary>Transforms</summary>
 
 - [Cosmos Db](Governance-Transforms-Cosmos-Db)
+- [Terraform Export Values](Governance-Transforms-Terraform-Export-Values)
 - [Terraform Remote State](Governance-Transforms-Terraform-Remote-State)
 - [Log Analytics](Governance-Transforms-Log-Analytics)
+- [Private Endpoints](Governance-Transforms-Private-Endpoints)
 
 </details>
 
