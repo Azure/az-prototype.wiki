@@ -146,7 +146,7 @@
 - [Fault Tolerance](Governance-Policies-Reliability-Fault-Tolerance)
 - [High Availability](Governance-Policies-Reliability-High-Availability)
 
-**Security Principles**
+**Security**
 - [Authentication](Governance-Policies-Security-Authentication)
 - [Data Protection](Governance-Policies-Security-Data-Protection)
 - [Managed Identity](Governance-Policies-Security-Managed-Identity)
