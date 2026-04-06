@@ -16,7 +16,7 @@ Standards for Terraform module layout, variable naming, and resource organizatio
 <tbody>
 <tr><td><a href="#STAN-TF-001">STAN-TF-001</a></td><td>Standard File Layout: Every Terraform module must use the standard file layout: main.tf (resources only), variables.tf (inputs), outputs.tf (outputs), locals.tf (computed values), providers.tf (terraform {}, required_providers, provider config, and backend).  The terraform {} block — including required_providers — MUST appear in exactly ONE file (providers.tf). Do NOT create a separate versions.tf.  main.tf must NOT contain terraform {} or provider {} blocks.  Additional files are allowed for complex modules but must be logically named (e.g., networking.tf, iam.tf).</td></tr>
 <tr><td><a href="#STAN-TF-002">STAN-TF-002</a></td><td>Variable Conventions: All variables must have a description and a type constraint. Use snake_case for variable names.  Provide defaults for optional values.  Use validation blocks for constrained inputs.</td></tr>
-<tr><td><a href="#STAN-TF-003">STAN-TF-003</a></td><td>Resource Naming via Locals: Define resource names in a locals block using a consistent naming pattern.  Never hardcode resource names in resource blocks.</td></tr>
+<tr><td><a href="#STAN-TF-003">STAN-TF-003</a></td><td>Resource Naming via Variables or Locals: Resource names should come from variables with defaults set to the deployment plan computed_name, or from locals that derive names from project variables. Variable defaults from the deployment plan (e.g., "pi-rg-worker-dev-wus3") are acceptable — the naming strategy already computed them. Do NOT force computed_name values into locals when they are already correct as variable defaults.</td></tr>
 <tr><td><a href="#STAN-TF-004">STAN-TF-004</a></td><td>One Resource Type Per File for Complex Modules: When a module manages more than 5 resources, split logically related resources into separate files (e.g., networking.tf for subnets and NSGs, iam.tf for role assignments).</td></tr>
 <tr><td><a href="#STAN-TF-005">STAN-TF-005</a></td><td>Use Data Sources for Existing Resources: Reference existing resources (resource groups, VNets, identities) via data sources, not by hardcoding IDs.  Pass resource IDs as variables only when the resource is managed outside the module.</td></tr>
 <tr><td><a href="#STAN-TF-006">STAN-TF-006</a></td><td>Cross-Stage Dependencies via Remote State: Multi-stage deployments MUST use terraform_remote_state data sources to read outputs from prior stages. NEVER hardcode resource names, IDs, or keys that belong to another stage. Each stage reads what it needs from prior stage state files and passes values via data.terraform_remote_state.<stage>.outputs.<name>.</td></tr>
@@ -60,15 +60,16 @@ Variable Conventions: All variables must have a description and a type constrain
 <hr />
 
 ## STAN-TF-003
-Resource Naming via Locals: Define resource names in a locals block using a consistent naming pattern.  Never hardcode resource names in resource blocks.
+Resource Naming via Variables or Locals: Resource names should come from variables with defaults set to the deployment plan computed_name, or from locals that derive names from project variables. Variable defaults from the deployment plan (e.g., "pi-rg-worker-dev-wus3") are acceptable — the naming strategy already computed them. Do NOT force computed_name values into locals when they are already correct as variable defaults.
 
-**Rationale:** Consistent naming conventions prevent resource conflicts and improve discoverability.  
+**Rationale:** The CLI naming module computes resource names per the project naming strategy. Variable defaults carry these computed names and are overridable at deploy time.  
 **Agents:** `terraform-agent`
 
 ### Examples
 
-- locals { rg_name = "rg-${var.project}-${var.environment}" }
-- resource "azapi_resource" "resource_group" { type = "Microsoft.Resources/resourceGroups@2024-03-01"; name = local.rg_name }
+- variable "resource_group_name" { default = "pi-rg-worker-dev-wus3" }
+- locals { identity_name = "${var.zone_prefix}-id-worker-${var.environment}-${var.region_short}" }
+- resource "azapi_resource" "resource_group" { name = var.resource_group_name }
 
 <hr />
 

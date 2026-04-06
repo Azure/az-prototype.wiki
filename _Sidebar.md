@@ -210,4 +210,11 @@
 
 </details>
 
+<details><summary>Transforms</summary>
+
+- [Cosmos Db](Governance-Transforms-Cosmos-Db)
+- [Log Analytics](Governance-Transforms-Log-Analytics)
+
+</details>
+
 <!-- GOVERNANCE END -->
