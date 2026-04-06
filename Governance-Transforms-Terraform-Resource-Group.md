@@ -28,7 +28,7 @@ Add parent_id to resource group resources that are missing it
 
 ### Targets
 
-<ul><li>Microsoft.Resources/resourceGroups</li></ul>
+*All*
 
 **Type:** Structured  
 **Search:** `'azapi_resource for resourceGroups without parent_id'`  
