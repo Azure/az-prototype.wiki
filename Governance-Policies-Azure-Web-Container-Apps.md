@@ -79,6 +79,17 @@ Create Container App with user-assigned managed identity, health probes, and Key
 
 - Microsoft.App/containerApps
 
+### Companion Resources
+
+<table>
+<thead>
+<tr><th>Resource</th><th>Name</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Microsoft.Authorization/roleAssignments</td><td>AcrPull</td><td>AcrPull role assignment (7f951dda-4ed3-4680-a7ca-43fe172d538d) granting the managed identity permission to pull container images from ACR. Without this, the Container App cannot start — the image pull fails silently.</td></tr>
+</tbody>
+</table>
+
 <hr />
 
 ## AZ-CA-003
