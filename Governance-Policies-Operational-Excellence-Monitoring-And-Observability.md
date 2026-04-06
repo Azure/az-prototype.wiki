@@ -48,17 +48,17 @@ Governance policies for Monitoring Observability
 </tr>
 </thead>
 <tbody>
-<tr><td><a href="#WAF-PERF-OBS-001">WAF-PERF-OBS-001</a></td><td>Required</td><td>Configure Application Insights with auto-instrumentation for .NET, Python, and Node.js — use connection string, not instrumentation key</td></tr>
-<tr><td><a href="#WAF-PERF-OBS-002">WAF-PERF-OBS-002</a></td><td>Required</td><td>Configure custom metric alerts for key performance indicators — P95 latency, error rate, throughput, and resource utilization</td></tr>
-<tr><td><a href="#WAF-PERF-OBS-003">WAF-PERF-OBS-003</a></td><td>Required</td><td>Enable W3C distributed tracing with trace context propagation across all services in the request chain</td></tr>
-<tr><td><a href="#WAF-PERF-OBS-004">WAF-PERF-OBS-004</a></td><td>Recommended</td><td>Create standard KQL queries for performance monitoring — P95 latency, error rates, throughput, and slow dependency calls</td></tr>
-<tr><td><a href="#WAF-PERF-OBS-005">WAF-PERF-OBS-005</a></td><td>Recommended</td><td>Configure availability tests for public endpoints — standard URL ping test and multi-step web tests</td></tr>
+<tr><td><a href="#WAF-OPEX-OBS-001">WAF-OPEX-OBS-001</a></td><td>Required</td><td>Configure Application Insights with auto-instrumentation for .NET, Python, and Node.js — use connection string, not instrumentation key</td></tr>
+<tr><td><a href="#WAF-OPEX-OBS-002">WAF-OPEX-OBS-002</a></td><td>Required</td><td>Configure custom metric alerts for key performance indicators — P95 latency, error rate, throughput, and resource utilization</td></tr>
+<tr><td><a href="#WAF-OPEX-OBS-003">WAF-OPEX-OBS-003</a></td><td>Required</td><td>Enable W3C distributed tracing with trace context propagation across all services in the request chain</td></tr>
+<tr><td><a href="#WAF-OPEX-OBS-004">WAF-OPEX-OBS-004</a></td><td>Recommended</td><td>Create standard KQL queries for performance monitoring — P95 latency, error rates, throughput, and slow dependency calls</td></tr>
+<tr><td><a href="#WAF-OPEX-OBS-005">WAF-OPEX-OBS-005</a></td><td>Recommended</td><td>Configure availability tests for public endpoints — standard URL ping test and multi-step web tests</td></tr>
 </tbody>
 </table>
 
 <hr />
 
-## WAF-PERF-OBS-001
+## WAF-OPEX-OBS-001
 Configure Application Insights with auto-instrumentation for .NET, Python, and Node.js — use connection string, not instrumentation key
 
 **Severity:** Required  
@@ -76,7 +76,7 @@ Configure Application Insights with auto-instrumentation for .NET, Python, and N
 
 <hr />
 
-## WAF-PERF-OBS-002
+## WAF-OPEX-OBS-002
 Configure custom metric alerts for key performance indicators — P95 latency, error rate, throughput, and resource utilization
 
 **Severity:** Required  
@@ -105,7 +105,7 @@ Configure custom metric alerts for key performance indicators — P95 latency, e
 
 <hr />
 
-## WAF-PERF-OBS-003
+## WAF-OPEX-OBS-003
 Enable W3C distributed tracing with trace context propagation across all services in the request chain
 
 **Severity:** Required  
@@ -123,7 +123,7 @@ Enable W3C distributed tracing with trace context propagation across all service
 
 <hr />
 
-## WAF-PERF-OBS-004
+## WAF-OPEX-OBS-004
 Create standard KQL queries for performance monitoring — P95 latency, error rates, throughput, and slow dependency calls
 
 **Severity:** Recommended  
@@ -141,7 +141,7 @@ Create standard KQL queries for performance monitoring — P95 latency, error ra
 
 <hr />
 
-## WAF-PERF-OBS-005
+## WAF-OPEX-OBS-005
 Configure availability tests for public endpoints — standard URL ping test and multi-step web tests
 
 **Severity:** Recommended  
