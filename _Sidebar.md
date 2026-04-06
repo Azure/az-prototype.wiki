@@ -216,7 +216,6 @@
 - [Terraform Export Values](Governance-Transforms-Terraform-Export-Values)
 - [Terraform Remote State](Governance-Transforms-Terraform-Remote-State)
 - [Terraform Resource Group](Governance-Transforms-Terraform-Resource-Group)
-- [Terraform State Path](Governance-Transforms-Terraform-State-Path)
 - [Log Analytics](Governance-Transforms-Log-Analytics)
 - [Private Endpoints](Governance-Transforms-Private-Endpoints)
 
