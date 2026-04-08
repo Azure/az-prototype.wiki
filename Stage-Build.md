@@ -120,19 +120,33 @@ All resolutions are persisted to `.prototype/state/build.yaml` in the `policy_ov
 
 ## QA Remediation
 
-The QA remediation loop is the automatic cycle in Phase 4. It ensures generated code meets quality standards before the user sees it. The flow is:
+The build uses a two-level retry strategy to ensure generated code meets quality standards before the user sees it.
+
+### Level 1: Remediation (inner loop)
+
+When QA finds issues in generated code, the IaC agent is re-invoked with the QA findings appended as fix instructions:
 
 ```
-QA review  -->  identify affected stages  -->  regenerate with fix instructions
-    ^                                                    |
-    |                                                    v
-    +--- re-review remediated code <---------------------+
+QA review  -->  identify issues  -->  regenerate with fix instructions
+    ^                                             |
+    |                                             v
+    +--- re-review remediated code <--------------+
 ```
 
-- The architect agent is used first to map QA findings to stages; regex fallback is used if the agent call fails.
-- A maximum of 2 remediation attempts per stage prevents infinite loops.
-- Governance severity escalates with each attempt: "MUST fix" to "CRITICAL" to "FINAL ATTEMPT."
-- If QA fails after max attempts, the build **stops**. The stage remains in "validating" status and the user is shown only the issue descriptions (not full file contents). The user fixes the files manually and re-runs the build, which re-validates without regenerating.
+- Up to 3 remediation attempts per generation (`_MAX_STAGE_REMEDIATION_ATTEMPTS`)
+- Governance severity escalates with each attempt: "MUST fix" to "CRITICAL" to "FINAL ATTEMPT"
+- If QA passes after remediation, the stage proceeds
+
+### Level 2: Full Stage Retry (outer loop)
+
+If remediation exhausts all attempts, the stage is cleaned and regenerated from scratch with the previous QA findings injected into the generation prompt:
+
+- Stage artifacts are deleted and the stage is reset to "pending"
+- Prior QA findings are framed as guidance (not file-specific instructions) to avoid repeating the same classes of mistakes
+- Up to 2 total full attempts (`_MAX_FULL_STAGE_ATTEMPTS`: 1 initial + 1 retry)
+- If both full attempts fail, the build stops and the user is shown the remaining issues
+
+This addresses the ~10% stochastic failure rate where the same prompt produces different output across attempts. A fresh generation with knowledge of what went wrong succeeds the vast majority of the time.
 
 ## Stage Lifecycle
 
@@ -141,12 +155,13 @@ Stages progress through sub-states during the build:
 ```
 pending → generating → validating → generated
               ↑              ↓
+              ├── (QA full retry: clean + regenerate with findings)
               └── (user fixes files, re-runs build)
 ```
 
 - **pending** -- not yet generated
 - **generating** -- AI agent is producing files. If interrupted (timeout, crash), re-entry deletes artifacts and regenerates from scratch.
-- **validating** -- files on disk, awaiting QA. If QA fails, build stops. User fixes files manually, re-runs build, QA re-validates existing files.
+- **validating** -- files on disk, awaiting QA. If QA fails and full retries are exhausted, build stops. User fixes files manually, re-runs build, QA re-validates existing files.
 - **generated** -- QA passed. Terminal success state. Only set after VERDICT: PASS.
 
 When a "validating" stage passes QA on re-run, all downstream "generated" stages are reset to "pending" to regenerate with updated upstream outputs.
